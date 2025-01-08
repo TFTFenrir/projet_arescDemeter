@@ -8,9 +8,9 @@ N'oubliez pas d'ajouter les autres membres de votre équipe aux membres du proje
 
 # Equipe
 
-- Hugo BAILLIEUX
-- Ismael KOUBAA
-- Louis CHMIELEWSKI
+- hugo BAILLIEUX
+- ismael KOUBAA
+- louis CHMIELEWSKI
 - erwann ALLENDER
 
 # Sujet
@@ -59,9 +59,15 @@ Pour chaque semaine on y trouvera :
 
 ### Ce qui a été réalisé
 
+Diagramme UML du plateau et des tuiles réalisés. Reflexion sur les diagrammes UML des jeux avec les ressources, joueurs, batiments en fonction des jeux.
+
 ### Difficultés rencontrées
 
+Les difficultés recontrées sont concernant la modification du code, en particulier quand on veut ajouter des choses comme des tuiles, ressources etc. Difficultés à penser comment modéliser le code en sachant que des extensions peuvent être ajouter.
+
 ### Objectifs pour la semaine
+
+Réaliser le code des tuiles, qui ne dependent pas de Demeter ou de Arès. Perfectionner le diagramme UML.
 
 ## Semaine 2
 
