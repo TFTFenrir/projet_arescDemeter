@@ -1,29 +1,29 @@
-
-import javax.swing.text.Position;
-
 public class Tile {
     
     protected Resource resource;
-    protected Position pos;
+    protected Building building;
     protected Player owner;
 
-    public Tile(Resource resource, Position pos, Player owner){
+    public Tile(Resource resource){
         this.resource = resource;
-        this.pos = pos;
-        this.owner = owner;
+        this.building = None;
+        this.owner = None;
     }
 
     public Resource getResource(){
         return this.resource;
     }
 
-    public Position getPosition(){
-        return this.pos;
+    public Position getBuilding(){
+        return this.building;
     }
 
     public Player getOwner(){
         return this.owner;
     }
-    
+
+    public void harvest(){
+        return this.
+    }
 
 }
