@@ -81,7 +81,7 @@ Les difficultés rencontrés sont la répartition des méthodes et le placement 
 
 ### Objectifs pour la semaine
 
-Continuer la rédaction du code.
+Continuer la rédaction du code et continuer l'UML.
 
 ## Semaine 3
 
