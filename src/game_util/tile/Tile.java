@@ -1,5 +1,6 @@
-import javax.swing.text.Position;
-import util.*;
+package game_util.tile;
+import game_util.*;
+import game_util.resource.Resource;
 public abstract class Tile {
     
     protected Resource resource;

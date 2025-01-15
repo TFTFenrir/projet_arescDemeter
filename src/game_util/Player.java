@@ -1,6 +1,8 @@
-package util;
+package game_util;
 
 import java.util.*;
+
+import game_util.resource.Resource;
 
 /**
  * Class to represent a player in the game
@@ -36,8 +38,4 @@ public class Player{
     public String toString(){
         return "Le joueur " + this.name + "possède " + this.allResources + " ressources.";
     }
-    
-
-
-
 }

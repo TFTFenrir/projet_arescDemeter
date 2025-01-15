@@ -1,4 +1,4 @@
-package util;
+package game_util.resource;
 
 /**
  * Class to represent a resource in the game

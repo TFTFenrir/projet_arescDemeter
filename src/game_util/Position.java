@@ -1,4 +1,4 @@
-package util;
+package game_util;
 
 /**
  * The Position class represents a position on the Othello board with x and y coordinates.

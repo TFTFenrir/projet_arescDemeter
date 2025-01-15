@@ -1,3 +1,7 @@
+package game_util;
+
+import game_util.tile.Tile;
+
 public class Board{
 
     private int size;

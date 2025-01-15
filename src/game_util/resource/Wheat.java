@@ -1,4 +1,4 @@
-package util;
+package game_util.resource;
 
 public class Wheat extends Resource{
 
