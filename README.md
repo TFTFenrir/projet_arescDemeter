@@ -73,9 +73,15 @@ Réaliser le code des tuiles, qui ne dependent pas de Demeter ou de Arès. Perfe
 
 ### Ce qui a été réalisé
 
+Perfection de l'UML, qui est désormait terminé pour le livrable 1. Début du codage de la classe Board et des Tuiles.
+
 ### Difficultés rencontrées
 
+Les difficultés rencontrés sont la répartition des méthodes et le placement des méthodes dans les différentes classes. C'est à dire trouver l'emplacement judicieux de la méthode.
+
 ### Objectifs pour la semaine
+
+Continuer la rédaction du code.
 
 ## Semaine 3
 
