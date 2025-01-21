@@ -26,6 +26,15 @@ public class Resource{
         return this.name;
     }
 
-    
+    /** verify if two resources are equals
+     * @param o the other object 
+     * @return return true if o is a resource with same name
+     */
+    public boolean equals(Object o) {
+    if (!(o instanceof Resource))
+       return false;
+    Resource other = (Resource) o;
+    return other.getName().equals(this.getName());
+ }
 
 }
