@@ -8,7 +8,7 @@ public class Sheep extends Resource {
     /**
      * contructor of the class
      */
-    public Sheep(int quantity) {
+    public Sheep() {
         super("Sheep");
     }
 }
