@@ -1,6 +1,9 @@
 package game_util;
 
 import game_util.tile.Tile;
+import game_util.tile.aquatique.Aquatique;
+import game_util.tile.aquatique.Sea;
+import game_util.tile.terrestre.Terrestrial;
 
 /**
  * class to represent the board of the game
@@ -57,14 +60,68 @@ public class Board{
     public Tile[][] displayBoard(){
         for (int i = 0; i < this.size; i++){
             for (int j = 0; j < this.size; j++){
+                System.out.print("| ");
                 System.out.print(this.board[i][j].displayTile());
                 System.out.print(this.board[i][j].getBuilding().displayBuilding());
                 System.out.print(this.board[i][j].getOwner().displayPlayer());
 
             }
+            System.out.print(" |");
             System.out.println();
         }
     }
-    public 
-    
+    public boolean isValidPositionOfTile(Position pos){
+        if (this.board[pos.getX()][pos.getY()] instanceof Aquatique){
+            return true;
+        }
+        int[][] direction = {
+            {-1, -1},
+            {-1, 0},
+            {-1, 1},
+            {0, 1},
+            {1, 1},
+            {1, 0},
+            {1, -1},
+            {0, -1}
+        };
+        for (int[] direc : direction){
+            int dx = direc[0] + pos.getX();
+            int dy = direc[1] +pos.getY();
+            if (dx >= 0 && dx < this.size && dy >= 0 && dy < this.size){
+                if (this.board[dx][dy] instanceof Terrestrial){
+                     return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public Tile[] generateListOfTiles(){
+        Tile[] tiles = new Tile[this.size * this.size];
+        int nbSea = this.numbersOfTilesSea();
+        int nbNotSea = this.numbersOfTileNotSea();
+        for (int i = 0; i < nbSea; i++){
+            tiles[i] = new Sea();
+        }
+        for (int i = nbSea; i < this.size * this.size; i++){
+            tiles[i] = new Terrestrial();
+        }
+        return tiles;
+    }
+
+    public void shuffleTiles(Tile[] tiles){
+        for (int i = 0; i < tiles.length; i++){
+            int random = (int)(Math.random() * tiles.length);
+            Tile temp = tiles[i];
+            tiles[i] = tiles[random];
+            tiles[random] = temp;
+        }
+    }
+
+    public boolean generateBoard(){
+        for (int i = 0; i < this.size; i++){
+            for (int j = 0; j < this.size; j++){
+            }
+        }
+    }
 }
