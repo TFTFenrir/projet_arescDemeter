@@ -34,7 +34,11 @@ public class Resource{
     if (!(o instanceof Resource))
        return false;
     Resource other = (Resource) o;
-    return other.getName().equals(this.getName());
- }
+    return this.getName() == other.getName();
+    }
+
+    public String toString(){
+        return "La ressource est " + this.getName() + ".";
+    }
 
 }
