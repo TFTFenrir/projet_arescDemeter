@@ -37,6 +37,9 @@ public class Resource{
     return this.getName() == other.getName();
     }
 
+    /**
+     * 
+     */
     public String toString(){
         return "La ressource est " + this.getName() + ".";
     }
