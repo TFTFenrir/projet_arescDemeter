@@ -23,8 +23,8 @@ public abstract class Tile {
      */
     public Tile(Resource resource, Player owner, Building building){
         this.resource = resource;
-        this.owner = null;
-        this.building = null;
+        this.owner = owner;
+        this.building = building;
     }
 
     /**
