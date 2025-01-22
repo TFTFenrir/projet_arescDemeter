@@ -38,7 +38,7 @@ public class Resource{
     }
 
     /**
-     * 
+     * give a string representation of the resource
      */
     public String toString(){
         return "La ressource est " + this.getName() + ".";

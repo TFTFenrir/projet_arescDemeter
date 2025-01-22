@@ -74,14 +74,6 @@ public abstract class Tile {
      * display the tile
      * @return the tile
      */
-<<<<<<< HEAD
-    public abstract String displayTile();
-    
-
-    
-}
-=======
     public abstract void displayTile();
     }
 
->>>>>>> 596b91db2f7727b4add9226814769394a2392f43

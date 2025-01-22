@@ -42,21 +42,35 @@ public class Board{
         return (this.size * this.size)/3;
     }
 
-
-    
+    /**
+     * put a tile in the board
+     * @param pos the position of the tile
+     * @param tile the tile to put in the board
+     */
     public void putTile(Position pos, Tile tile){
         this.board[pos.getX()][pos.getY()] = tile;
     }
 
-
+    /**
+     * get a tile in the board
+     * @param pos the position of the tile
+     * @return the tile in the board
+     */
     public Tile getTile(Position pos){
         return this.board[pos.getX()][pos.getY()];
     }
 
+    /**
+     * get the size of the board
+     * @return the size of the board
+     */
     public int getSize(){
         return this.size;
     }
 
+    /**
+     * display the board
+     */
     public Tile[][] displayBoard(){
         for (int i = 0; i < this.size; i++){
             for (int j = 0; j < this.size; j++){
@@ -70,6 +84,12 @@ public class Board{
             System.out.println();
         }
     }
+
+    /**
+     * check if the position of the tile is valid
+     * @param pos the position of the tile
+     * @return true if the position of the tile is valid, else false
+     */
     public boolean isValidPositionOfTile(Position pos){
         if (this.board[pos.getX()][pos.getY()] instanceof Aquatique){
             return true;
@@ -96,6 +116,10 @@ public class Board{
         return false;
     }
 
+    /**
+     * generate a list of tiles to put in the board after
+     * @return the list of tiles to put in the board
+     */
     public Tile[] generateListOfTiles(){
         Tile[] tiles = new Tile[this.size * this.size];
         int nbSea = this.numbersOfTilesSea();
@@ -109,6 +133,10 @@ public class Board{
         return tiles;
     }
 
+    /**
+     * shuffle the list of tiles to put in the board
+     * @param tiles the list of tiles to shuffle
+     */
     public void shuffleTiles(Tile[] tiles){
         for (int i = 0; i < tiles.length; i++){
             int random = (int)(Math.random() * tiles.length);
@@ -117,7 +145,11 @@ public class Board{
             tiles[random] = temp;
         }
     }
-
+    
+    /**
+     * generate the board
+     * @return true if the board generated is valid, else false
+     */
     public boolean generateBoard(){
         for (int i = 0; i < this.size; i++){
             for (int j = 0; j < this.size; j++){
