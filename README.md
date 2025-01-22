@@ -87,9 +87,15 @@ Continuer la rédaction du code et continuer l'UML.
 
 ### Ce qui a été réalisé
 
+Ajout de plusieurs méthodes sur la classe Board avec Ismael et Louis, modification des constructeurs des ressources. Continuité de la rédaction de Tile. Fin de la redaction des ressources.
+
 ### Difficultés rencontrées
 
+Redaction des contructeurs des ressources, et modelisation de Tile. Modelisation et comment réaliser et afficher la Board, reflexion sur les méthodes à utiliser pour bien répartir la tache de chaque méthodes pour la Board, ainsi que sur le placement des tuiles.
+
 ### Objectifs pour la semaine
+
+Finir la doc, completer le code manquant pour la Board et les Tiles. Redaction des tests pour les différentes méthodes des différentes classes.
 
 ## Semaine 4
 
