@@ -75,7 +75,7 @@ public class Board{
         for (int i = 0; i < this.size; i++){
             for (int j = 0; j < this.size; j++){
                 System.out.print("| ");
-                System.out.print(this.board[i][j].displayTile());
+                System.out.print(this.board[i][j].displayTile()); //print se trouve ici, mais devrait se trouver aussi dans displayTile ?
                 System.out.print(this.board[i][j].getBuilding().displayBuilding());
                 System.out.print(this.board[i][j].getOwner().displayPlayer());
 
@@ -123,7 +123,7 @@ public class Board{
     public Tile[] generateListOfTiles(){
         Tile[] tiles = new Tile[this.size * this.size];
         int nbSea = this.numbersOfTilesSea();
-        int nbNotSea = this.numbersOfTileNotSea();
+        //int nbNotSea = this.numbersOfTileNotSea(); certainly not useful
         for (int i = 0; i < nbSea; i++){
             tiles[i] = new Sea();
         }
@@ -151,9 +151,14 @@ public class Board{
      * @return true if the board generated is valid, else false
      */
     public boolean generateBoard(){
+        Tile[] tiles = generateListOfTiles();
+        shuffleTiles(tiles);
+        int index = 0;
         for (int i = 0; i < this.size; i++){
             for (int j = 0; j < this.size; j++){
+                this.board[i][j] = tiles[index++];
             }
         }
+        return true;
     }
 }
