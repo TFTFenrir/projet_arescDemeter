@@ -9,7 +9,11 @@ public class Pasture extends Terrestrial {
      * constructor of the class
      */
     public Pasture(){
-        super("Pasture");
+        super();
+    }
+
+    public void displayTile() {
+        System.out.println("Pa");
     }
     
 }

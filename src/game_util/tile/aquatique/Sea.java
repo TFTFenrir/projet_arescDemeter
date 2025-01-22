@@ -5,4 +5,7 @@ package game_util.tile.aquatique;
  */
 public class Sea extends Aquatique{
     
+    public void displayTile() {
+        System.out.println("Se");
+    }
 }

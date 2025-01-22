@@ -12,4 +12,8 @@ public class Field extends Terrestrial {
         super("Field");
     }
     
+
+    public void displayTile() {
+        System.out.println("Fi");
+    }
 }
