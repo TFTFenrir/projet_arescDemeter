@@ -20,7 +20,7 @@ public class Board{
      */
     public Board(int size){
         this.size = size;
-        board = new Tile[size][size];
+        this.board = new Tile[size][size];
     }
 
     /**
@@ -38,8 +38,33 @@ public class Board{
     public int numbersOfTileNotSea(){
         return (this.size * this.size)/3;
     }
-    
+
 
     
+    public void putTile(Position pos, Tile tile){
+        this.board[pos.getX()][pos.getY()] = tile;
+    }
+
+
+    public Tile getTile(Position pos){
+        return this.board[pos.getX()][pos.getY()];
+    }
+
+    public int getSize(){
+        return this.size;
+    }
+
+    public Tile[][] displayBoard(){
+        for (int i = 0; i < this.size; i++){
+            for (int j = 0; j < this.size; j++){
+                System.out.print(this.board[i][j].displayTile());
+                System.out.print(this.board[i][j].getBuilding().displayBuilding());
+                System.out.print(this.board[i][j].getOwner().displayPlayer());
+
+            }
+            System.out.println();
+        }
+    }
+    public 
     
 }
