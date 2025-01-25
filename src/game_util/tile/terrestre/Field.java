@@ -5,13 +5,9 @@ package game_util.tile.terrestre;
  */
 public class Field extends Terrestrial {
     
-    /**
-     * constructor of the class
-     */
     public Field(){
-        super("Field");
+        super();
     }
-    
 
     public void displayTile() {
         System.out.println("Fi");
