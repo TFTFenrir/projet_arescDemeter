@@ -1,7 +1,6 @@
 package game_util;
 
 import java.util.*;
-
 import game_util.resource.Resource;
 
 /**
@@ -25,17 +24,35 @@ public class Player{
     }
 
     /**
-     * give us the name of the player
+     * Give us the name of the player
      * @return the name of the player
      */
     public String getName(){
         return this.name;
     }
 
+
     /**
-     * show the player and his resources
+     * Give us the resources of the player
+     * @return the resources of the plyer
+     */
+    public Map<Resource, Integer> getAllResources(){
+        return this.allResources;
+    }
+
+    /**
+     * Give us the count of resource of the player
+     * @return the count of resource of the player
+     */
+    public int countOfResource(){
+        return this.getAllResources().size();
+    }
+
+    /**
+     * Show the player and his resources
+     * @return presentation of the player
      */
     public String toString(){
-        return "Le joueur " + this.name + "possède " + this.allResources + " ressources.";
+        return "Le joueur " + this.name + " possède " + this.countOfResource() + " ressources.";
     }
 }
