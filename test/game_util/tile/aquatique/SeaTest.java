@@ -1,4 +1,4 @@
-package game_util.tile.aquatique;
+package test.game_util.tile.aquatique;
 
 public class SeaTest {
     

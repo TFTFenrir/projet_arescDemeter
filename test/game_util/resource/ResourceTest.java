@@ -1,4 +1,4 @@
-package game_util.resource;
+package test.game_util.resource;
 
 import game_util.resource.*;
 
