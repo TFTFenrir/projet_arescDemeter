@@ -7,8 +7,9 @@ public class Wheat extends Resource{
 
     /**
      * constructor of the class
+     * @param string 
      */
-    public Wheat(){
+    public Wheat(String string){
         super("Wheat");
     }
     
