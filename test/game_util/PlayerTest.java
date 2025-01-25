@@ -1,11 +1,12 @@
 package game_util;
 
 import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 import game_util.resource.Ore;
 import game_util.resource.Resource;
+import game_util.Player;
 
-import static org.junit.jupiter.api.Assertions.*;
 
 public class PlayerTest {
 
