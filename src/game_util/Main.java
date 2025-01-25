@@ -9,5 +9,13 @@ public class Main {
         Scanner sc = new Scanner(System.in);
         int size = sc.nextInt();
         Board board = new Board(size);
+        boolean gameEnded = false;
+        
+        
+        
+        while (!gameEnded){
+
+
+        }
     }
 }

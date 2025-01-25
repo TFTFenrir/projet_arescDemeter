@@ -76,7 +76,6 @@ public class Tile {
      */
     public void displayTile(){
         String nomDelaClasse = this.getClass().getSimpleName();
-
         System.out.println(nomDelaClasse.substring(0,2));
     }
 
