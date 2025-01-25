@@ -31,7 +31,6 @@ public class Player{
         return this.name;
     }
 
-
     /**
      * Give us the resources of the player
      * @return the resources of the plyer

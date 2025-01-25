@@ -1,4 +1,4 @@
-package test.game_util.resource;
+package game_util.resource;
 
 import game_util.resource.*;
 
@@ -7,12 +7,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 
 public class ResourceTest {
-    
-    @BeforeEach
-    public void before(){
-        Resource fish = new Resource("Fish");
-        Resource beef = new Resource("Beef");
-    }
     
     @Test
     public void testConstructor(){
