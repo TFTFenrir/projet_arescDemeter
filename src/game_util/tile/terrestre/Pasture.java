@@ -11,9 +11,5 @@ public class Pasture extends Terrestrial {
     public Pasture(){
         super();
     }
-
-    public void displayTile() {
-        System.out.println("Pa");
-    }
     
 }

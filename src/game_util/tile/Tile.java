@@ -6,7 +6,7 @@ import game_util.resource.Resource;
 /**
  * class to represent a tile in the game
  */
-public abstract class Tile {
+public class Tile {
     
     /**
      * attributes of the class
@@ -74,6 +74,11 @@ public abstract class Tile {
      * display the tile
      * @return the tile
      */
-    public abstract void displayTile();
+    public void displayTile(){
+        String nomDelaClasse = this.getClass().getSimpleName();
+
+        System.out.println(nomDelaClasse.substring(0,2));
     }
+
+}
 
