@@ -7,9 +7,11 @@ public class Main {
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
+        boolean gameEnded = false;
         int size = sc.nextInt();
         Board board = new Board(size);
-        boolean gameEnded = false;
+        
+        board.generateBoard();
         
         
         

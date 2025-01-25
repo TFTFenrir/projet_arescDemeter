@@ -21,10 +21,10 @@ public class Tile {
      * @param owner the owner of the tile
      * @param building the building on the tile
      */
-    public Tile(){
+    public Tile(Resource resource){
         this.resource = resource;
-        this.owner = owner;
-        this.building = building;
+        this.owner = null;
+        this.building = null;
     }
 
     /**
@@ -55,15 +55,17 @@ public class Tile {
      * set the owner of the tile
      * @param p the player who will be the owner of the tile
      */
-    public void setOwner(Player p){
-        this.owner = p; 
+    public void setOwner(Player player){
+        this.owner = player; 
     }
 
     /**
      * set a building on the tile
      * @param building the building to put on the tile
      */
-    //public abstract void putBuilding(Building building);
+    public void putBuilding(Building building){
+        this.building = building;
+    }
     
     /**
      * allow to harvest according to the type of the tile

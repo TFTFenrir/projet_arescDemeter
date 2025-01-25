@@ -1,67 +1,67 @@
 package game_util.tile;
-import game_util.*;
-import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
 
+import game_util.*;
+import game_util.resource.*;
+
+import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class TileTest {
 
-    //getResource test
-    @Test void testGetResource() {
-        Tile tile = new Tile();
-        Resource resource = new Resource();
-        tile.resource = resource;
-        assertEquals(resource, tile.getResource());
+    @Test
+    public void testConstructor(){
+        Resource Ore = new Ore();
+        Tile tile = new Tile(Ore);
+        assertEquals(Ore, tile.getResource());
+        assertEquals(null, tile.getOwner());
+        assertEquals(null, tile.getBuilding());
     }
 
-    //getOwner test
+    @Test
+    public void testGetResource() {
+        Resource wood = new Wood();
+        Tile tile = new Tile(wood);
+        assertEquals(wood, tile.getResource());
+    }
+
     @Test void testGetOwner() {
-        Tile tile = new Tile();
-        Player owner = new Player();
-        tile.owner = owner;
+        Resource Ore = new Ore();
+        Tile tile = new Tile(Ore);
+        assertEquals(null, tile.getOwner());
+        Player owner = new Player("Player1");
+        tile.setOwner(owner);
         assertEquals(owner, tile.getOwner());
     }
 
-    //getBuilding test
-    @Test void testGetBuilding() {
-        Tile tile = new Tile();
-        Building building = new Building();
-        tile.building = building;
+    @Test 
+    public void testGetBuilding() {
+        Resource Ore = new Ore();
+        Tile tile = new Tile(Ore);
+        assertEquals(null, tile.getBuilding());
+        Building building = new Building("Castle");
+        tile.putBuilding(building);
         assertEquals(building, tile.getBuilding());
     }
 
-    //setOwner test
-    @Test void testSetOwner() {
-        Tile tile = new Tile();
-        Player owner = new Player();
+    @Test 
+    public void testSetOwner() {
+        Resource wheat = new Wheat();
+        Tile tile = new Tile(wheat);
+        assertEquals(null, tile.getOwner());
+        Player owner = new Player("Player1");
         tile.setOwner(owner);
-        assertEquals(owner, tile.owner);
+        assertEquals(owner, tile.getOwner());
     }
 
     //putBuilding test
-    @Test void putBuilding() {
-        Tile tile = new Tile();
-        Building building = new Building();
+    @Test 
+    public void putBuilding() {
+        Resource wheat = new Wheat();
+        Tile tile = new Tile(wheat);
+        assertEquals(null, tile.getBuilding());
+        Building building = new Building("Castle");
         tile.putBuilding(building);
-        assertEquals(building, tile.building);
+        assertEquals(building, tile.getBuilding());
     }
 
-    // Constructor test
-    @Test void testConstructor() {
-        Resource resource = new Resource();
-        Player owner = new Player();
-        Building building = new Building();
-        Tile tile = new Tile(resource, owner, building);
-        assertEquals(resource, tile.resource);
-        assertEquals(owner, tile.owner);
-        assertEquals(building, tile.building);
-    }
-
-    // Default constructor
-    @Test void testConstructorDefault() {
-        Tile tile = new Tile();
-        assertNull(tile.resource);
-        assertNull(tile.owner);
-        assertNull(tile.building);
-    }
 }

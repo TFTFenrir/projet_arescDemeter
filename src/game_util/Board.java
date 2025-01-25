@@ -76,8 +76,8 @@ public class Board{
             for (int j = 0; j < this.size; j++){
                 System.out.print("| ");
                 System.out.print(this.board[i][j].displayTile()); //print se trouve ici, mais devrait se trouver aussi dans displayTile ?
-                System.out.print(this.board[i][j].getBuilding().displayBuilding());
-                System.out.print(this.board[i][j].getOwner().displayPlayer());
+                // System.out.print(this.board[i][j].getBuilding().displayBuilding());
+                // System.out.print(this.board[i][j].getOwner().displayPlayer());
 
             }
             System.out.print(" |");
