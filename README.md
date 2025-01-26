@@ -124,7 +124,8 @@ Concernant les méthodes, seul l'accesseur getName() est défini.
 
 A ce stade, les seules "difficultés" à résoudre sont : 
     - le problème dans la méthode choiceTerrestrialTile() pour qu'il respecte le principe OCP,
-    - "à vérifier mais il me semble que parfois une tuile est placé dans un endroit alors qu'elle ne peux pas l'être."
+    - "à vérifier mais il me semble que parfois une tuile est placé dans un endroit alors qu'elle ne peux pas l'être.",
+    - l'ensemble des fichiers de tests ne s'affiche pas lors de l'exécution de la commande. 
 
 ## Livrable 2
 
