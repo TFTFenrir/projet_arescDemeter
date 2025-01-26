@@ -27,7 +27,104 @@ Un lien vers une image de l'UML doit être fourni (une photo d'un diagramme UML 
 
 ### Atteinte des objectifs
 
+Nous avons effectué les classes Resource et ces sous-classes, Tile et ces sous-classe et Board. De plus, nous avons avancé sur les classes de Player, Building et aussi Position utile pour Board.
+Mais aussi, les tests de l'intégralité des classes décrites ci-dessus sont écrits.
+A présent, je vais vous expliquer les choix que nous avons fait pour les diffférentes classes :
+
+1. Resource :
+
+Concernant la classe Resource, nous avons choisi de la définir sous forme d'un nom car pour l'instant la seule chose qui défini une ressource est son nom et rien d'autres.
+Concernant les méthodes, nous avons défini les méthodes basiques tels que :
+    - Constructeur Resource,
+    - getName() : pour récupérer son nom,
+    - equals() : pour vérifier si une ressource est égale à une autre,
+    - toString() : pour avoir une description sous forme d'un String d'une ressource.
+Puis, pour garantir le principe OCP, nous avons utilisé l'héritage afin de pouvoir ajouter des ressources sans modifier le code existant, mais aussi pour profiter du code existant dans la classe Resource sans le reécrire. Puis, pour les classes héritantes de Resource (Ore, Warrior, Wheat, Wood etc..), nous avons imposé le nom de la Resource car nous le connaissons d'avance.
+
+Ensuite, sachant qu'un plateau est composé de tuiles, nous avons décidé de coder Tile.
+
+2. Tile :
+
+Concernant Tile, nous avons défini cette classe par un nom, une ressource, un propriétaire et un bâtiment. Nous avons fait ces choix car :
+    - nom : car cela est basique et utile notamment pour factoriser du code pour DisplayTile(),
+    - ressource : car un Tile d'un type apporte une certaine Resource en fonction du type de Tile,
+    - building : car on sait que dans les jeux on pourra construire un batiment sur un Tile, cependant à la construction de Tile, Building est égale à null car elle ne comporte aucun bâtiment,
+    - owner : car un joueur peut être propriétaire d'une tuile pour y construire un building par exemple.
+
+Puis, voici les explications pour le choix des méthodes de Tile :
+    - Constructeur Tile : name et resource défini comme on le veut, et le propriétaire et le batiment sont initialisé à null car aucun sont présent de base sur la tuile,
+    - getName(), getResource(), getOwner(), getBuilding() : les accesseurs pour accéder aux attributs
+    - setOwner() : pour initialiser un propriétaire une Tile,
+    - putBuilding() : même principe pour un bâtiment,
+    - displayTile() : permet d'afficher une tuile
+
+De plus, comme pour Resource, nous avons utilisé l'héritage afin de garantir le principe OCP, et pour pouvoir ajouter sans problème un nouveau type de Tile. Cependant, pour des questions de factoristation de code pour des méthodes dans le futur, nous avons pris la décision de créer deux classes intermédiaires qui hérite de Tile : Terrestrial et Aquatique. De plus, nous avons fait ce choix car les tuiles de type Terrestrial ont des propriétés en commun que les tuiles de Type Aquatique n'ont pas.
+Puis, pour les classes qui hérite de Terrestrial, il y a : 
+    - Field : qui est défini avec sa ressource associé (Wheat),
+    - Forest : qui est défini avec sa ressource associé (Wood),
+    - Mountain : qui est défini avec sa ressource associé (Ore),
+    - Pasture : qui est défini avec sa ressource associé (Sheep),
+Et, pour l'instant, la seule classe qui hérite de Aquatique est :
+    - Sea : qui est défini avec aucune ressource car elle n'en a pas.
+
+Puis, nous avons créer la classe Position car elle est utile pour définir des cases dans Board.
+
+3. Position 
+
+Concernant Position, elle est défini par un X (abscisse) et un Y (ordonné) tous les deux de type int.
+Les méthodes dans cette classe sont :
+    - constructeur Position,
+    - getX(), getY() : les accesseurs
+    - equals() : pour comparer une position avec une autre.
+
+Puis, pour terminer ce livrable, nous avons fait la classe Board.
+
+4. Board
+
+Concernant Board, elle est défini par :
+    - size : de type int permettant aux joueurs de définir la taille du plateau qu'il veut
+    - board : c'est un tableau de tableau de Tile car dans l'énoncé elle l'est décrite comme cela.
+Pour les méthodes :
+    - Constructeur Board : size sera donné par l'utilisateur et le board sera un tableau de tableau de Tile de taille donné par l'utilisateur
+    - numbersOfTilesSea() : permet de calculer le nombre de Tile de type Mer qui devront être présent dans le Board (2/3 doivent être de type mer),
+    - numbersOfTileNotSea() : permet de calculer le reste de Tile qui ne devront pas être de type mer (1/3 sont par conséquent pas de type Mer),
+    - putTile() : permet de positionner une Tile dans la Board,
+    - getTile() : récupère la Tile à une certaine position, cela sera utile pour savoir si la board sera valide,
+    getSize() : accesseur,
+    - displayBoard() : permet d'afficher le tableau,
+    - IsValidPositionOfTile() : permet de savoir si une Tile est bien positionner,
+    - choiceTerrestrialTile() : permet de choisir aléatoirement une Tile de type terreste a créer pour générer le board dans generateBord() mais celle-ci doit être re-étudiée car elle ne respecte pas le principe OCP,
+    - generateListOfTile() : permet de créer une liste de Tile de tous les types en respectant les quotas imposés (2/3 type mer), nous avons choisi cela pour simplifier la méthode generateBoard(),
+    - shuffleTile() : permet de mélanger la liste de Tile afin d'avoir une board créer parfaitement aléatoirement tout en respectant les quotas,
+    - generateBoard() : génére la board en utilisant les méthodes crée avant.
+
+Pour exécuter cela, nous avons écrit le main :
+
+5. Main
+
+Lors de son exécution, un message apparaît demandant si la taille du tableau l'utilisateur, si l'entrée est valide, elle affiche le board de la taille correspondante, sinon elle capture l'exception et affiche un messsage d'erreur. 
+
+En plus, nous avons commencé à coder les classes Player, Building
+
+6. Player
+
+Concernant les attributs de player, il est défini par un nom et à la création, un HashMap est crée, celui-ci permet de pouvoir mettre la Resource ainsi que le nombre de ressource de ce type qu'il contient.
+Puis, pour les méthodes, il y a :
+    - Constructeur Player,
+    - getName(), getAllRessources() : accesseurs,
+    - countOfResource() : donne le nombre de ressources d'un joueur,
+    - toString() : donner une présentation sous forme d'un String d'un joueur.
+
+7. Building
+
+Concernant Building, une variable MULTIPLICATOR est défini en tant que variable static car elle permettra de modifier le multiplicateur appliqué aux constructions. Exemple, si un jour, on veut qu'un bâtiment multiplie par 5 le nombre de ressource obtenu par celle-ci on le pourra. Puis, pour l'instant, nous avons juste défini un building par un nom mais cela n'est pas définitif.
+Concernant les méthodes, seul l'accesseur getName() est défini.
+
 ### Difficultés restant à résoudre
+
+A ce stade, les seules "difficultés" à résoudre sont : 
+    - le problème dans la méthode choiceTerrestrialTile() pour qu'il respecte le principe OCP,
+    - "à vérifier mais il me semble que parfois une tuile est placé dans un endroit alors qu'elle ne peux pas l'être."
 
 ## Livrable 2
 
