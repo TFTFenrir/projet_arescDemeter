@@ -10,7 +10,7 @@ public class Pasture extends Terrestrial {
     /**
      * constructor of the class
      */
-    public Pasture(Resource resource,String name){
+    public Pasture(){
         super(new Sheep(),"Pasture");
     }
     

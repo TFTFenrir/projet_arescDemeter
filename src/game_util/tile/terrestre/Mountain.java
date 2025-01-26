@@ -7,7 +7,7 @@ import game_util.resource.*;
  */
 public class Mountain extends Terrestrial{
 
-    public Mountain(Resource resource,String name){
+    public Mountain(){
         super(new Ore(),"Mountain");
     }
 }

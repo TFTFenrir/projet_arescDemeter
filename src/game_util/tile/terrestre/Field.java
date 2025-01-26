@@ -7,7 +7,7 @@ import game_util.resource.*;
  */
 public abstract class Field extends Terrestrial {
     
-    public Field(Resource resource,String name){
+    public Field(){
         super(new Wheat(),"Field");
     }
 

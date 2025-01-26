@@ -64,7 +64,7 @@ public class TileTest {
     }
 
     @Test 
-    public void putBuilding() {
+    public void testputBuilding() {
         Resource wheat = new Wheat();
         Tile tile = new Tile(wheat,"Pasturage");
         assertEquals(null, tile.getBuilding());
