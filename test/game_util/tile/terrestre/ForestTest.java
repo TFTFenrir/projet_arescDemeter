@@ -1,29 +1,40 @@
 package game_util.tile.terrestre;
+
 import static org.junit.jupiter.api.Assertions.*;
-import org.junit.jupiter.api.Test;
-import game_util.tile.terrestre.Forest;
+import org.junit.jupiter.api.*;
+import java.io.*;
+
+import game_util.resource.*;
+import game_util.tile.*;
 
 public class ForestTest {
 
     /**
-     * Tests if a Forest tile is displayed correctly.
-     * Ensures displayTile() returns "Forest".
+     * Tests if a Forest instance is correctly initialized.
+     * Verifies the default name, resource, owner, and building values.
      */
-    @Test void displayTileTest() {
-        Forest forest = new Forest();
-        assertEquals("Forest", forest.displayTile());
+    @Test
+    public void testForestConstructor(){
+        Resource wood = new Wood();
+        Tile Forest = new Forest();
+        assertEquals("Forest",Forest.getName());
+        assertEquals(wood, Forest.getResource());
+        assertEquals(null, Forest.getOwner());
+        assertEquals(null, Forest.getBuilding());
     }
 
-    /**
-     * Tests if a Forest instance is initialized correctly.
-     * Verifies default name, resource, owner, and building values.
+     /**
+     * Tests if a Forest tile is displayed correctly.
+     * Ensures displayTile() returns "Fo".
      */
-    @Test void testForestConstructor(){
-        Forest forest = new Forest();
-        assertEquals("Forest",forest.getName());
-        assertEquals("Wood", forest.getResource());
-        assertEquals(null, forest.getOwner());
-        assertEquals(null, forest.getBuilding());
+    @Test 
+    public void testdisplayTile() {
+        Resource wood = new Wood();
+        Tile Forest = new Forest();
+        ByteArrayOutputStream outContent = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(outContent));
+        Forest.displayTile();
+        assertEquals("Fo", outContent.toString().trim());
     }
   
 }

@@ -5,7 +5,7 @@ import game_util.resource.*;
 /**
  * class to represent a field tile
  */
-public abstract class Field extends Terrestrial {
+public class Field extends Terrestrial {
     
     public Field(){
         super(new Wheat(),"Field");

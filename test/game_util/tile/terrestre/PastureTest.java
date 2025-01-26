@@ -3,8 +3,7 @@ package game_util.tile.terrestre;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-import java.io.ByteArrayOutputStream;
-import java.io.PrintStream;
+import java.io.*;
 
 import game_util.resource.*;
 import game_util.tile.*;
@@ -17,21 +16,25 @@ public class PastureTest {
      */
     @Test
     public void testPastureConstructor(){
-        Pasture pasture = new Pasture();
-        assertEquals("Pasture",pasture.getName());
-        assertEquals("Sheep", pasture.getResource());
-        assertEquals(null, pasture.getOwner());
-        assertEquals(null, pasture.getBuilding());
+        Resource sheep = new Sheep();
+        Tile Pasture = new Pasture();
+        assertEquals("Pasture",Pasture.getName());
+        assertEquals(sheep, Pasture.getResource());
+        assertEquals(null, Pasture.getOwner());
+        assertEquals(null, Pasture.getBuilding());
     }
-    
+
      /**
      * Tests if a Pasture tile is displayed correctly.
-     * Ensures displayTile() returns "Pasture".
-     */  
-    @Test void displayTileTest() {
-        Pasture pasture = new Pasture();
-        assertEquals("Pasture",pasture.displayTile());
+     * Ensures displayTile() returns "Pa".
+     */
+    @Test 
+    public void testdisplayTile() {
+        Resource sheep = new Sheep();
+        Tile Pasture = new Pasture();
+        ByteArrayOutputStream outContent = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(outContent));
+        Pasture.displayTile();
+        assertEquals("Pa", outContent.toString().trim());
     }
-
-
 }

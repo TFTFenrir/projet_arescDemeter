@@ -29,7 +29,6 @@ public class TerrestrialTest {
      * Tests if a Terrestrial tile is displayed correctly.
      * Ensures displayTile() returns "Forest".
      */
-
     @Test 
     public void testdisplayTile() {
         Resource resource = new Resource("resource");
