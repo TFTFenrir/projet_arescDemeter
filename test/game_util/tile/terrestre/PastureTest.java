@@ -24,18 +24,14 @@ public class PastureTest {
         assertEquals(null, pasture.getBuilding());
     }
     
-    /**
-     * Tests if a Pasture instance is correctly initialized.
-     * Verifies the default name, resource, owner, and building values.
-     */    
-    @Test 
-    public void testdisplayTile() {
-        Resource resource = new Resource("resource");
-        Tile Pasture = new Pasture(resource,"terristrial");
-        ByteArrayOutputStream outContent = new ByteArrayOutputStream();
-        System.setOut(new PrintStream(outContent));
-        Pasture.displayTile();
-        assertEquals("te", outContent.toString().trim());
+     /**
+     * Tests if a Pasture tile is displayed correctly.
+     * Ensures displayTile() returns "Pasture".
+     */  
+    @Test void displayTileTest() {
+        Pasture pasture = new Pasture();
+        assertEquals("Pasture",pasture.displayTile());
     }
+
 
 }
