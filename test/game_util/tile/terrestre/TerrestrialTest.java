@@ -11,6 +11,10 @@ import game_util.tile.*;
 
 public class TerrestrialTest {
 
+    /**
+     * Tests if a Terrestrial instance is correctly initialized.
+     * Verifies the default name, resource, owner, and building values.
+     */
     @Test
     public void testTerristrialConstructor(){
         Resource resource = new Resource("resource");
@@ -20,7 +24,12 @@ public class TerrestrialTest {
         assertEquals(null, terrestrial.getOwner());
         assertEquals(null, terrestrial.getBuilding());
     }
-    
+
+     /**
+     * Tests if a Terrestrial tile is displayed correctly.
+     * Ensures displayTile() returns "Forest".
+     */
+
     @Test 
     public void testdisplayTile() {
         Resource resource = new Resource("resource");
