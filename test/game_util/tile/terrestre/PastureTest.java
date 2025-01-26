@@ -11,6 +11,10 @@ import game_util.tile.*;
 
 public class PastureTest {
 
+    /**
+     * Tests if a Pasture instance is correctly initialized.
+     * Verifies the default name, resource, owner, and building values.
+     */
     @Test
     public void testPastureConstructor(){
         Pasture pasture = new Pasture();
@@ -20,6 +24,10 @@ public class PastureTest {
         assertEquals(null, pasture.getBuilding());
     }
     
+    /**
+     * Tests if a Pasture instance is correctly initialized.
+     * Verifies the default name, resource, owner, and building values.
+     */    
     @Test 
     public void testdisplayTile() {
         Resource resource = new Resource("resource");
