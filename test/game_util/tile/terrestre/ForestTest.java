@@ -5,14 +5,20 @@ import game_util.tile.terrestre.Forest;
 
 public class ForestTest {
 
-    // test if a forest Tile is well display
+    /**
+     * Tests if a Forest tile is displayed correctly.
+     * Ensures displayTile() returns "Forest".
+     */
     @Test void displayTileTest() {
         Forest forest = new Forest();
         assertEquals("Forest", forest.displayTile());
     }
 
-    // test if an istance of forest is well build at her creation 
-    @Test void testForesteConstructor(){
+    /**
+     * Tests if a Forest instance is initialized correctly.
+     * Verifies default name, resource, owner, and building values.
+     */
+    @Test void testForestConstructor(){
         Forest forest = new Forest();
         assertEquals("Forest",forest.getName());
         assertEquals("Wood", forest.getResource());
