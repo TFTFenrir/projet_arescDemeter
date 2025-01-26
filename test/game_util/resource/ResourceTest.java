@@ -1,7 +1,5 @@
 package game_util.resource;
 
-import game_util.resource.*;
-
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -29,6 +27,12 @@ public class ResourceTest {
         Resource beef2 = new Resource("Beef");
         assertTrue(beef2.equals(beef));
         assertFalse(beef.equals(fish));
+    }
+
+    @Test
+    public void testToString(){
+        Resource fish = new Resource("Fish");
+        assertEquals("La ressource est Fish.", fish.toString());
     }
 
 }

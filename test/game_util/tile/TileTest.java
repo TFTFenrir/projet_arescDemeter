@@ -5,14 +5,16 @@ import game_util.resource.*;
 
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
+import java.io.*;
 
 public class TileTest {
 
     @Test
     public void testConstructor(){
         Resource Ore = new Ore();
-        Tile tile = new Tile(Ore);
+        Tile tile = new Tile(Ore,"Mountain");
         assertEquals(Ore, tile.getResource());
+        assertEquals("Mountain", tile.getName());
         assertEquals(null, tile.getOwner());
         assertEquals(null, tile.getBuilding());
     }
@@ -20,13 +22,21 @@ public class TileTest {
     @Test
     public void testGetResource() {
         Resource wood = new Wood();
-        Tile tile = new Tile(wood);
+        Tile tile = new Tile(wood,"Forest");
         assertEquals(wood, tile.getResource());
     }
 
-    @Test void testGetOwner() {
+    @Test
+    public void testGetName() {
+        Resource wood = new Wood();
+        Tile tile = new Tile(wood,"Forest");
+        assertEquals("Forest", tile.getName());
+    }
+
+    @Test 
+    public void testGetOwner() {
         Resource Ore = new Ore();
-        Tile tile = new Tile(Ore);
+        Tile tile = new Tile(Ore,"Mountain");
         assertEquals(null, tile.getOwner());
         Player owner = new Player("Player1");
         tile.setOwner(owner);
@@ -36,7 +46,7 @@ public class TileTest {
     @Test 
     public void testGetBuilding() {
         Resource Ore = new Ore();
-        Tile tile = new Tile(Ore);
+        Tile tile = new Tile(Ore,"Mountain");
         assertEquals(null, tile.getBuilding());
         Building building = new Building("Castle");
         tile.putBuilding(building);
@@ -46,22 +56,31 @@ public class TileTest {
     @Test 
     public void testSetOwner() {
         Resource wheat = new Wheat();
-        Tile tile = new Tile(wheat);
+        Tile tile = new Tile(wheat,"Pasturage");
         assertEquals(null, tile.getOwner());
         Player owner = new Player("Player1");
         tile.setOwner(owner);
         assertEquals(owner, tile.getOwner());
     }
 
-    //putBuilding test
     @Test 
     public void putBuilding() {
         Resource wheat = new Wheat();
-        Tile tile = new Tile(wheat);
+        Tile tile = new Tile(wheat,"Pasturage");
         assertEquals(null, tile.getBuilding());
         Building building = new Building("Castle");
         tile.putBuilding(building);
         assertEquals(building, tile.getBuilding());
+    }
+
+    @Test
+    public void testDisplayTile() {
+        Resource resource = new Resource("Gold");
+        Tile tile = new Tile(resource, "GoldMine");
+        ByteArrayOutputStream outContent = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(outContent));
+        tile.displayTile();
+        assertEquals("Go", outContent.toString().trim());
     }
 
 }

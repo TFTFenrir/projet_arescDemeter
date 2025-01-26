@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 import game_util.tile.terrestre.Field;
 
 public class FieldTest {
+    
     @Test void displayTileTest() {
         Field field = new Field();
         assertEquals("Field", field.displayTile());

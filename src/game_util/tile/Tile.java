@@ -11,6 +11,7 @@ public class Tile {
     /**
      * attributes of the class
      */
+    protected String name;
     protected Resource resource;
     protected Player owner;
     protected Building building;
@@ -20,8 +21,10 @@ public class Tile {
      * @param resource the resource of the tile
      * @param owner the owner of the tile
      * @param building the building on the tile
+     * @param name the name of the tile
      */
-    public Tile(Resource resource){
+    public Tile(Resource resource, String name){
+        this.name = name;
         this.resource = resource;
         this.owner = null;
         this.building = null;
@@ -33,6 +36,14 @@ public class Tile {
      */
     public Resource getResource(){
         return this.resource;
+    }
+
+    /**
+     * give us the name of the tile
+     * @return the name of the tile
+     */
+    public String getName(){
+        return this.name;
     }
 
     /**
@@ -76,9 +87,8 @@ public class Tile {
      * display the tile
      * @return the tile
      */
-    public void displayTile(){
-        String nomDelaClasse = this.getClass().getSimpleName();
-        System.out.println(nomDelaClasse.substring(0,2));
+    public void displayTile(){ 
+        System.out.println(this.getName().substring(0, 2));
     }
 
 }

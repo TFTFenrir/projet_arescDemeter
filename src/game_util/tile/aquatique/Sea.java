@@ -6,7 +6,7 @@ package game_util.tile.aquatique;
 public class Sea extends Aquatique{
     
     public Sea(){
-        super();
+        super(null,"Sea");
     }   
     
 }
