@@ -3,8 +3,6 @@ package game_util;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-import game_util.Position; // Add this import statement
-
 public class PositionTest {
 
     @Test

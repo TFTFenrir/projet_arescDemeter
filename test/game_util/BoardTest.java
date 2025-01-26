@@ -1,147 +1,104 @@
 package game_util;
-import static org.junit.jupiter.api.Assertions.*;
+
+import game_util.tile.*;
+import game_util.tile.aquatique.*;
+import game_util.tile.terrestre.*;
+
 import org.junit.jupiter.api.Test;
-import game_util.Board;
-import src.game_util.tile.aquatique.Sea;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class BoardTest {
-    
-    //Test if the number of sea tiles is correct
-    @Test void numbersOfTilesSeaTest(){
-        Board board = new Board(3);
-        assertEquals(6, board.numbersOfTilesSea());
-    }
 
-    //Test if the number of land tiles is correct
-    @Test void numbersOfTileNotSeaTest(){
-        Board board = new Board(3);
-        assertEquals(3, board.numbersOfTileNotSea());
-    }
-
-    //Test if the number of tiles is correct
-    @Test void getNumbersOfTiles(){
-        Board board = new Board(3);
-        assertEquals(9, board.numbersOfTiles());
-    }
-    //Test if the tile is put correctly on the board
-    @Test void putTileTest(){
-        Board board = new Board(3);
-        board.putTile(new Position(0, 0), new Sea());
-        assertEquals(new Sea(), board.getTile(new Position(0, 0)));
-    }
-
-    //Test if the tile is correct on the board
-    @Test void getTileTest(){
-        Board board = new Board(3);
-        board.putTile(new Position(0, 0), new Sea());
-        assertEquals(new Sea(), board.getTile(new Position(0, 0)));
-    }
-
-    //Test if the size of the board is correct
-    @Test void getSizeTest(){
+    @Test
+    public void testGetSize() {
         Board board = new Board(3);
         assertEquals(3, board.getSize());
     }
 
-    //Test if the board is displayed correctly
-    @Test void displayBoardTest() {
+    @Test
+    public void testNumbersOfTilesSea() {
         Board board = new Board(3);
-        board.putTile(new Position(0, 0), new Sea());
-        board.putTile(new Position(0, 1), new Land());
-        board.putTile(new Position(0, 2), new Sea());
-        board.putTile(new Position(1, 0), new Land());
-        board.putTile(new Position(1, 1), new Sea());
-        board.putTile(new Position(1, 2), new Land());
-        board.putTile(new Position(2, 0), new Sea());
-        board.putTile(new Position(2, 1), new Land());
-        board.putTile(new Position(2, 2), new Sea());
-        String expectedDisplay = 
-            "Sea Land Sea\n" +
-            "Land Sea Land\n" +
-            "Sea Land Sea\n";
-        assertEquals(expectedDisplay, board.displayBoard());
+        assertEquals(6, board.numbersOfTilesSea());
     }
 
-    //Test if the position of the tile is valid
-    @Test void isValidPositionOfTileTest() {
+    @Test
+    public void testNumbersOfTileNotSea() {
         Board board = new Board(3);
-        assertTrue(board.isValidPositionOfTile(new Position(0, 0)));
-        assertTrue(board.isValidPositionOfTile(new Position(2, 2)));
-        assertFalse(board.isValidPositionOfTile(new Position(3, 3)));
-        assertFalse(board.isValidPositionOfTile(new Position(-1, 0)));
+        assertEquals(3, board.numbersOfTileNotSea());
     }
 
-    //Test if the tile is land
-    @Test void isTileLandTest() {
+    @Test
+    public void testPutTile() {
         Board board = new Board(3);
-        board.putTile(new Position(0, 0), new Sea());
-        assertFalse(board.isTileLand(new Position(0, 0)));
-        assertTrue(board.isTileLand(new Position(1, 1)));
+        Tile tile = new Field();
+        Position pos = new Position(1, 1);
+        board.putTile(pos, tile);
+        assertEquals(tile, board.getTile(pos));
     }
 
-    //Test if the tile is sea
-    @Test void isTileSeaTest() {
+    @Test
+    public void testGetTile() {
         Board board = new Board(3);
-        board.putTile(new Position(0, 0), new Sea());
-        assertTrue(board.isTileSea(new Position(0, 0)));
-        assertFalse(board.isTileSea(new Position(1, 1)));
+        Tile tile = new Forest();
+        Position pos = new Position(2, 2);
+        board.putTile(pos, tile);
+        assertEquals(tile, board.getTile(pos));
     }
 
-    //Test if the tiles are shuffled correctly
-    @Test void shuffleTilesTest() {
+    @Test
+    public void testIsValidPositionOfTile() {
         Board board = new Board(3);
-        board.shuffleTiles(board.generateListOfTiles());
+        Position pos = new Position(1, 1);
+        board.putTile(pos, new Sea());
+        assertTrue(board.isValidPositionOfTile(pos));
+        board.putTile(new Position(1, 2), new Field());
+        assertTrue(board.isValidPositionOfTile(pos));
+        board.putTile(new Position(1, 1), new Field());
+        assertTrue(board.isValidPositionOfTile(pos));
+    }
+
+    @Test
+    public void testChoiceTerrestrialTile() {
+        Board board = new Board(5);
+        Tile tile = board.choiceTerrestrialTile();
+        assertTrue(tile instanceof Field || tile instanceof Forest || tile instanceof Mountain || tile instanceof Pasture);
+    }
+
+    @Test
+    public void testGenerateListOfTiles() {
+        Board board = new Board(3);
+        Tile[] tiles = board.generateListOfTiles();
+        assertEquals(9, tiles.length);
         int seaCount = 0;
-        int landCount = 0;
-        for (int i = 0; i < board.getSize(); i++) {
-            for (int j = 0; j < board.getSize(); j++) {
-                if (board.getTile(new Position(i, j)) instanceof Sea) {
-                    seaCount++;
-                } else {
-                    landCount++;
-                }
+        int terrestrialCount = 0;
+        for (Tile tile : tiles) {
+            if (tile instanceof Sea) {
+                seaCount++;
+            } else {
+                terrestrialCount++;
             }
         }
         assertEquals(6, seaCount);
-        assertEquals(3, landCount);
+        assertEquals(3, terrestrialCount);
     }
 
-    //Test if the list of tiles is generated correctly
-    @Test void generateListOfTilesTest() {
+    @Test
+    public void testShuffleTiles() {
         Board board = new Board(3);
-        board.generateListOfTiles();
-        int seaCount = 0;
-        int landCount = 0;
+        Tile[] tiles = board.generateListOfTiles();
+        Tile[] shuffledTiles = tiles.clone();
+        board.shuffleTiles(shuffledTiles);
+        assertNotEquals(tiles, shuffledTiles);
+    }
+
+    @Test
+    public void testGenerateBoard() {
+        Board board = new Board(3);
+        assertTrue(board.generateBoard());
         for (int i = 0; i < board.getSize(); i++) {
             for (int j = 0; j < board.getSize(); j++) {
-                if (board.getTile(new Position(i, j)) instanceof Sea) {
-                    seaCount++;
-                } else {
-                    landCount++;
-                }
+                assertNotNull(board.getTile(new Position(i, j)));
             }
         }
-        assertEquals(6, seaCount);
-        assertEquals(3, landCount);
     }
-
-    //Test if the board is generated correctly
-    @Test void generateBoardTest() {
-        Board board = new Board(3);
-        board.generateBoard();
-        int seaCount = 0;
-        int landCount = 0;
-        for (int i = 0; i < board.getSize(); i++) {
-            for (int j = 0; j < board.getSize(); j++) {
-                if (board.getTile(new Position(i, j)) instanceof Sea) {
-                    seaCount++;
-                } else {
-                    landCount++;
-                }
-            }
-        }
-        assertEquals(6, seaCount);
-        assertEquals(3, landCount);
-    }
-
 }

@@ -40,7 +40,7 @@ public class Board{
      * @return the number of tiles of different type than sea in the board
      */
     public int numbersOfTileNotSea(){
-        return (this.size * this.size)/3;
+        return (this.size * this.size) - numbersOfTilesSea() ;
     }
 
     /**
@@ -75,8 +75,8 @@ public class Board{
     public void displayBoard(){
         for (int i = 0; i < this.size; i++){
             for (int j = 0; j < this.size; j++){
-                System.out.print("| ");
-                this.board[i][j].displayTile(); //print se trouve ici, mais devrait se trouver aussi dans displayTile ?
+                System.out.print(" | ");
+                this.board[i][j].displayTile();
                 // System.out.print(this.board[i][j].getBuilding().displayBuilding());
                 // System.out.print(this.board[i][j].getOwner().displayPlayer());
 
@@ -107,7 +107,7 @@ public class Board{
         };
         for (int[] direc : direction){
             int dx = direc[0] + pos.getX();
-            int dy = direc[1] +pos.getY();
+            int dy = direc[1] + pos.getY();
             if (dx >= 0 && dx < this.size && dy >= 0 && dy < this.size){
                 if (this.board[dx][dy] instanceof Terrestrial){
                      return true;
@@ -117,24 +117,25 @@ public class Board{
         return false;
     }
 
-
-    //Doit être reconsidéré car elle peut être mieux écrite
-    public Tile choiceTerrestrialTile(){
+    /**
+    * Chooses a random terrestrial tile from a predefined set of tile types.
+    * @return a randomly chosen terrestrial tile (Field, Forest, Mountain, or Pasture)
+    */
+    public Tile choiceTerrestrialTile() {
         Random alea = new Random();
-        int choice = alea.nextInt(4); //Correspond au nombre de types de tile différentes (compris entre 0 et 3)
-        if(choice == 0){
+        int choice = alea.nextInt(4); // Correspond au nombre de types de tile différentes (compris entre 0 et 3)
+        if (choice == 0) {
             return new Field();
-        }
-        else if(choice == 1){
+        } else if (choice == 1) {
             return new Forest();
-        }
-        else if(choice == 2){
+        } else if (choice == 2) {
             return new Mountain();
-        }
-        else{
+        } else {
             return new Pasture();
-        } 
+        }
     }
+    //Doit être reconsidéré car elle peut être mieux écrite
+
 
     /**
      * generate a list of tiles to put in the board after

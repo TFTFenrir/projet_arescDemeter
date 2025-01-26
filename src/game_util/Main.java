@@ -1,23 +1,32 @@
 package game_util;
 
-import java.util.Scanner;
+import java.util.*;
 
 public class Main {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws InputMismatchException {
 
         Scanner sc = new Scanner(System.in);
-        boolean gameEnded = false;
-        int size = sc.nextInt();
-        Board board = new Board(size);
-        
-        board.generateBoard();
-        
-        
-        
-        while (!gameEnded){
+        // boolean gameEnded = false;
 
+        try{
+            
+                System.out.print("Entrer un entier correspondant à la taille de votre plateau : ");
+                int size = sc.nextInt();
+                Board board = new Board(size);
+                board.generateBoard();
+                board.displayBoard();
+
+        } catch (InputMismatchException e){
+            
+            System.out.println("La valeur entrée n'est pas correcte.");
+
+        } finally {
+
+            sc.close();
 
         }
+
     }
+    
 }
