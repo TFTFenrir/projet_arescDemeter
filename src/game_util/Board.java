@@ -1,9 +1,10 @@
 package game_util;
 
-import game_util.tile.Tile;
-import game_util.tile.aquatique.Aquatique;
-import game_util.tile.aquatique.Sea;
-import game_util.tile.terrestre.Terrestrial;
+import java.util.Random;
+
+import game_util.tile.*;
+import game_util.tile.aquatique.*;
+import game_util.tile.terrestre.*;
 
 /**
  * class to represent the board of the game
@@ -71,11 +72,11 @@ public class Board{
     /**
      * display the board
      */
-    public Tile[][] displayBoard(){
+    public void displayBoard(){
         for (int i = 0; i < this.size; i++){
             for (int j = 0; j < this.size; j++){
                 System.out.print("| ");
-                System.out.print(this.board[i][j].displayTile()); //print se trouve ici, mais devrait se trouver aussi dans displayTile ?
+                this.board[i][j].displayTile(); //print se trouve ici, mais devrait se trouver aussi dans displayTile ?
                 // System.out.print(this.board[i][j].getBuilding().displayBuilding());
                 // System.out.print(this.board[i][j].getOwner().displayPlayer());
 
@@ -116,6 +117,25 @@ public class Board{
         return false;
     }
 
+
+    //Doit être reconsidéré car elle peut être mieux écrite
+    public Tile choiceTerrestrialTile(){
+        Random alea = new Random();
+        int choice = alea.nextInt(4); //Correspond au nombre de types de tile différentes (compris entre 0 et 3)
+        if(choice == 0){
+            return new Field();
+        }
+        else if(choice == 1){
+            return new Forest();
+        }
+        else if(choice == 2){
+            return new Mountain();
+        }
+        else{
+            return new Pasture();
+        } 
+    }
+
     /**
      * generate a list of tiles to put in the board after
      * @return the list of tiles to put in the board
@@ -128,7 +148,7 @@ public class Board{
             tiles[i] = new Sea();
         }
         for (int i = nbSea; i < this.size * this.size; i++){
-            tiles[i] = new Terrestrial();
+            tiles[i] = choiceTerrestrialTile();
         }
         return tiles;
     }
