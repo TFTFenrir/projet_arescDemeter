@@ -26,4 +26,4 @@ jar cvfe Game.jar game_util.Main -C classes .
 
 Exécution du fichier jar
 
-jar cvfe Game.jar
+java -jar Game.jar
