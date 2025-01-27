@@ -30,7 +30,6 @@ public class PastureTest {
      */
     @Test 
     public void testdisplayTile() {
-        Resource sheep = new Sheep();
         Tile Pasture = new Pasture();
         ByteArrayOutputStream outContent = new ByteArrayOutputStream();
         System.setOut(new PrintStream(outContent));

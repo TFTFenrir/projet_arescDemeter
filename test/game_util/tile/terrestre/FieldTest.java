@@ -30,7 +30,6 @@ public class FieldTest {
      */
     @Test 
     public void testdisplayTile() {
-        Resource wheat = new Wheat();
         Tile field = new Field();
         ByteArrayOutputStream outContent = new ByteArrayOutputStream();
         System.setOut(new PrintStream(outContent));

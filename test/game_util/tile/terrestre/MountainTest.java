@@ -29,7 +29,6 @@ public class MountainTest {
      */
     @Test 
     public void testdisplayTile() {
-        Resource ore = new Ore();
         Tile Mountain = new Mountain();
         ByteArrayOutputStream outContent = new ByteArrayOutputStream();
         System.setOut(new PrintStream(outContent));

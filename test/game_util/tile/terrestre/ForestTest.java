@@ -29,7 +29,6 @@ public class ForestTest {
      */
     @Test 
     public void testdisplayTile() {
-        Resource wood = new Wood();
         Tile Forest = new Forest();
         ByteArrayOutputStream outContent = new ByteArrayOutputStream();
         System.setOut(new PrintStream(outContent));

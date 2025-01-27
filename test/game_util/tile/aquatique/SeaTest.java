@@ -3,8 +3,6 @@ package game_util.tile.aquatique;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import java.io.*;
-
-import game_util.resource.Resource;
 import game_util.tile.Tile;
 
 public class SeaTest {
@@ -15,7 +13,6 @@ public class SeaTest {
      */
     @Test
     public void testSeaConstructor(){
-        Resource resource = new Resource("resource");
         Tile Sea = new Sea();
         assertEquals("Sea",Sea.getName());
         assertEquals(null, Sea.getResource());
@@ -29,7 +26,6 @@ public class SeaTest {
      */
     @Test 
     public void testdisplayTile() {
-        Resource resource = new Resource("resource");
         Tile Sea = new Sea();
         ByteArrayOutputStream outContent = new ByteArrayOutputStream();
         System.setOut(new PrintStream(outContent));
