@@ -1,0 +1,9 @@
+{
+    "java.project.sourcePaths": [
+        "src",
+        "test"
+    ],
+    "java.project.referencedLibraries": [
+        "/home/l2/erwann.allender.etu/Documents/Semestre_2/Projet/l-2-s-4-projet-2025/junit-console.jar"
+    ]
+}
