@@ -7,7 +7,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class WheatTest {
     
     @Test
-    public void testOreConstructor(){
+    public void testWheatConstructor(){
         Resource wheat = new Wheat();
         assertEquals("Wheat", wheat.getName());
     }
