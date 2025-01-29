@@ -144,8 +144,8 @@ public class Board{
      * @return the list of tiles to put in the board
      */
     public Tile[] generateListOfTilesTerrestrial(){
-        Tile[] tiles = new Tile[this.size * this.size];
         int nbTerre = this.numbersOfTileNotSea();
+        Tile[] tiles = new Tile[nbTerre];
         for (int i = 0; i < nbTerre ; i++){
             tiles[i] = choiceTerrestrialTile();
         }
@@ -157,10 +157,9 @@ public class Board{
      * @return true if the board generated is valid, else false
      */
     public boolean fillBoard(){
-        Tile sea = new Sea();
         for (int i = 0; i < this.size; i++){
             for (int j = 0; j < this.size; j++){
-                this.board[i][j] = sea;
+                this.board[i][j] = new Sea();
             }
         }
         return true;
@@ -170,34 +169,44 @@ public class Board{
      * generate the board
      * @return true if the board generated is valid, else false
      */
-    public boolean generateBoard(){
+    public boolean generateBoard() {
         int[][] direction = {
-            {-1, -1},
-            {-1, 0},
-            {-1, 1},
-            {0, 1},
-            {1, 1},
-            {1, 0},
-            {1, -1},
-            {0, -1}
+            {-1, -1}, {-1, 0}, {-1, 1},
+            {0, 1}, {1, 1}, {1, 0},
+            {1, -1}, {0, -1}
         };
+    
         Tile[] tiles = this.generateListOfTilesTerrestrial();
         int index = 0;
-        this.fillBoard();
-        while(index != tiles.length){
-            int x = (int)(Math.random() * this.size) + 1;
-            int y = (int)(Math.random() * this.size) + 1;
-            Position pos = new Position(x,y);
-            this.board[x][y] = tiles[index++];
-            if (!(this.isValidPositionOfTile(pos))){
-                int choiceDir = (int)(Math.random() * 8) + 1;
-                int [] dirChosen = direction[choiceDir];
-                while ((dirChosen[0] < 0 || dirChosen[1] < 0))
-                this.board[dirChosen[0]][dirChosen[1]] = tiles[index++];
+        this.fillBoard(); // Remplit d'abord le plateau avec des tuiles Sea
+        while (index < tiles.length) {
+            int x = (int) (Math.random() * this.size);
+            int y = (int) (Math.random() * this.size);
+            Position pos = new Position(x, y);
+            // Vérifie si la case est déjà occupée par une tuile terrestre
+            if (this.board[x][y] instanceof Sea) { // Ne remplace que la mer
+                this.board[x][y] = tiles[index++];
+            } else { 
+                // Trouver une case voisine disponible
+                int choiceDir, newX, newY;
+                boolean placed = false;
+                for (int i = 0; i < direction.length && !placed; i++) {
+                    choiceDir = (int) (Math.random() * 8);
+                    newX = x + direction[choiceDir][0];
+                    newY = y + direction[choiceDir][1];
+                    if (newX >= 0 && newX < this.size && newY >= 0 && newY < this.size) {
+                        if (this.board[newX][newY] instanceof Sea) { // Vérifie si c'est bien une case maritime
+                            this.board[newX][newY] = tiles[index++];
+                            placed = true;
+                        }
+                    }
+                }
             }
         }
         return true;
-}       
+    }
+    
+    
             // FINIR cette fonction absoluement, pour faire simple faut que tu regarde si choiceDir est bien dans le tableau sinon tu en prends une autre 
 
 }
