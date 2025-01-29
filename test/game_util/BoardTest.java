@@ -7,6 +7,8 @@ import game_util.tile.terrestre.*;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.beans.Transient;
+
 public class BoardTest {
 
     @Test
@@ -65,30 +67,28 @@ public class BoardTest {
     }
 
     @Test
-    public void testGenerateListOfTiles() {
+    public void testGenerateListOfTilesTerrestrial() {
         Board board = new Board(3);
-        Tile[] tiles = board.generateListOfTiles();
-        assertEquals(9, tiles.length);
-        int seaCount = 0;
+        Tile[] tiles = board.generateListOfTilesTerrestrial();
+        assertEquals(3, tiles.length);
         int terrestrialCount = 0;
         for (Tile tile : tiles) {
-            if (tile instanceof Sea) {
-                seaCount++;
-            } else {
+            if (tile instanceof Terrestrial) {
                 terrestrialCount++;
             }
         }
-        assertEquals(6, seaCount);
         assertEquals(3, terrestrialCount);
     }
 
     @Test
-    public void testShuffleTiles() {
+    public void testFillBoard() {
         Board board = new Board(3);
-        Tile[] tiles = board.generateListOfTiles();
-        Tile[] shuffledTiles = tiles.clone();
-        board.shuffleTiles(shuffledTiles);
-        assertNotEquals(tiles, shuffledTiles);
+        board.fillBoard();
+        for (int i = 0; i < board.getSize(); i++) {
+            for (int j = 0; j < board.getSize(); j++) { 
+                assertEquals(board.getTile(new Position(i, j)) instanceof Sea, true);
+            }
+        }
     }
 
     @Test
