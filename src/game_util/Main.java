@@ -20,11 +20,7 @@ public class Main {
             
             System.out.println("La valeur entrée n'est pas correcte.");
 
-        } catch(){
-            
-        }
-        
-        finally {
+        } finally {
 
             sc.close();
 
