@@ -171,7 +171,7 @@ public class Board{
      * generate the board
      * @return true if the board generated is valid, else false
      */
-    public boolean generateBoard(){
+    public boolean fillBoard(){
         Tile[] tiles = generateListOfTiles();
         shuffleTiles(tiles);
         int index = 0;
@@ -181,5 +181,27 @@ public class Board{
             }
         }
         return true;
+    }
+
+    /**
+     * generate the board
+     * @return true if the board generated is valid, else false
+     */
+    public boolean generateBoard(){
+        while (true) {
+            boolean validBoard = true;
+            this.fillBoard();
+            for (int i = 0;i<this.size;i++){
+                for (int j = 0; j<this.size;j++){
+                    Position pos = new Position(i, j);
+                    if (!(this.isValidPositionOfTile(pos))){
+                        validBoard = false;
+                    }
+                }
+            }
+            if (validBoard){
+                return true;
+            }
+        }
     }
 }
