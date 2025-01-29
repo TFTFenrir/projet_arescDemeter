@@ -202,9 +202,15 @@ Finir la doc, completer le code manquant pour la Board et les Tiles. Redaction d
 
 ### Ce qui a été réalisé
 
+Modification sur la méthode de fabrication de la Board, modification et résolution des commandes pour l'éxecution des tests, début de la reflexion pour les batiments et de l'UML
+
 ### Difficultés rencontrées
 
+Temps d'éxecution pour creer une Board, la méthode de création doit être retravaillé 
+
 ### Objectifs pour la semaine
+
+Faire l'UML pour les batiments, finir de corriger la génération de Board
 
 ## Semaine 5
 
