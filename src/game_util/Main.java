@@ -10,7 +10,6 @@ public class Main {
         // boolean gameEnded = false;
 
         try{
-            
                 System.out.print("Entrer un entier correspondant à la taille de votre plateau : ");
                 int size = sc.nextInt();
                 Board board = new Board(size);
@@ -21,7 +20,11 @@ public class Main {
             
             System.out.println("La valeur entrée n'est pas correcte.");
 
-        } finally {
+        } catch(){
+            
+        }
+        
+        finally {
 
             sc.close();
 
