@@ -1,29 +1,29 @@
-Pour exécuter l'ensemble de ces lignes de commande, il faut être dans le dossier du projet.
+## Pour exécuter l'ensemble de ces lignes de commande, il faut être dans le dossier du projet.
 
-Génération de la documentation 
+## Génération de la documentation 
 
-javadoc -sourcepath src -subpackages game_util -d docs
+```javadoc -sourcepath src -subpackages game_util -d docs```
 
-Compilation 
+## Compilation 
 
-javac -sourcepath src src/game_util/*.java -d classes
+```javac -sourcepath src src/game_util/*.java -d classes```
 
-Compilation des tests
+## Compilation des tests
 
-javac -classpath junit-console.jar:classes test/game_util/*.java -d classes
+```javac -classpath junit-console.jar:classes test/game_util/*.java test/game_util/tile/*.java test/game_util/tile/aquatique/*.java test/game_util/tile/terrestre/*.java -d classes```
 
-Exécution des tests
+## Exécution des tests
 
-java -jar junit-console.jar -classpath test:classes -scan-classpath
+```java -jar junit-console.jar -classpath test:classes -scan-classpath```
 
-Exécution du programme
+## Exécution du programme
 
-java -classpath classes game_util.Main
+```java -classpath classes game_util.Main```
 
-Création d'un jar exécutable
+## Création d'un jar exécutable
 
-jar cvfe Game.jar game_util.Main -C classes .
+```jar cvfe Game.jar game_util.Main -C classes .```
 
-Exécution du fichier jar
+## Exécution du fichier jar
 
-java -jar Game.jar
+```java -jar Game.jar```
