@@ -196,6 +196,8 @@ public class Board{
                     Position pos = new Position(i, j);
                     if (!(this.isValidPositionOfTile(pos))){
                         validBoard = false;
+                        i = this.size;
+                        j = this.size;
                     }
                 }
             }
