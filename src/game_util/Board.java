@@ -16,7 +16,6 @@ public class Board{
      */
     private int size;
     private Tile[][] board;
-    
     /**
      * constructor of the class
      * @param size the size of the board
@@ -105,6 +104,9 @@ public class Board{
             {1, -1},
             {0, -1}
         };
+        if (this.board[pos.getX()][pos.getY()] instanceof Aquatique){
+            return true;
+        }
         for (int[] direc : direction){
             int dx = direc[0] + pos.getX();
             int dy = direc[1] + pos.getY();
@@ -141,30 +143,13 @@ public class Board{
      * generate a list of tiles to put in the board after
      * @return the list of tiles to put in the board
      */
-    public Tile[] generateListOfTiles(){
+    public Tile[] generateListOfTilesTerrestrial(){
         Tile[] tiles = new Tile[this.size * this.size];
-        int nbSea = this.numbersOfTilesSea();
-        //int nbNotSea = this.numbersOfTileNotSea(); certainly not useful
-        for (int i = 0; i < nbSea; i++){
-            tiles[i] = new Sea();
-        }
-        for (int i = nbSea; i < this.size * this.size; i++){
+        int nbTerre = this.numbersOfTileNotSea();
+        for (int i = 0; i < nbTerre ; i++){
             tiles[i] = choiceTerrestrialTile();
         }
         return tiles;
-    }
-
-    /**
-     * shuffle the list of tiles to put in the board
-     * @param tiles the list of tiles to shuffle
-     */
-    public void shuffleTiles(Tile[] tiles){
-        for (int i = 0; i < tiles.length; i++){
-            int random = (int)(Math.random() * tiles.length);
-            Tile temp = tiles[i];
-            tiles[i] = tiles[random];
-            tiles[random] = temp;
-        }
     }
     
     /**
@@ -172,12 +157,10 @@ public class Board{
      * @return true if the board generated is valid, else false
      */
     public boolean fillBoard(){
-        Tile[] tiles = generateListOfTiles();
-        shuffleTiles(tiles);
-        int index = 0;
+        Tile sea = new Sea();
         for (int i = 0; i < this.size; i++){
             for (int j = 0; j < this.size; j++){
-                this.board[i][j] = tiles[index++];
+                this.board[i][j] = sea;
             }
         }
         return true;
@@ -188,20 +171,33 @@ public class Board{
      * @return true if the board generated is valid, else false
      */
     public boolean generateBoard(){
-        while (true) {
-            boolean validBoard = true;
-            this.fillBoard();
-            for (int i = 0;i<this.size;i++){
-                for (int j = 0; j<this.size;j++){
-                    Position pos = new Position(i, j);
-                    if (!(this.isValidPositionOfTile(pos))){
-                        validBoard = false;
-                    }
-                }
-            }
-            if (validBoard){
-                return true;
+        int[][] direction = {
+            {-1, -1},
+            {-1, 0},
+            {-1, 1},
+            {0, 1},
+            {1, 1},
+            {1, 0},
+            {1, -1},
+            {0, -1}
+        };
+        Tile[] tiles = this.generateListOfTilesTerrestrial();
+        int index = 0;
+        this.fillBoard();
+        while(index != tiles.length){
+            int x = (int)(Math.random() * this.size) + 1;
+            int y = (int)(Math.random() * this.size) + 1;
+            Position pos = new Position(x,y);
+            this.board[x][y] = tiles[index++];
+            if (!(this.isValidPositionOfTile(pos))){
+                int choiceDir = (int)(Math.random() * 8) + 1;
+                int [] dirChosen = direction[choiceDir];
+                while ((dirChosen[0] < 0 || dirChosen[1] < 0))
+                this.board[dirChosen[0]][dirChosen[1]] = tiles[index++];
             }
         }
-    }
+        return true;
+}       
+            // FINIR cette fonction absoluement, pour faire simple faut que tu regarde si choiceDir est bien dans le tableau sinon tu en prends une autre 
+
 }
