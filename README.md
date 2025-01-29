@@ -31,6 +31,8 @@ Nous avons effectué les classes Resource et ces sous-classes, Tile et ces sous-
 Mais aussi, les tests de l'intégralité des classes décrites ci-dessus sont écrits.
 A présent, je vais vous expliquer les choix que nous avons fait pour les diffférentes classes :
 
+![alt text](UML_Livrable_1.png)
+
 1. Resource :
 
 Concernant la classe Resource, nous avons choisi de la définir sous forme d'un nom car pour l'instant la seule chose qui défini une ressource est son nom et rien d'autres.
