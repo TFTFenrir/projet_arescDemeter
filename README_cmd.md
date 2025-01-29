@@ -10,7 +10,7 @@
 
 ## Compilation des tests
 
-```javac -classpath junit-console.jar:classes test/game_util/*.java test/game_util/tile/*.java test/game_util/tile/aquatique/*.java test/game_util/tile/terrestre/*.java -d classes```
+```javac -classpath junit-console.jar:classes test/game_util/*.java test/game_util/tile/*.java test/game_util/tile/aquatique/*.java test/game_util/tile/terrestre/*.java test/game_util/resource/*.java -d classes```
 
 ## Exécution des tests
 
