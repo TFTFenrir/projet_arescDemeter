@@ -182,7 +182,6 @@ public class Board{
         while (index < tiles.length) {
             int x = (int) (Math.random() * this.size);
             int y = (int) (Math.random() * this.size);
-            Position pos = new Position(x, y);
             // Vérifie si la case est déjà occupée par une tuile terrestre
             if (this.board[x][y] instanceof Sea) { // Ne remplace que la mer
                 this.board[x][y] = tiles[index++];
@@ -205,8 +204,4 @@ public class Board{
         }
         return true;
     }
-    
-    
-            // FINIR cette fonction absoluement, pour faire simple faut que tu regarde si choiceDir est bien dans le tableau sinon tu en prends une autre 
-
 }
