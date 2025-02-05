@@ -3314,7 +3314,8 @@
 									"_parent": {
 										"$ref": "AAAAAAGU0ExRWyhxJEY="
 									},
-									"name": "Position pos"
+									"name": "Position pos",
+									"type": ""
 								},
 								{
 									"_type": "UMLParameter",
@@ -3418,7 +3419,8 @@
 									"_parent": {
 										"$ref": "AAAAAAGU1auTn2171bM="
 									},
-									"name": "size"
+									"name": "size",
+									"type": ""
 								},
 								{
 									"_type": "UMLParameter",
@@ -3426,7 +3428,8 @@
 									"_parent": {
 										"$ref": "AAAAAAGU1auTn2171bM="
 									},
-									"name": "mltiplicatorResource"
+									"name": "mltiplicatorResource",
+									"type": ""
 								},
 								{
 									"_type": "UMLParameter",
@@ -3434,7 +3437,8 @@
 									"_parent": {
 										"$ref": "AAAAAAGU1auTn2171bM="
 									},
-									"name": "name"
+									"name": "name",
+									"type": ""
 								}
 							]
 						},
@@ -3511,7 +3515,8 @@
 									"_parent": {
 										"$ref": "AAAAAAGU1av4Xm3FaX0="
 									},
-									"name": "size"
+									"name": "size",
+									"type": ""
 								},
 								{
 									"_type": "UMLParameter",
@@ -3519,7 +3524,8 @@
 									"_parent": {
 										"$ref": "AAAAAAGU1av4Xm3FaX0="
 									},
-									"name": "multiplicatorResource"
+									"name": "multiplicatorResource",
+									"type": ""
 								},
 								{
 									"_type": "UMLParameter",
@@ -3527,7 +3533,8 @@
 									"_parent": {
 										"$ref": "AAAAAAGU1av4Xm3FaX0="
 									},
-									"name": "name"
+									"name": "name",
+									"type": ""
 								}
 							]
 						},
