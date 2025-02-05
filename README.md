@@ -96,8 +96,7 @@ Pour les méthodes :
     - displayBoard() : permet d'afficher le tableau,
     - IsValidPositionOfTile() : permet de savoir si une Tile est bien positionner,
     - choiceTerrestrialTile() : permet de choisir aléatoirement une Tile de type terreste a créer pour générer le board dans generateBord() mais celle-ci doit être re-étudiée car elle ne respecte pas le principe OCP,
-    - generateListOfTile() : permet de créer une liste de Tile de tous les types en respectant les quotas imposés (2/3 type mer), nous avons choisi cela pour simplifier la méthode generateBoard(),
-    - shuffleTile() : permet de mélanger la liste de Tile afin d'avoir une board créer parfaitement aléatoirement tout en respectant les quotas,
+    - generateListOfTile() : permet de créer une liste de Tile de tous les types en respectant les quotas imposés (2/3 type mer), nous avons choisi cela pour simplifier la méthode generateBoard(),s,
     - fillBoard() : permet de remplir la board de Tile generé aléatoirement
     - generateBoard() : génére la board en utilisant les méthodes crée avant.
 
