@@ -216,9 +216,15 @@ Faire l'UML pour les batiments, finir de corriger la génération de Board
 
 ### Ce qui a été réalisé
 
+Fin de l'UML, reflexion et modification de l'UML déjà existant. Début de la rédaction des différentes classes. Modifiacation sur la classe Building qui avait été commencé.
+
 ### Difficultés rencontrées
 
+Les difficutés rencontrées sont concernant l'évolution des différents batiments, et la visulation des actions, c'est à dire ou les placer selon les différentes classes
+
 ### Objectifs pour la semaine
+
+Finir la rédaction des classes représentées dans l'UML
 
 ## Semaine 6
 
