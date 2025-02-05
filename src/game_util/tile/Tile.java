@@ -2,6 +2,7 @@ package game_util.tile;
 
 import game_util.*;
 import game_util.resource.Resource;
+import game_util.building.*;
 
 /**
  * class to represent a tile in the game

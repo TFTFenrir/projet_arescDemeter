@@ -1,4 +1,4 @@
-package game_util;
+package game_util.building;
 
 public class Building {
 
@@ -14,4 +14,5 @@ public class Building {
         return this.name;
     }
 
+    
 }
