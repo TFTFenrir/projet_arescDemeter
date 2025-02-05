@@ -17,7 +17,8 @@ public class Camp extends Building{
      * @param name the name of the camp
      */
     public Camp(String name){
-        super(name);
+        super(1,1,name);
+        this.nbWarrior = 1;
     }
 
     /**

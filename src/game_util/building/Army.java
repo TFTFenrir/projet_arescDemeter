@@ -1,6 +1,6 @@
 package game_util.building;
-import game_util.*;
 
+import game_util.*;
 
 public class Army extends Building{
 
