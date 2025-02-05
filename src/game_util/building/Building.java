@@ -1,18 +1,70 @@
 package game_util.building;
 
-public class Building {
+import game_util.*;
 
-    public static int MULTIPLICATOR = 2;
-    
-    private String name;
+/**
+ * class to represent a tile in the game
+ */
+public abstract class Building {
 
-    public Building(String name){
+    /**
+     * attributes of the class
+     */
+    protected int size;
+    protected int multiplicatorResource;
+    protected String name;
+
+    /**
+     * Constructor of the class Building
+     * @param size the size of the building
+     * @param multiplicatorResource the multiplicatorResource of the building
+     * @param name the name of the building
+     */
+    public Building(int size, int multiplicatorResource, String name){
+        this.size = size;
+        this.multiplicatorResource = multiplicatorResource;
         this.name = name;
     }
 
+    /**
+     * give us the name of the building
+     * @return the name of the building
+     */
     public String getName(){
         return this.name;
     }
+
+    /**
+     * give us the size of the building
+     * @return the size of the building
+     */
+    public int getSize(){
+        return this.size;
+    }
+
+    /**
+     * give us the multiplicatorResource of the building
+     * @return the multiplicatorResource of the building
+     */
+    public int getMultiplicatorResource(){
+        return this.multiplicatorResource;
+    }
+
+    /**
+     * display the building
+     */
+    public void displayBuilding(){ 
+        System.out.print(this.getName().substring(0, 2));
+    }
+
+    /**
+     * Return if th building can build in a position
+     * @param pos the position 
+     * @return boolean
+     */
+    public abstract boolean canBuildAt(Position pos);
+
+
 
     
 }

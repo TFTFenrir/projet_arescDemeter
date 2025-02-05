@@ -86,7 +86,6 @@ public class Tile {
 
     /**
      * display the tile
-     * @return the tile
      */
     public void displayTile(){ 
         System.out.print(this.getName().substring(0, 2));
