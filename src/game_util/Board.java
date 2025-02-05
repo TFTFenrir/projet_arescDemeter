@@ -136,7 +136,6 @@ public class Board{
             return new Pasture();
         }
     }
-    //Doit être reconsidéré car elle peut être mieux écrite
 
 
     /**
