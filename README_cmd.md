@@ -22,8 +22,8 @@
 
 ## Création d'un jar exécutable
 
-```jar cvfe Game.jar game_util.Main -C classes .```
+```jar cvfe Livrable_1.jar game_util.Main -C classes .```
 
 ## Exécution du fichier jar
 
-```java -jar Game.jar```
+```java -jar Livrable_1.jar```

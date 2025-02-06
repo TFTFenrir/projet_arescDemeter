@@ -63,8 +63,5 @@ public abstract class Building {
      * @return boolean
      */
     public abstract boolean canBuildAt(Position pos);
-
-
-
     
 }
