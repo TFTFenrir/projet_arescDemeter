@@ -6,6 +6,7 @@ import game_util.Player;
 import game_util.resource.Ore;
 import game_util.resource.Resource;
 import game_util.resource.Wood;
+import game_util.tile.Tile;
 
 public class Camp extends Army{
 
@@ -15,19 +16,11 @@ public class Camp extends Army{
     protected int nbWarrior;
     
     /**
-     * constructor of the class
-     * @param name the name of the camp
+     * The constructor of the Army
      */
-    public Camp(String name){
-        super();
+    public Camp(int size, int multiplicatorResource, String name){
+        super(1,2,"Camp");
         this.nbWarrior = 1;
-    }
-
-    /**
-     * add a warrior to the camp
-     */
-    public void addWarrior(){
-        this.nbWarrior++;
     }
 
     /**

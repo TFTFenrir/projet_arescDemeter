@@ -4,39 +4,68 @@ import java.util.Map;
 
 import game_util.*;
 import game_util.resource.Resource;
+import game_util.resource.Sheep;
 import game_util.resource.Warrior;
+import game_util.resource.Wheat;
+import game_util.resource.Wood;
 
 /**
  * class to represent an army in the game
  */
 public class Army extends Building{
 
-    private static final int nbMinToBuildArmy = 1;
+    private static final int nbMinToBuildArmyWarrior = 1;
+    private static final int nbMinToBuildArmyWood = 1;
+    private static final int nbMinToBuildArmySheep = 1;
+    private static final int nbMinToBuildArmyWheat = 1;
 
     /**
      * attributes of the class Army
      */
-    protected int size;
-    protected int multiplicatorResource ;
-    protected String name;
     protected int nbWarrior;
 
     /**
      * The constructor of the Army
      */
-    public Army(){
+    public Army(int size, int multiplicatorResource, String name){
         super(1,1,"Army");
         this.nbWarrior = 1;
     }
 
     /**
-     * Said if a player can build an army here
+     * give us the number of warrior in the army
+     */
+    public int getNbWarrior(){
+        return this.nbWarrior;
+    }
+
+    /**
+     * add a warrior to the army
+     */
+    public void addWarrior(){
+        this.nbWarrior++;
+    }
+
+    
+
+    /**
+     * verify if an army can be build with the resources of a player during the game
+     * il faudra ajouter une méthode pour construire des armées au début du jeu
+     * ici cela coûte 1 bois, 1 mouton, 1 blé et il faut disposer d’au moins un guerrier dans son 
+     * stock pour installer une armée
+     * @param player the player who wants to build the army
      * @return boolean if the army can be build
      */
-    public boolean canBuildArmy(Player player){
+    public boolean canBuildArmyDuringTheGame(Player player){
         Map<Resource, Integer> resources = player.getAllResources();
         Warrior warrior = new Warrior();
-        if (resources.containsKey(warrior) && resources.get(warrior) >= nbMinToBuildArmy){
+        Wood wood = new Wood();
+        Wheat wheat = new Wheat();
+        Sheep sheep = new Sheep();
+        if (resources.containsKey(warrior) && resources.get(warrior) >= nbMinToBuildArmyWarrior
+            && resources.containsKey(wood) && resources.get(wood) >= nbMinToBuildArmyWood
+            && resources.containsKey(wheat) && resources.get(wheat) >= nbMinToBuildArmyWheat
+            && resources.containsKey(sheep) && resources.get(sheep) >= nbMinToBuildArmySheep){
             return true;
         }
         else {
