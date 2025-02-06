@@ -9,6 +9,7 @@ import game_util.resource.Warrior;
 import game_util.resource.Wheat;
 import game_util.resource.Wood;
 import game_util.tile.Tile;
+import game_util.tile.terrestre.Terrestrial;
 
 /**
  * class to represent an army in the game
@@ -53,12 +54,7 @@ public class Army extends Building{
      * @return boolean if the number of warrior is greater than 5
      */
     public boolean verifyNbWarrior(){
-        if (this.nbWarrior <= nbMaxForAnArmy){
-            return true;
-        }
-        else {
-            return false;
-        }
+        return this.nbWarrior <= nbMaxForAnArmy;
     }
 
     /**
@@ -75,23 +71,18 @@ public class Army extends Building{
         Wood wood = new Wood();
         Wheat wheat = new Wheat();
         Sheep sheep = new Sheep();
-        if (resources.containsKey(warrior) && resources.get(warrior) >= nbMinToBuildArmyWarrior
+        return (resources.containsKey(warrior) && resources.get(warrior) >= nbMinToBuildArmyWarrior
             && resources.containsKey(wood) && resources.get(wood) >= nbMinToBuildArmyWood
             && resources.containsKey(wheat) && resources.get(wheat) >= nbMinToBuildArmyWheat
-            && resources.containsKey(sheep) && resources.get(sheep) >= nbMinToBuildArmySheep){
-            return true;
-        }
-        else {
-            return false;
-        }
+            && resources.containsKey(sheep) && resources.get(sheep) >= nbMinToBuildArmySheep);
     }
 
     /**
      * verify if a Building can be buiding at the position give in parameter
      * @param pos the position
      */
-    public boolean canBuildAt(Tile tile){
-        //TODO
+    public boolean canBuildAt(Board board, Position pos){
+        return ((board.getTile(pos) instanceof Terrestrial) && board.getTile(pos).getOwner() == null);
     }
 
 

@@ -62,6 +62,6 @@ public abstract class Building {
      * @param pos the position 
      * @return boolean
      */
-    public abstract boolean canBuildAt(Position pos);
+    public abstract boolean canBuildAt(Board board, Position pos);
     
 }

@@ -5,11 +5,13 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.BeforeEach;
 
-public class BuidingTest {
+public class BuildingTest {
+
+    private Building building;
 
     @BeforeEach
-    public before(){
-        Building building = new Building(1,1,"building");
+    public void setUp(){
+        building = new Army(1, 1, "building");
     }
 
     @Test
@@ -33,7 +35,4 @@ public class BuidingTest {
     public void testGetMultiplicatorResource(){
         assertEquals(1, building.getMultiplicatorResource());
     }
-
-    
-
 }

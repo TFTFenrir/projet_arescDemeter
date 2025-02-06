@@ -49,7 +49,7 @@ public class TileTest {
         Resource Ore = new Ore();
         Tile tile = new Tile(Ore,"Mountain");
         assertEquals(null, tile.getBuilding());
-        Building building = new Building("Castle");
+        Building building = new Army(0, 0, "Army");
         tile.putBuilding(building);
         assertEquals(building, tile.getBuilding());
     }
@@ -69,7 +69,7 @@ public class TileTest {
         Resource wheat = new Wheat();
         Tile tile = new Tile(wheat,"Pasturage");
         assertEquals(null, tile.getBuilding());
-        Building building = new Building("Castle");
+        Building building = new Army(0, 0, "Army");
         tile.putBuilding(building);
         assertEquals(building, tile.getBuilding());
     }
