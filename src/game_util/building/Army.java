@@ -8,6 +8,7 @@ import game_util.resource.Sheep;
 import game_util.resource.Warrior;
 import game_util.resource.Wheat;
 import game_util.resource.Wood;
+import game_util.tile.Tile;
 
 /**
  * class to represent an army in the game
@@ -18,6 +19,7 @@ public class Army extends Building{
     private static final int nbMinToBuildArmyWood = 1;
     private static final int nbMinToBuildArmySheep = 1;
     private static final int nbMinToBuildArmyWheat = 1;
+    private static final int nbMaxForAnArmy = 5;
 
     /**
      * attributes of the class Army
@@ -46,7 +48,18 @@ public class Army extends Building{
         this.nbWarrior++;
     }
 
-    
+    /**
+     * verify if the number of warrior in the army is greater than 5
+     * @return boolean if the number of warrior is greater than 5
+     */
+    public boolean verifyNbWarrior(){
+        if (this.nbWarrior <= nbMaxForAnArmy){
+            return true;
+        }
+        else {
+            return false;
+        }
+    }
 
     /**
      * verify if an army can be build with the resources of a player during the game
@@ -71,6 +84,14 @@ public class Army extends Building{
         else {
             return false;
         }
+    }
+
+    /**
+     * verify if a Building can be buiding at the position give in parameter
+     * @param pos the position
+     */
+    public boolean canBuildAt(Tile tile){
+        //TODO
     }
 
 
