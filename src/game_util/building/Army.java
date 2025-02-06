@@ -8,7 +8,6 @@ import game_util.resource.Sheep;
 import game_util.resource.Warrior;
 import game_util.resource.Wheat;
 import game_util.resource.Wood;
-import game_util.tile.Tile;
 import game_util.tile.terrestre.Terrestrial;
 
 /**
@@ -58,6 +57,14 @@ public class Army extends Building{
     }
 
     /**
+     * method to evolute an army to a camp
+     */
+    public void evoluteToCamp(){
+        this.multiplicatorResource += 1;
+        this.name = "Camp";
+    }
+
+    /**
      * verify if an army can be build with the resources of a player during the game
      * il faudra ajouter une méthode pour construire des armées au début du jeu
      * ici cela coûte 1 bois, 1 mouton, 1 blé et il faut disposer d’au moins un guerrier dans son 
@@ -79,6 +86,7 @@ public class Army extends Building{
 
     /**
      * verify if a Building can be buiding at the position give in parameter
+     * @param board the board
      * @param pos the position
      */
     public boolean canBuildAt(Board board, Position pos){

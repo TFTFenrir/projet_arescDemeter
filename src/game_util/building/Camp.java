@@ -6,7 +6,6 @@ import game_util.Player;
 import game_util.resource.Ore;
 import game_util.resource.Resource;
 import game_util.resource.Wood;
-import game_util.tile.Tile;
 
 public class Camp extends Army{
 
