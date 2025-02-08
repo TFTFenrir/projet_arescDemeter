@@ -1,5 +1,7 @@
 package game_util.resource;
 
+import game_util.Player;
+
 /**
  * Class to represent a resource in the game
  */

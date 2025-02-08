@@ -18,9 +18,9 @@ public class Farm extends Building {
     /**
      * evolute the farm to an exploitation
      */
-    public void evoluteToExploitation() {
-        this.size += 1;
-        this.multiplicatorResource += 1;
+    public void evolveToExploitation(){
+        this.size = 2;
+        this.multiplicatorResource = 2;
         this.name = "Exploitation";
     }
 
