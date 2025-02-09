@@ -54,4 +54,17 @@ public class Player{
     public String toString(){
         return "Le joueur " + this.name + " possède " + this.countOfResource() + " ressources.";
     }
+
+    /** 
+     * Add a resource to the player
+     * @param resource the resource to add
+     * @param quantity the quantity of the resource
+     */
+    public void addResource(Resource resource, int quantity){
+        if (this.allResources.containsKey(resource)){
+            this.allResources.put(resource, this.allResources.get(resource) + quantity);
+        } else {
+            this.allResources.put(resource, quantity);
+        }
+    }
 }
