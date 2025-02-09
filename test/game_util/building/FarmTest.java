@@ -15,7 +15,7 @@ public class FarmTest {
     @Test 
     public void testEvolve() {
         Farm farm = new Farm();
-        farm.evoluteToExploitation();
+        farm.evolveToExploitation();
         assertEquals(2, farm.getSize());
         assertEquals(2, farm.getMultiplicatorResource());
     }

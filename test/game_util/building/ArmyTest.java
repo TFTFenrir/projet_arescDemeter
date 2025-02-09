@@ -70,6 +70,7 @@ public class ArmyTest {
         // player.getAllResources();
         // assertFalse(army.canBuildArmyDuringTheGame(player));
         // TODO
+
     }
 
     @Test
