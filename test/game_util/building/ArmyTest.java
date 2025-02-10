@@ -4,6 +4,10 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import game_util.*;
+import game_util.resource.Sheep;
+import game_util.resource.Warrior;
+import game_util.resource.Wheat;
+import game_util.resource.Wood;
 import game_util.tile.terrestre.Forest;
 import game_util.tile.terrestre.Terrestrial;
 
@@ -54,8 +58,16 @@ public class ArmyTest {
 
     @Test
     public void testCanBuildArmyDuringTheGame() {
-        //TODO
-
+        Warrior warrior = new Warrior();
+        Wood wood = new Wood();
+        Wheat wheat = new Wheat();
+        Sheep sheep = new Sheep();
+        assertFalse(army.canBuildArmyDuringTheGame(player));
+        player.addResource(warrior, 100);
+        player.addResource(wood, 100);
+        player.addResource(wheat, 100);
+        player.addResource(sheep, 100);
+        assertTrue(army.canBuildArmyDuringTheGame(player));
     }
 
     @Test
