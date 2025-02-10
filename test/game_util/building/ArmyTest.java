@@ -3,10 +3,7 @@ package game_util.building;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import java.util.HashMap;
-import java.util.Map;
 import game_util.*;
-import game_util.resource.*;
 import game_util.tile.terrestre.Forest;
 import game_util.tile.terrestre.Terrestrial;
 
@@ -57,19 +54,7 @@ public class ArmyTest {
 
     @Test
     public void testCanBuildArmyDuringTheGame() {
-        // Map<Resource, Integer> resources = new HashMap<>();
-        // resources.put(new Warrior(), 12);
-        // resources.put(new Wood(), 40);
-        // resources.put(new Wheat(), 33);
-        // resources.put(new Sheep(), 18);
-
-        // player.getAllResources();
-        // assertTrue(army.canBuildArmyDuringTheGame(player));
-
-        // resources.put(new Warrior(), 0);
-        // player.getAllResources();
-        // assertFalse(army.canBuildArmyDuringTheGame(player));
-        // TODO
+        //TODO
 
     }
 
