@@ -2,7 +2,6 @@ package game_util.building;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-
 import org.junit.jupiter.api.BeforeEach;
 
 public class BuildingTest {
@@ -11,19 +10,19 @@ public class BuildingTest {
 
     @BeforeEach
     public void setUp(){
-        building = new Army(1, 1, "building");
+        Building building = new Farm();
     }
 
     @Test
     public void testConstructor(){
-        assertEquals(1, building.getSize());
+        assertEquals(1, building.getSize());aylist.java:1597)
         assertEquals(1, building.getMultiplicatorResource());
-        assertEquals("building", building.getName());
+        assertEquals("Farm", building.getName());
     }
 
     @Test
     public void testGetName(){
-        assertEquals("building", building.getName());
+        assertEquals("Farm", building.getName());
     }
 
     @Test
@@ -34,5 +33,10 @@ public class BuildingTest {
     @Test
     public void testGetMultiplicatorResource(){
         assertEquals(1, building.getMultiplicatorResource());
+    }
+
+    @Test
+    public void testDisplayBuilding(){
+
     }
 }

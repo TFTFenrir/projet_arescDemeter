@@ -29,7 +29,7 @@ public class Army extends Building{
     /**
      * The constructor of the Army
      */
-    public Army(int size, int multiplicatorResource, String name){
+    public Army(){
         super(1,1,"Army");
         this.nbWarrior = 1;
     }

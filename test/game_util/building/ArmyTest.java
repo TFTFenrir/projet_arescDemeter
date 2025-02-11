@@ -1,31 +1,21 @@
 package game_util.building;
 
 import static org.junit.jupiter.api.Assertions.*;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
+
 import game_util.*;
-import game_util.resource.Sheep;
-import game_util.resource.Warrior;
-import game_util.resource.Wheat;
-import game_util.resource.Wood;
-import game_util.tile.terrestre.Forest;
-import game_util.tile.terrestre.Terrestrial;
+import game_util.resource.*;
+import game_util.tile.terrestre.*;
 
 public class ArmyTest {
 
-    private Army army;
-    private Player player;
-    private Board board;
-    private Position position;
-    private Terrestrial forestTile;
-
     @BeforeEach
     public void setUp() {
-        army = new Army(1, 1, "Army");
-        player = new Player("TestPlayer");
-        board = new Board(5);
-        position = new Position(2, 2);
-        forestTile = new Forest();
+        Building army = new Army();
+        Player player = new Player("TestPlayer");
+        Board board = new Board(5);
+        Position position = new Position(2, 2);
+        Position forestTile = new Forest();
         board.putTile(position, forestTile);
     }
 

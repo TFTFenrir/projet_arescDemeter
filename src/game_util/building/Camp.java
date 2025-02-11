@@ -1,13 +1,9 @@
 package game_util.building;
 
-import java.util.Map;
+import game_util.Board;
+import game_util.Position;
 
-import game_util.Player;
-import game_util.resource.Ore;
-import game_util.resource.Resource;
-import game_util.resource.Wood;
-
-public class Camp extends Army{
+public class Camp extends Building{
 
     /**
      * attributes of the class
@@ -15,27 +11,32 @@ public class Camp extends Army{
     protected int nbWarrior;
     
     /**
-     * The constructor of the Army
+     * The constructor of the Camp
      */
-    public Camp(int size, int multiplicatorResource, String name){
+    public Camp(){
         super(1,2,"Camp");
-        this.nbWarrior = 1;
+    }
+
+    @Override
+    public boolean canBuildAt(Board board, Position pos) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'canBuildAt'");
     }
 
     /**
      * verify if a player can build a camp with his resources
      * @return boolean if the camp can be build
      */
-    public boolean canBuildCamp(Player player){
-        Map<Resource, Integer> resources = player.getAllResources();
-        Wood wood = new Wood();
-        Ore ore = new Ore();
-        if (resources.containsKey(wood) && resources.containsKey(ore) && resources.get(wood) >= 2 && resources.get(ore) >= 3){
-            return true;
-        }
-        else {
-            return false;
-        }
-    }
+    // public boolean canBuildCamp(Player player){
+    //     Map<Resource, Integer> resources = player.getAllResources();
+    //     Wood wood = new Wood();
+    //     Ore ore = new Ore();
+    //     if (resources.containsKey(wood) && resources.containsKey(ore) && resources.get(wood) >= 2 && resources.get(ore) >= 3){
+    //         return true;
+    //     }
+    //     else {
+    //         return false;
+    //     }
+    // }
 
 }
