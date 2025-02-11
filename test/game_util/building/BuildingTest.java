@@ -2,36 +2,32 @@ package game_util.building;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-import org.junit.jupiter.api.BeforeEach;
 
 public class BuildingTest {
 
-    private Building building;
-
-    @BeforeEach
-    public void setUp(){
-        Building building = new Farm();
-    }
-
     @Test
     public void testConstructor(){
-        assertEquals(1, building.getSize());aylist.java:1597)
+        Building building = new Farm();
+        assertEquals(1, building.getSize());
         assertEquals(1, building.getMultiplicatorResource());
         assertEquals("Farm", building.getName());
     }
 
     @Test
     public void testGetName(){
+        Building building = new Farm();
         assertEquals("Farm", building.getName());
     }
 
     @Test
     public void testGetSize(){
+        Building building = new Farm();
         assertEquals(1, building.getSize());
     }
 
     @Test
     public void testGetMultiplicatorResource(){
+        Building building = new Farm();
         assertEquals(1, building.getMultiplicatorResource());
     }
 
