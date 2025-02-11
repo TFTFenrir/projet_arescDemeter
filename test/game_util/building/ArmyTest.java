@@ -5,17 +5,24 @@ import org.junit.jupiter.api.*;
 
 import game_util.*;
 import game_util.resource.*;
+import game_util.tile.Tile;
 import game_util.tile.terrestre.*;
 
 public class ArmyTest {
 
+    private Army army;
+    private Player player;
+    private Board board;
+    private Position position;
+    private Tile forestTile;
+
     @BeforeEach
     public void setUp() {
-        Building army = new Army();
-        Player player = new Player("TestPlayer");
-        Board board = new Board(5);
-        Position position = new Position(2, 2);
-        Position forestTile = new Forest();
+        army = new Army();
+        player = new Player("TestPlayer");
+        board = new Board(5);
+        position = new Position(2, 2);
+        forestTile = new Forest();
         board.putTile(position, forestTile);
     }
 
