@@ -79,10 +79,10 @@ public class Army extends Building{
         Wheat wheat = new Wheat();
         Sheep sheep = new Sheep();
         System.out.println(resources);
-        return resources.containsKey(warrior); //&& resources.get(warrior) >= nbMinToBuildArmyWarrior);
-            //    resources.containsKey(wood)  && (resources.get(wood) >= nbMinToBuildArmyWood);
-         //      && resources.containsKey(wheat) && (resources.get(wheat) >= nbMinToBuildArmyWheat)
-         //      && resources.containsKey(sheep) && (resources.get(sheep) >= nbMinToBuildArmySheep));
+        return ((resources.containsKey(warrior)) && (resources.get(warrior) >= nbMinToBuildArmyWarrior))
+            && ((resources.containsKey(wood)) && (resources.get(wood) >= nbMinToBuildArmyWood))
+            && ((resources.containsKey(wheat)) && (resources.get(wheat) >= nbMinToBuildArmyWheat))
+            && ((resources.containsKey(sheep)) && ((resources.get(sheep) >= nbMinToBuildArmySheep)));
     }
 
     /**

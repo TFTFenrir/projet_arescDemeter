@@ -229,9 +229,15 @@ Finir la rédaction des classes représentées dans l'UML
 
 ### Ce qui a été réalisé
 
+Corrections et reflexions sur les Buildings et leurs héritages, correction de la fonction generateBoard qui fesait que certaines tuiles terrestres étaient entourés uniquement de tuiles mer sur les bordures de la Board, correction de certains test, reflexions sur la représentation du HashMap pour les tests canBuildDuringTheGame, ou l'on vérifie les ressources du player.
+
 ### Difficultés rencontrées
 
+Le non passage des tests canBuildDuringTheGame, le changement de la methode pour générer la board
+
 ### Objectifs pour la semaine
+
+Concrétiser la représentation des batiments dans la board, passer les tests de canBuild pour les batiments, réaliser le port et les tests qui lui sont associés
 
 ## Semaine 7
 
