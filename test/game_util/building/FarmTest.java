@@ -1,5 +1,9 @@
 package game_util.building;
 import org.junit.jupiter.api.*;
+
+import game_util.Player;
+import game_util.resource.*;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class FarmTest {
@@ -43,6 +47,15 @@ public class FarmTest {
     public void testGetMultiplicatorResource() {
         Farm farm = new Farm();
         assertEquals(farm.getMultiplicatorResource(), 1);
+    }
+
+    @Test 
+        public void testCanBuildFarm() {
+        Farm farm = new Farm();
+        Player player = new Player("player");
+        player.addResource(new Ore(), 1);
+        player.addResource(new Wood(), 1);
+        assertTrue(farm.canBuildFarm(player));
     }
 
 }
