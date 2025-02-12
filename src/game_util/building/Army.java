@@ -78,10 +78,11 @@ public class Army extends Building{
         Wood wood = new Wood();
         Wheat wheat = new Wheat();
         Sheep sheep = new Sheep();
-        return (resources.containsKey(warrior) && resources.get(warrior) >= nbMinToBuildArmyWarrior
-            && resources.containsKey(wood) && resources.get(wood) >= nbMinToBuildArmyWood
-            && resources.containsKey(wheat) && resources.get(wheat) >= nbMinToBuildArmyWheat
-            && resources.containsKey(sheep) && resources.get(sheep) >= nbMinToBuildArmySheep);
+        System.out.println(resources);
+        return resources.containsKey(warrior); //&& resources.get(warrior) >= nbMinToBuildArmyWarrior);
+            //    resources.containsKey(wood)  && (resources.get(wood) >= nbMinToBuildArmyWood);
+         //      && resources.containsKey(wheat) && (resources.get(wheat) >= nbMinToBuildArmyWheat)
+         //      && resources.containsKey(sheep) && (resources.get(sheep) >= nbMinToBuildArmySheep));
     }
 
     /**
@@ -92,6 +93,8 @@ public class Army extends Building{
     public boolean canBuildAt(Board board, Position pos){
         return ((board.getTile(pos) instanceof Terrestrial) && board.getTile(pos).getOwner() == null);
     }
+
+
 
 
     

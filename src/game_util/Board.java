@@ -174,21 +174,22 @@ public class Board{
             {0, 1}, {1, 1}, {1, 0},
             {1, -1}, {0, -1}
         };
-    
         Tile[] tiles = this.generateListOfTilesTerrestrial();
         int index = 0;
         this.fillBoard(); // Remplit d'abord le plateau avec des tuiles Sea
         while (index < tiles.length) {
             int x = (int) (Math.random() * this.size);
             int y = (int) (Math.random() * this.size);
+            Position pos = new Position(x, y);
             // Vérifie si la case est déjà occupée par une tuile terrestre
             if (this.board[x][y] instanceof Sea) { // Ne remplace que la mer
-                this.board[x][y] = tiles[index++];
-            } else { 
+                this.board[x][y] = tiles[index];
+            }
+            if (!(this.isValidPositionOfTile(pos))){ // Si la tuile placée n'a pas de voisin
                 // Trouver une case voisine disponible
                 int choiceDir, newX, newY;
                 boolean placed = false;
-                for (int i = 0; i < direction.length && !placed; i++) {
+                while (!(placed)) {
                     choiceDir = (int) (Math.random() * 8);
                     newX = x + direction[choiceDir][0];
                     newY = y + direction[choiceDir][1];
@@ -199,6 +200,7 @@ public class Board{
                         }
                     }
                 }
+                index++;
             }
         }
         return true;
