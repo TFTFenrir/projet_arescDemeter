@@ -1,6 +1,10 @@
 package game_util.building;
 
+import java.util.Map;
+
 import game_util.*;
+import game_util.resource.Resource;
+import game_util.resource.*;
 import game_util.tile.terrestre.Terrestrial;
 
 /**
@@ -33,4 +37,19 @@ public class Farm extends Building {
         return ((board.getTile(pos) instanceof Terrestrial) && board.getTile(pos).getOwner() == null);
     }
 
+        /**
+     * verify if the player can build a farm with his resources
+     * @param player the player who want to build the exploitation
+     * @return boolean if the player can build the farm
+     */
+    public boolean canBuildFarm(Player player) {
+        Map<Resource, Integer> resources = player.getAllResources();
+        Wood wood = new Wood();
+        Ore ore = new Ore();
+        if (resources.containsKey(ore) && resources.containsKey(wood) && resources.get(ore) >= 1 && resources.get(wood) >= 1) {
+            return true;
+        } else {
+            return false;
+        }
+    }
 }
