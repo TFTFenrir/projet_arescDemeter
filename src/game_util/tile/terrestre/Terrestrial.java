@@ -14,6 +14,13 @@ public class Terrestrial extends Tile{
      */
     public Terrestrial(Resource resource, String name){
         super(resource, name);
-    }    
+    }
+
+    /**
+     * harvest the resources on the tile
+     */
+    public void harvest(){
+        this.owner.addResource(this.resource, 1);
+    }
 
 }

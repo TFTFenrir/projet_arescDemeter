@@ -7,7 +7,7 @@ import game_util.building.*;
 /**
  * class to represent a tile in the game
  */
-public class Tile {
+public abstract class Tile {
     
     /**
      * attributes of the class
@@ -82,7 +82,7 @@ public class Tile {
     /**
      * allow to harvest according to the type of the tile
      */
-    //public abstract void harvest();
+    public abstract void harvest();
 
     /**
      * display the tile
