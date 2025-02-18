@@ -63,6 +63,16 @@ public class Port extends Building{
     }
 
     /**
+     * verify if a player can build a port
+     */
+    public boolean canBuildPort(Board board, Player player){
+        //TODO
+        //cette fonction doit vérifier que l'on veut construire sur une tuile
+        //voisine de la mer, que le joueur à le ressources necessaires, que 
+        //il y a 2 batiments sur toutes les tuiles du joueur
+    }
+
+    /**
      * verify if a player can build a port at a specific position
      * @param board the board of the game
      * @param pos the position where the player wants to build the port
@@ -71,6 +81,8 @@ public class Port extends Building{
     public boolean canBuildAt(Board board, Position pos) {
         
     }
+
+
 
     
 }
