@@ -5,6 +5,7 @@ import java.util.Random;
 import game_util.tile.*;
 import game_util.tile.aquatique.*;
 import game_util.tile.terrestre.*;
+import jdk.jshell.execution.DirectExecutionControl;
 
 /**
  * class to represent the board of the game
@@ -94,20 +95,20 @@ public class Board{
         if (this.board[pos.getX()][pos.getY()] instanceof Aquatique){
             return true;
         }
-        int[][] direction = {
-            {-1, -1},
-            {-1, 0},
-            {-1, 1},
-            {0, 1},
-            {1, 1},
-            {1, 0},
-            {1, -1},
-            {0, -1}
-        };
+        // int[][] direction = {
+        //     {-1, -1},
+        //     {-1, 0},
+        //     {-1, 1},
+        //     {0, 1},
+        //     {1, 1},
+        //     {1, 0},
+        //     {1, -1},
+        //     {0, -1}
+        // };
         if (this.board[pos.getX()][pos.getY()] instanceof Aquatique){
             return true;
         }
-        for (int[] direc : direction){
+        for (int[] direc : ALL_DIRECTIONS){
             int dx = direc[0] + pos.getX();
             int dy = direc[1] + pos.getY();
             if (dx >= 0 && dx < this.size && dy >= 0 && dy < this.size){
@@ -205,4 +206,7 @@ public class Board{
         }
         return true;
     }
+
+
+
 }
