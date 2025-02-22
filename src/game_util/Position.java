@@ -51,4 +51,13 @@ public class Position {
         Position other = (Position) o;
         return (this.getX() == other.getX()) && (this.getY() == other.getY());
     }
+
+    /**
+     * Returns a string representation of the position.
+     * @return A string representation of the position.
+     */
+    public String toString() {
+        return "(" + this.X + ", " + this.Y + ")";
+    }
+
 }

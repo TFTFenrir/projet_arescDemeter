@@ -29,9 +29,6 @@ public class Main {
                 board.generateBoard();
                 board.displayBoard();
 
-            
-                
-
         } catch (InputMismatchException e){
             
             System.out.println("La valeur entrée n'est pas correcte.");

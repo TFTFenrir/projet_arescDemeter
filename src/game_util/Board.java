@@ -3,7 +3,7 @@ package game_util;
 import game_util.tile.*;
 import game_util.tile.aquatique.*;
 import game_util.tile.terrestre.*;
-import java.util.Random;
+import java.util.*;
 
 /**
  * class to represent the board of the game
@@ -15,7 +15,7 @@ public class Board{
      */
     private int size;
     private Tile[][] board;
-    public static final int[][] direction = { {-1, -1}, {-1, 0}, {-1, 1}, {0, 1}, {1, 1}, {1, 0}, {1, -1}, {0, -1} };
+    public static final int[][] DIRECTION = { {-1, -1}, {-1, 0}, {-1, 1}, {0, 1}, {1, 1}, {1, 0}, {1, -1}, {0, -1} };
 
     /**
      * constructor of the class
@@ -95,10 +95,7 @@ public class Board{
         if (this.board[pos.getX()][pos.getY()] instanceof Aquatique){
             return true;
         }
-        if (this.board[pos.getX()][pos.getY()] instanceof Aquatique){
-            return true;
-        }
-        for (int[] direc : direction){
+        for (int[] direc : DIRECTION){
             int dx = direc[0] + pos.getX();
             int dy = direc[1] + pos.getY();
             if (dx >= 0 && dx < this.size && dy >= 0 && dy < this.size){
@@ -176,8 +173,8 @@ public class Board{
                     boolean placed = false;
                     while ((!placed && attempts < 8)) {
                         int choiceDir = (int) (Math.random() * 8);
-                        int newX = x + direction[choiceDir][0];
-                        int newY = y + direction[choiceDir][1];
+                        int newX = x + DIRECTION[choiceDir][0];
+                        int newY = y + DIRECTION[choiceDir][1];
                             if (newX >= 0 && newX < this.size && newY >= 0 && newY < this.size) {
                                 if (this.board[newX][newY] instanceof Sea) { // Vérifie si c'est bien une case maritime
                                 this.board[newX][newY] = tiles[index];
@@ -197,6 +194,13 @@ public class Board{
     return true;
     }
 
-    
+    /**
+     * check if a tile is a sea
+     * @param tile the tile to check
+     * @return true if the tile is a sea, else false
+     */
+    public boolean isLand(Tile tile) {
+            return tile instanceof Terrestrial;
+    }
 
 }
