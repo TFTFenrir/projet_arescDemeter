@@ -1,11 +1,9 @@
 package game_util;
 
-import java.util.Random;
-
 import game_util.tile.*;
 import game_util.tile.aquatique.*;
 import game_util.tile.terrestre.*;
-import jdk.jshell.execution.DirectExecutionControl;
+import java.util.Random;
 
 /**
  * class to represent the board of the game
@@ -17,6 +15,8 @@ public class Board{
      */
     private int size;
     private Tile[][] board;
+    public static final int[][] direction = { {-1, -1}, {-1, 0}, {-1, 1}, {0, 1}, {1, 1}, {1, 0}, {1, -1}, {0, -1} };
+
     /**
      * constructor of the class
      * @param size the size of the board
@@ -95,20 +95,10 @@ public class Board{
         if (this.board[pos.getX()][pos.getY()] instanceof Aquatique){
             return true;
         }
-        // int[][] direction = {
-        //     {-1, -1},
-        //     {-1, 0},
-        //     {-1, 1},
-        //     {0, 1},
-        //     {1, 1},
-        //     {1, 0},
-        //     {1, -1},
-        //     {0, -1}
-        // };
         if (this.board[pos.getX()][pos.getY()] instanceof Aquatique){
             return true;
         }
-        for (int[] direc : ALL_DIRECTIONS){
+        for (int[] direc : direction){
             int dx = direc[0] + pos.getX();
             int dy = direc[1] + pos.getY();
             if (dx >= 0 && dx < this.size && dy >= 0 && dy < this.size){
@@ -170,11 +160,6 @@ public class Board{
      * @return true if the board generated is valid, else false
      */
     public boolean generateBoard() {
-        int[][] direction = {
-            {-1, -1}, {-1, 0}, {-1, 1},
-            {0, 1}, {1, 1}, {1, 0},
-            {1, -1}, {0, -1}
-        };
         Tile[] tiles = this.generateListOfTilesTerrestrial();
         int index = 0;
         this.fillBoard(); // Remplit d'abord le plateau avec des tuiles Sea
@@ -185,28 +170,33 @@ public class Board{
             // Vérifie si la case est déjà occupée par une tuile terrestre
             if (this.board[x][y] instanceof Sea) { // Ne remplace que la mer
                 this.board[x][y] = tiles[index];
-            }
-            if (!(this.isValidPositionOfTile(pos))){ // Si la tuile placée n'a pas de voisin
-                // Trouver une case voisine disponible
-                int choiceDir, newX, newY;
-                boolean placed = false;
-                while (!(placed)) {
-                    choiceDir = (int) (Math.random() * 8);
-                    newX = x + direction[choiceDir][0];
-                    newY = y + direction[choiceDir][1];
-                    if (newX >= 0 && newX < this.size && newY >= 0 && newY < this.size) {
-                        if (this.board[newX][newY] instanceof Sea) { // Vérifie si c'est bien une case maritime
-                            this.board[newX][newY] = tiles[index++];
-                            placed = true;
+                if (!(this.isValidPositionOfTile(pos))){ // Si la tuile placée n'a pas de voisin
+                    // Trouver une case voisine disponible
+                    int attempts = 0;
+                    boolean placed = false;
+                    while ((!placed && attempts < 8)) {
+                        int choiceDir = (int) (Math.random() * 8);
+                        int newX = x + direction[choiceDir][0];
+                        int newY = y + direction[choiceDir][1];
+                            if (newX >= 0 && newX < this.size && newY >= 0 && newY < this.size) {
+                                if (this.board[newX][newY] instanceof Sea) { // Vérifie si c'est bien une case maritime
+                                this.board[newX][newY] = tiles[index];
+                                placed = true;
                         }
                     }
+                    attempts++;
                 }
-                index++;
+                if (!placed) {
+                    this.board[x][y] = new Sea(); // On remet la mer si le placement est impossible
+                    continue; // Reprend le `while` sans incrémenter l'index
+                }
             }
+            index++;
         }
-        return true;
+    }
+    return true;
     }
 
-
+    public void 
 
 }
