@@ -9,6 +9,7 @@ import game_util.resource.Resource;
 import game_util.resource.Sheep;
 import game_util.resource.Wood;
 import game_util.tile.Tile;
+import game_util.tile.terrestre.Terrestrial;
 
 /**
  * class to represent a port
@@ -65,7 +66,7 @@ public class Port extends Building{
     /**
      * verify if a player can build a port
      */
-    public boolean canBuildPort(Board board, Player player){
+    public boolean canBuild(Board board, Player player){
         //TODO
         //cette fonction doit vérifier que l'on veut construire sur une tuile
         //voisine de la mer, que le joueur à le ressources necessaires, que 
@@ -79,7 +80,7 @@ public class Port extends Building{
      * @return true if the port can be build, else false
      */
     public boolean canBuildAt(Board board, Position pos) {
-        
+        return ((board.getTile(pos) instanceof Terrestrial) && board.getTile(pos).getOwner() == null);
     }
 
 

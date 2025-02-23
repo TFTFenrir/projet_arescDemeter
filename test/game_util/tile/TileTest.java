@@ -51,7 +51,7 @@ public class TileTest {
         Tile tile = new Terrestrial(Ore,"Mountain");
         assertEquals(null, tile.getBuilding());
         Building building = new Army();
-        tile.putBuilding(building);
+        tile.setBuilding(building);
         assertEquals(building, tile.getBuilding());
     }
 
@@ -71,7 +71,7 @@ public class TileTest {
         Tile tile = new Terrestrial(wheat,"Pasturage");
         assertEquals(null, tile.getBuilding());
         Building building = new Army();
-        tile.putBuilding(building);
+        tile.setBuilding(building);
         assertEquals(building, tile.getBuilding());
     }
 
