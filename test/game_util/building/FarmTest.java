@@ -5,7 +5,6 @@ import game_util.Player;
 import game_util.resource.*;
 import game_util.tile.Tile;
 import game_util.tile.terrestre.Pasture;
-import game_util.tile.terrestre.Terrestrial;
 
 import static org.junit.jupiter.api.Assertions.*;
 
