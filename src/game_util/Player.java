@@ -43,6 +43,14 @@ public class Player{
     }
 
     /**
+     * Give us the buildings of the player
+     * @return  the buildings of the player
+     */
+    public Map<Building, Integer> getAllBuildings(){
+        return this.allBuildings;
+    }
+    
+    /**
      * Give us the count of resource of the player
      * @return the count of resource of the player
      */
@@ -78,7 +86,12 @@ public class Player{
      */
     public void removeResource(Resource resource, int quantity){
         if (this.allResources.containsKey(resource)){
-            this.allResources.put(resource, this.allResources.get(resource) - quantity);
+            int newQuantity = this.allResources.get(resource) - quantity;
+            if (newQuantity > 0) {
+                this.allResources.put(resource, newQuantity);
+            } else {
+                this.allResources.remove(resource);
+            }
         }
     }
 

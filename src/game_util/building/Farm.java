@@ -2,14 +2,14 @@ package game_util.building;
 
 import game_util.*;
 import game_util.resource.*;
-import game_util.tile.terrestre.Terrestrial;
+import game_util.tile.aquatique.Sea;
 import java.util.Map;
 
 /**
  * class that represent a farm
  */
 public class Farm extends Building {
-
+    
     /**
      * The constructor of the class Farm
      */
@@ -32,7 +32,7 @@ public class Farm extends Building {
      * @param pos the position
      */
     public boolean canBuildAt(Board board, Position pos){
-        return ((board.getTile(pos) instanceof Terrestrial) && board.getTile(pos).getOwner() == null);
+        return (!(board.getTile(pos) instanceof Sea) && board.getTile(pos).getOwner() == null);
     }
 
         /**
@@ -42,22 +42,9 @@ public class Farm extends Building {
      */
     public boolean canBuild(Player player) {
         Map<Resource, Integer> resources = player.getAllResources();
-        Wood wood = new Wood();
         Ore ore = new Ore();
-        if (resources.containsKey(ore) && resources.containsKey(wood) && resources.get(ore) >= 1 && resources.get(wood) >= 1) {
-            return true;
-        } else {
-            return false;
-        }
+        Wood wood = new Wood();
+        return resources.containsKey(ore) && resources.containsKey(wood) && resources.get(ore) >= 1 && resources.get(wood) >= 1;
     }
 
-    public boolean buildFarm(Player player, Board board, Position pos){
-        if (this.canBuild(player) && this.canBuildAt(board, pos)){
-            player.removeResource(new Wood(), multiplicatorResource);
-            player.removeResource(new Ore(), multiplicatorResource);
-            board.setBuilding(pos, this);
-            return true;
-        }
-        return false;
-    }
 }

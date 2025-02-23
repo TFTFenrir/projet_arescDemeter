@@ -93,6 +93,17 @@ public class Army extends Building{
         return ((board.getTile(pos) instanceof Terrestrial) && board.getTile(pos).getOwner() == null);
     }
 
+    public boolean buildArmy(Player player, Board board, Position pos){
+        if (this.canBuild(player) && this.canBuildAt(board, pos)){
+            player.removeResource(new Wood(), nbMinToBuildArmyWood);
+            player.removeResource(new Wheat(), nbMinToBuildArmyWheat);
+            player.removeResource(new Sheep(), nbMinToBuildArmySheep);
+            player.removeResource(new Warrior(), nbMinToBuildArmyWarrior);
+            board.setBuilding(pos, this);
+            return true;
+        }
+        return false;
+    }
 
 
 

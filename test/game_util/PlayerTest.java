@@ -40,5 +40,25 @@ public class PlayerTest {
         Player player1 = new Player("Player1");
         assertEquals("Le joueur Player1 possède 0 ressources.", player1.toString());
     }
+
+    @Test
+    public void testAddResource(){
+        Player player1 = new Player("Player1");
+        Resource resource = new Resource("Silver");
+        player1.addResource(resource, 1);
+        assertEquals(1, player1.getAllResources().size());
+        assertEquals(1, player1.getAllResources().get(resource));
+    }
     
+    @Test
+    public void testRemoveResource(){
+        Player player1 = new Player("Player1");
+        Resource resource = new Resource("Silver");
+        player1.addResource(resource, 1);
+        assertEquals(1, player1.getAllResources().size());
+        assertEquals(1, player1.getAllResources().get(resource));
+        player1.removeResource(resource, 1);
+        assertEquals(0, player1.getAllResources().size());
+    }
+
 }

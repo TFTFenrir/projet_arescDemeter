@@ -1,6 +1,8 @@
 package game_util;
 
+import game_util.building.Building;
 import game_util.building.Farm;
+import game_util.resource.*;
 import game_util.tile.*;
 import game_util.tile.aquatique.*;
 import game_util.tile.terrestre.*;
@@ -243,16 +245,54 @@ public class Board{
         System.out.println();
     }
 
+    
     /**
-     * set a building in the board
-     * @param pos the position of the building
-     * @param farm the building to put in the board
-     */
-    public void setBuilding(Position pos, Farm farm) {
-        this.board[pos.getX()][pos.getY()].setBuilding(farm);
+     * set the owner of a tile
+     * @param pos the position of the tile
+     * @param player the player who will be the owner of the tile
+     */        
+    public void setTileOwner(Position pos, Player player) {
+        this.board[pos.getX()][pos.getY()].setOwner(player);
+        this.board[pos.getX()][pos.getY()].setOwner(player);
+
     }
 
+    /**
+     * set the building of a tile
+     * @param pos the position of the tile
+     * @param building the building to put on the tile
+     */
+    public void setTileBuilding(Position pos, Building building) {
+        this.board[pos.getX()][pos.getY()].setBuilding(building);
+    }
     
+    /**
+     * build a farm
+     * @param player the player who want to build the farm
+     * @param pos the position of the farm
+     */
+    public void buildFarm(Player player, Position pos) {
+        Farm farm = new Farm();
+        Resource wood = new Wood();
+        Resource ore = new Ore();
+        if (/**farm.canBuild(player)*/ true && farm.canBuildAt(this, pos)) {
+            player.removeResource(wood, 1);
+            player.removeResource(ore, 1);
+            this.setTileOwner(pos, player);
+            this.setTileBuilding(pos, farm);
+            System.out.println(player.getName() + " a construit une ferme à la position " + pos);
+        } else {
+            System.out.println("Impossible de construire une ferme à la position " + pos);
+        }
+    }
     
+    /**
+     * build a camp
+     * @param player the player who want to build the camp
+     * @param pos the position of the camp
+     */
+    public void buildCamp(Player player, Position pos) {
+        // TODO
+    }
     
 }
