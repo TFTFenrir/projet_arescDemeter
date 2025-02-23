@@ -29,14 +29,14 @@ public class Camp extends Building{
      * @param pos the position where the player wants to build the camp
      */
     public boolean canBuildAt(Board board, Position pos) {
-        
+        //TODO
     }
 
     /**
      * verify if a player can build a camp with his resources
      * @return boolean if the camp can be build
      */
-    public boolean canBuildCamp(Player player){
+    public boolean canBuild(Player player){
         Map<Resource, Integer> resources = player.getAllResources();
         Wood wood = new Wood();
         Ore ore = new Ore();
@@ -47,5 +47,7 @@ public class Camp extends Building{
             return false;
         }
     }
+
+    
 
 }

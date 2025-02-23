@@ -1,7 +1,7 @@
 package game_util.tile.terrestre;
 
-import game_util.tile.*;
 import game_util.resource.*;
+import game_util.tile.*;
 
 /**
  * class to represent a terrestrial tile

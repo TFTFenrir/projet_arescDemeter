@@ -1,7 +1,5 @@
 package game_util.building;
 
-import java.util.Map;
-
 import game_util.*;
 import game_util.resource.Resource;
 import game_util.resource.Sheep;
@@ -9,6 +7,7 @@ import game_util.resource.Warrior;
 import game_util.resource.Wheat;
 import game_util.resource.Wood;
 import game_util.tile.terrestre.Terrestrial;
+import java.util.Map;
 
 /**
  * class to represent an army in the game
@@ -72,7 +71,7 @@ public class Army extends Building{
      * @param player the player who wants to build the army
      * @return boolean if the army can be build
      */
-    public boolean canBuildArmyDuringTheGame(Player player){
+    public boolean canBuild(Player player){
         Map<Resource, Integer> resources = player.getAllResources();
         Warrior warrior = new Warrior();
         Wood wood = new Wood();

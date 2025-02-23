@@ -1,5 +1,6 @@
 package game_util;
 
+import game_util.building.Farm;
 import game_util.tile.*;
 import game_util.tile.aquatique.*;
 import game_util.tile.terrestre.*;
@@ -78,7 +79,6 @@ public class Board{
                 System.out.print("┏━━━━━━━━");
             }
             System.out.println("┓");
-    
             for (int j = 0; j < this.size; j++) {
                 System.out.print("┃ ");
                 this.board[i][j].displayTile();
@@ -87,7 +87,6 @@ public class Board{
                 System.out.print(" ");
             }
             System.out.println("┃");
-    
             for (int j = 0; j < this.size; j++) {
                 System.out.print("┗━━━━━━━━");
             }
@@ -244,4 +243,16 @@ public class Board{
         System.out.println();
     }
 
+    /**
+     * set a building in the board
+     * @param pos the position of the building
+     * @param farm the building to put in the board
+     */
+    public void setBuilding(Position pos, Farm farm) {
+        this.board[pos.getX()][pos.getY()].setBuilding(farm);
+    }
+
+    
+    
+    
 }

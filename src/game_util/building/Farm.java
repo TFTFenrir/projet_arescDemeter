@@ -1,11 +1,9 @@
 package game_util.building;
 
-import java.util.Map;
-
 import game_util.*;
-import game_util.resource.Resource;
 import game_util.resource.*;
 import game_util.tile.terrestre.Terrestrial;
+import java.util.Map;
 
 /**
  * class that represent a farm
@@ -42,7 +40,7 @@ public class Farm extends Building {
      * @param player the player who want to build the exploitation
      * @return boolean if the player can build the farm
      */
-    public boolean canBuildFarm(Player player) {
+    public boolean canBuild(Player player) {
         Map<Resource, Integer> resources = player.getAllResources();
         Wood wood = new Wood();
         Ore ore = new Ore();
@@ -51,5 +49,15 @@ public class Farm extends Building {
         } else {
             return false;
         }
+    }
+
+    public boolean buildFarm(Player player, Board board, Position pos){
+        if (this.canBuild(player) && this.canBuildAt(board, pos)){
+            player.removeResource(new Wood(), multiplicatorResource);
+            player.removeResource(new Ore(), multiplicatorResource);
+            board.setBuilding(pos, this);
+            return true;
+        }
+        return false;
     }
 }

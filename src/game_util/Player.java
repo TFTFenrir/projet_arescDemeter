@@ -82,6 +82,36 @@ public class Player{
         }
     }
 
-    
+    /**
+     * Add a building to the player
+     * @param building the building to add
+     * @param quantity the quantity of the building
+     */
+    public void addBuilding(Building building, int quantity){
+        if (this.allBuildings.containsKey(building)){
+            this.allBuildings.put(building, this.allBuildings.get(building) + quantity);
+        } else {
+            this.allBuildings.put(building, quantity);
+        }
+    }
 
+    /**
+     * Remove a building to the player
+     * @param building the building to remove
+     * @param quantity the quantity of the building
+     */
+    public void removeBuilding(Building building, int quantity){
+        if (this.allBuildings.containsKey(building)){
+            this.allBuildings.put(building, this.allBuildings.get(building) - quantity);
+        }
+    }
+
+    /**
+     * Give us the count of building of the player
+     * @return the count of building of the player
+     */     
+    public int countOfBuilding(){
+        return this.allBuildings.size();
+    }
+    
 }

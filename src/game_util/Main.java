@@ -1,14 +1,20 @@
 package game_util;
 
+import game_util.building.*;
+import game_util.resource.*;
 import java.util.*;
 
 public class Main {
+
+    public static final Resource Warrior = new Warrior();
+    public static final Building Farm = new Farm();
+
 
     public static void main(String[] args) throws InputMismatchException {
 
         Scanner sc = new Scanner(System.in);
         List<Player> players = new ArrayList<Player>();
-        // boolean gameEnded = false;
+        boolean gameEnded = false;
 
         try{    
                 System.out.print("Bienvenue dans notre Projet !!!!\n\n");
@@ -36,16 +42,34 @@ public class Main {
                 /* Affiche les Tiles sans propriétaires */
                 board.displayTilesByOwner(null);
                 
-        } catch (InputMismatchException e){
+                for (Player player : players) {
+                    System.out.println(player);
+                    player.addResource(Warrior, 30);
+                    player.addBuilding(Farm, 2);
+                    System.out.println(player + " possède " + player.countOfBuilding() + " bâtiments.");
+                    System.out.println(player + " possède " + player.countOfResource() + " ressources.");
+                }
+
+                System.out.print("Veuillez entrer la position où vous voulez construire votre ferme : (sous la forme (x,y)) ");
+                String pos = sc.nextLine();
+                sc.nextLine();
+
+                // board.buildFarm(players.get(0), board, pos);
+                
+                
+                
+                } catch (InputMismatchException e){
+                    
+                    System.out.println("La valeur entrée n'est pas correcte.");
+        
+                } finally {
+        
+                    sc.close();
+                    
+                }
+        
+                }
+                
             
-            System.out.println("La valeur entrée n'est pas correcte.");
-
-        } finally {
-
-            sc.close();
-
-        }
-
-    }
     
 }
