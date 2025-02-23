@@ -1,8 +1,8 @@
 package game_util.tile;
 
 import game_util.*;
-import game_util.resource.Resource;
 import game_util.building.*;
+import game_util.resource.Resource;
 
 /**
  * class to represent a tile in the game
@@ -75,7 +75,7 @@ public abstract class Tile {
      * set a building on the tile
      * @param building the building to put on the tile
      */
-    public void putBuilding(Building building){
+    public void setBuilding(Building building){
         this.building = building;
     }
     
@@ -87,8 +87,28 @@ public abstract class Tile {
     /**
      * display the tile
      */
-    public void displayTile(){ 
+    public void displayTile(){
         System.out.print(this.getName().substring(0, 2));
+    }
+
+    /**
+     * display the building
+     */
+    public void displayBuilding(){
+        if (this.owner == null) 
+            System.out.print("--");
+        else
+            System.out.print(this.getName().substring(0, 2));
+    }
+
+    /**
+     * display the owner
+     */
+    public void displayOwner(){
+        if (this.owner == null) 
+            System.out.print("..");
+        else
+            System.out.print(this.owner.getName().substring(0, 2));
     }
 
 }

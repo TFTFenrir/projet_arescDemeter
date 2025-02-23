@@ -51,13 +51,6 @@ public abstract class Building {
     }
 
     /**
-     * display the building
-     */
-    public void displayBuilding(){ 
-        System.out.print(this.getName().substring(0, 2));
-    }
-
-    /**
      * Return if th building can build in a position
      * @param pos the position 
      * @return boolean

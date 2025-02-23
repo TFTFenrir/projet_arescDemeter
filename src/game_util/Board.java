@@ -72,17 +72,26 @@ public class Board{
     /**
      * display the board
      */
-    public void displayBoard(){
-        for (int i = 0; i < this.size; i++){
-            for (int j = 0; j < this.size; j++){
-                System.out.print(" | ");
-                this.board[i][j].displayTile();
-                // System.out.print(this.board[i][j].getBuilding().displayBuilding());
-                // System.out.print(this.board[i][j].getOwner().displayPlayer());
-
+    public void displayBoard() {
+        for (int i = 0; i < this.size; i++) {
+            for (int j = 0; j < this.size; j++) {
+                System.out.print("┏━━━━━━━━");
             }
-            System.out.print(" |");
-            System.out.println();
+            System.out.println("┓");
+    
+            for (int j = 0; j < this.size; j++) {
+                System.out.print("┃ ");
+                this.board[i][j].displayTile();
+                this.board[i][j].displayBuilding();
+                this.board[i][j].displayOwner();
+                System.out.print(" ");
+            }
+            System.out.println("┃");
+    
+            for (int j = 0; j < this.size; j++) {
+                System.out.print("┗━━━━━━━━");
+            }
+            System.out.println("┛");
         }
     }
 
@@ -195,12 +204,44 @@ public class Board{
     }
 
     /**
-     * check if a tile is a sea
-     * @param tile the tile to check
-     * @return true if the tile is a sea, else false
+     * get the tiles of the board that belong to a specific player
+     * @param owner the player whose tiles we want to get
+     * @return the tiles of the board that belong to a specific player
      */
-    public boolean isLand(Tile tile) {
-            return tile instanceof Terrestrial;
+    public List<Position> getTilesByOwner(Player owner) {
+        List<Position> tilesByOwner = new ArrayList<>();
+        for (int i = 0; i < size; i++) {
+            for (int j = 0; j < size; j++) {
+                if (owner == null) {
+                    if (board[i][j].getOwner() == null) {
+                        tilesByOwner.add(new Position(i, j));
+                    }
+                } else {
+                    if (board[i][j].getOwner() != null && board[i][j].getOwner().equals(owner)) {
+                        tilesByOwner.add(new Position(i, j));
+                    }
+                }
+            }
+        }
+        return tilesByOwner;
+    }
+
+    /**
+     * Display the tiles of the board that belong to a specific player
+     * @param owner the player whose tiles we want to display
+     * @return void
+    */
+    public void displayTilesByOwner(Player owner) {
+        List<Position> tilesByOwner = getTilesByOwner(owner);
+        if (owner == null) {
+            System.out.println("Les tuiles sans propriétaire sont : ");
+        } else {
+            System.out.println("Les tuiles appartenant à " + owner.getName() + " sont : ");
+        }
+        for (Position pos : tilesByOwner) {
+            System.out.print(pos + " ");
+        }
+        System.out.println();
     }
 
 }
