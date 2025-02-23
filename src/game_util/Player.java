@@ -1,5 +1,6 @@
 package game_util;
 
+import game_util.building.Building;
 import java.util.*;
 import game_util.resource.Resource;
 
@@ -13,6 +14,7 @@ public class Player{
      */
     private String name;
     private Map<Resource, Integer> allResources;
+    private Map<Building, Integer> allBuildings;
 
     /**
      * Constructor of the class Player
@@ -21,6 +23,7 @@ public class Player{
     public Player(String name){
         this.name = name;
         this.allResources = new HashMap<Resource, Integer>();
+        this.allBuildings = new HashMap<Building, Integer>();
     }
 
     /**
@@ -67,4 +70,18 @@ public class Player{
             this.allResources.put(resource, quantity);
         }
     }
+
+    /**
+     * Remove a resource to the player
+     * @param resource the resource to remove
+     * @param quantity the quantity of the resource
+     */
+    public void removeResource(Resource resource, int quantity){
+        if (this.allResources.containsKey(resource)){
+            this.allResources.put(resource, this.allResources.get(resource) - quantity);
+        }
+    }
+
+    
+
 }
