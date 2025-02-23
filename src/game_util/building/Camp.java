@@ -8,6 +8,7 @@ import game_util.Position;
 import game_util.resource.Ore;
 import game_util.resource.Resource;
 import game_util.resource.Wood;
+import game_util.tile.terrestre.Terrestrial;
 
 public class Camp extends Building{
 
@@ -29,7 +30,7 @@ public class Camp extends Building{
      * @param pos the position where the player wants to build the camp
      */
     public boolean canBuildAt(Board board, Position pos) {
-        //TODO
+        return ((board.getTile(pos) instanceof Terrestrial) && board.getTile(pos).getOwner() == null);
     }
 
     /**

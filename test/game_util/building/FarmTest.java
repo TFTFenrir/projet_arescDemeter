@@ -3,6 +3,8 @@ import org.junit.jupiter.api.*;
 
 import game_util.Player;
 import game_util.resource.*;
+import game_util.tile.Tile;
+import game_util.tile.terrestre.Pasture;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -27,7 +29,9 @@ public class FarmTest {
     @Test 
     public void testDisplayBuilding() {
         Farm farm = new Farm();
-        farm.displayBuilding();
+        Tile tile = new Pasture();
+        tile.setBuilding(farm);
+        tile.displayBuilding();
         assertEquals("Fa", farm.getName().substring(0, 2));
     }
 
@@ -55,7 +59,7 @@ public class FarmTest {
         Player player = new Player("player");
         player.addResource(new Ore(), 1);
         player.addResource(new Wood(), 1);
-        assertTrue(farm.canBuildFarm(player));
+        assertTrue(farm.canBuild(player));
     }
 
 }

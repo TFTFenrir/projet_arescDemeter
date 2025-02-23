@@ -59,12 +59,12 @@ public class ArmyTest {
         Wood wood = new Wood();
         Wheat wheat = new Wheat();
         Sheep sheep = new Sheep();
-        assertFalse(army.canBuildArmyDuringTheGame(player));
+        assertFalse(army.canBuild(player));
         player.addResource(warrior, 100);
         player.addResource(wood, 100);
         player.addResource(wheat, 100);
         player.addResource(sheep, 100);
-        assertTrue(army.canBuildArmyDuringTheGame(player));
+        assertTrue(army.canBuild(player));
     }
 
     @Test
