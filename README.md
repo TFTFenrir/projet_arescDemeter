@@ -133,7 +133,59 @@ A ce stade, les seules "difficultés" à résoudre sont :
 
 ### Atteinte des objectifs
 
+Concernant la classe Building, nous avons défini une structure de base pour représenter les différents types de bâtiments que les joueurs peuvent construire sur le plateau. Voici un résumé des principales caractéristiques et méthodes de cette classe et de ses sous-classes :
+
+Attributs de la classe Building
+
+    size : La taille du bâtiment.
+    multiplicatorResource : Un multiplicateur appliqué aux ressources obtenues par le bâtiment.
+    name : Le nom du bâtiment.
+
+Méthodes de la classe Building
+
+    Building(int size, int multiplicatorResource, String name) : Constructeur de la classe Building.
+    getName() : Retourne le nom du bâtiment.
+    getSize() : Retourne la taille du bâtiment.
+    getMultiplicatorResource() : Retourne le multiplicateur de ressources du bâtiment.
+    canBuildAt(Board board, Position pos) : Méthode abstraite pour vérifier si le bâtiment peut être construit à la position donnée sur le plateau.
+
+Sous-classes de Building
+
+Nous avons créé plusieurs sous-classes de Building pour représenter différents types de bâtiments, chacun avec ses propres caractéristiques et méthodes spécifiques.
+
+Farm
+
+La classe Farm représente une ferme que les joueurs peuvent construire pour produire des ressources. Voici les principales méthodes de cette classe :
+
+    Farm() : Constructeur de la classe Farm.
+    evolveToExploitation() : Fait évoluer la ferme en exploitation, augmentant sa taille et son multiplicateur de ressources.
+    canBuild(Player player) : Vérifie si le joueur a suffisamment de ressources pour construire une ferme.
+    canBuildAt(Board board, Position pos) : Vérifie si une ferme peut être construite à la position donnée sur le plateau.
+
+Army
+
+La classe Army représente une armée que les joueurs peuvent construire pour défendre leurs territoires ou attaquer d'autres joueurs. Voici les principales méthodes de cette classe :
+
+    Army() : Constructeur de la classe Army.
+    getNbWarrior() : Retourne le nombre de guerriers dans l'armée.
+    addWarrior() : Ajoute un guerrier à l'armée.
+    verifyNbWarrior() : Vérifie si l'armée a le nombre requis de guerriers.
+    evoluteToCamp() : Fait évoluer l'armée en camp, augmentant son multiplicateur de ressources.
+    canBuild(Player player) : Vérifie si le joueur a suffisamment de ressources pour construire une armée.
+    canBuildAt(Board board, Position pos) : Vérifie si une armée peut être construite à la position donnée sur le plateau.
+
 ### Difficultés restant à résoudre
+
+Gestion des ressources : Assurer que les joueurs ont les ressources nécessaires pour construire les bâtiments.
+Positionnement des bâtiments : Vérifier que les bâtiments peuvent être construits aux positions spécifiées sur le plateau.
+Évolution des bâtiments : Implémenter la logique pour faire évoluer les bâtiments (par exemple, faire évoluer une ferme en exploitation ou une armée en camp).
+
+Cependant, pour la finaliser ce livrable correctement, il reste à :
+    Finaliser l'UML : Factoriser correctement les codes qui peuvent l'être, organiser correctement les méthodes pour pas que de classes soit trop encombrées.
+    Finaliser les tests : Écrire des tests complets pour vérifier le bon fonctionnement des méthodes de construction et d'évolution des bâtiments.
+    Optimiser le code : Améliorer l'efficacité des méthodes de vérification et de construction des bâtiments.
+    Intégration avec le reste du projet : Assurer que les classes Building et leurs sous-classes s'intègrent bien avec les autres parties du projet, notamment les classes Player et Board.
+    Finaliser le Main : Écrire les différentes lignes de code permettant de respecter l'énoncé de ce livrable.
 
 ## Livrable 3
 
