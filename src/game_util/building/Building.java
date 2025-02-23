@@ -56,11 +56,5 @@ public abstract class Building {
      * @return boolean
      */
     public abstract boolean canBuildAt(Board board, Position pos);
-    
-    /**
-     * Return if the player can build the building
-     * @param player the player
-     * @return boolean
-     */
-    public abstract boolean canBuild(Player player);
+
 }

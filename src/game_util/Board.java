@@ -1,12 +1,13 @@
 package game_util;
 
-import game_util.building.Building;
-import game_util.building.Farm;
+import game_util.building.*;
 import game_util.resource.*;
 import game_util.tile.*;
 import game_util.tile.aquatique.*;
 import game_util.tile.terrestre.*;
 import java.util.*;
+
+import org.junit.experimental.theories.internal.AllMembersSupplier;
 
 /**
  * class to represent the board of the game
@@ -291,8 +292,21 @@ public class Board{
      * @param player the player who want to build the camp
      * @param pos the position of the camp
      */
-    public void buildCamp(Player player, Position pos) {
-        // TODO
+    public boolean buildArmy(Player player, Board board, Position pos){
+        Army army = new Army();
+        Resource wood = new Wood();
+        Resource wheat = new Wheat();
+        Resource sheep = new Sheep();
+        Resource warrior = new Warrior();
+        if (army.canBuild(player)  && this.canBuildAt(board, pos)){
+            player.removeResource(new Wood(), nbMinToBuildArmyWood);
+            player.removeResource(new Wheat(), nbMinToBuildArmyWheat);
+            player.removeResource(new Sheep(), nbMinToBuildArmySheep);
+            player.removeResource(new Warrior(), nbMinToBuildArmyWarrior);
+            board.setTileBuilding(pos, this);
+            return true;
+        }
+        return false;
     }
     
 }

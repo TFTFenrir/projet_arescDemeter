@@ -14,11 +14,11 @@ import java.util.Map;
  */
 public class Army extends Building{
 
-    private static final int nbMinToBuildArmyWarrior = 1;
-    private static final int nbMinToBuildArmyWood = 1;
-    private static final int nbMinToBuildArmySheep = 1;
-    private static final int nbMinToBuildArmyWheat = 1;
-    private static final int nbMaxForAnArmy = 5;
+    public static final int nbMinToBuildArmyWarrior = 1;
+    public static final int nbMinToBuildArmyWood = 1;
+    public static final int nbMinToBuildArmySheep = 1;
+    public static final int nbMinToBuildArmyWheat = 1;
+    public static final int nbMaxForAnArmy = 5;
 
     /**
      * attributes of the class Army
@@ -92,20 +92,5 @@ public class Army extends Building{
     public boolean canBuildAt(Board board, Position pos){
         return ((board.getTile(pos) instanceof Terrestrial) && board.getTile(pos).getOwner() == null);
     }
-
-    public boolean buildArmy(Player player, Board board, Position pos){
-        if (this.canBuild(player) && this.canBuildAt(board, pos)){
-            player.removeResource(new Wood(), nbMinToBuildArmyWood);
-            player.removeResource(new Wheat(), nbMinToBuildArmyWheat);
-            player.removeResource(new Sheep(), nbMinToBuildArmySheep);
-            player.removeResource(new Warrior(), nbMinToBuildArmyWarrior);
-            board.setBuilding(pos, this);
-            return true;
-        }
-        return false;
-    }
-
-
-
     
 }

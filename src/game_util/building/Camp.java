@@ -1,14 +1,9 @@
 package game_util.building;
 
-import java.util.Map;
-
-import game_util.Board;
-import game_util.Player;
-import game_util.Position;
-import game_util.resource.Ore;
-import game_util.resource.Resource;
-import game_util.resource.Wood;
+import game_util.*;
+import game_util.resource.*;
 import game_util.tile.terrestre.Terrestrial;
+import java.util.Map;
 
 public class Camp extends Building{
 
@@ -37,7 +32,7 @@ public class Camp extends Building{
      * verify if a player can build a camp with his resources
      * @return boolean if the camp can be build
      */
-    public boolean canBuild(Player player){
+    public boolean canBuildCamp(Player player){
         Map<Resource, Integer> resources = player.getAllResources();
         Wood wood = new Wood();
         Ore ore = new Ore();
