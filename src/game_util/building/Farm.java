@@ -2,8 +2,8 @@ package game_util.building;
 
 import game_util.*;
 import game_util.resource.*;
-import game_util.tile.aquatique.Sea;
-import java.util.Map;
+import game_util.tile.aquatique.*;
+import java.util.*;
 
 /**
  * class that represent a farm

@@ -1,15 +1,11 @@
 package game_util.building;
 
-import java.util.Map;
+import java.util.*;
 
-import game_util.Board;
-import game_util.Player;
-import game_util.Position;
-import game_util.resource.Resource;
-import game_util.resource.Sheep;
-import game_util.resource.Wood;
-import game_util.tile.Tile;
-import game_util.tile.terrestre.Terrestrial;
+import game_util.*;
+import game_util.resource.*;
+import game_util.tile.*;
+import game_util.tile.terrestre.*;
 
 /**
  * class to represent a port

@@ -1,13 +1,9 @@
 package game_util.building;
 
 import game_util.*;
-import game_util.resource.Resource;
-import game_util.resource.Sheep;
-import game_util.resource.Warrior;
-import game_util.resource.Wheat;
-import game_util.resource.Wood;
-import game_util.tile.terrestre.Terrestrial;
-import java.util.Map;
+import game_util.resource.*;
+import game_util.tile.terrestre.*;
+import java.util.*;
 
 /**
  * class to represent an army in the game

@@ -2,8 +2,8 @@ package game_util.building;
 
 import game_util.*;
 import game_util.resource.*;
-import game_util.tile.terrestre.Terrestrial;
-import java.util.Map;
+import game_util.tile.terrestre.*;
+import java.util.*;
 
 public class Camp extends Building{
 
