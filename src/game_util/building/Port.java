@@ -5,6 +5,7 @@ import java.util.*;
 import game_util.*;
 import game_util.resource.*;
 import game_util.tile.*;
+import game_util.tile.aquatique.Aquatique;
 import game_util.tile.terrestre.*;
 
 /**
@@ -60,26 +61,39 @@ public class Port extends Building{
     }
 
     /**
-     * verify if a player can build a port
+    * Verifies if a player can build a port at a specific position
+    * To do so, the tile must be next to the sea, the player must have the necessary resources
+    * and the player has two buildings on all the tiles he owns.
+    * @param board the game board
+    * @param player the player who wants to build the port
+    * @param pos the position where the player wants to build the port
+    * @return true if the port can be built, otherwise false
      */
-    public boolean canBuild(Board board, Player player){
-        //TODO
-        //cette fonction doit vérifier que l'on veut construire sur une tuile
-        //voisine de la mer, que le joueur à le ressources necessaires, que 
-        //il y a 2 batiments sur toutes les tuiles du joueur
+    public boolean canBuildPort	(Board board, Player player, Position pos) {
+        if (canBuildAt(board, pos)) {
+            if (canBuildPortWithResources(player)) {
+                return is2BatimentsOnAllTiles(board, player);
+            }
+        }
+        return false;
     }
 
     /**
      * verify if a player can build a port at a specific position
-     * @param board the board of the game
+     * To do so, the tile must be next to an aquatic tile, on a terrestrial tile, and tile tile must not have a building
+     * @param board the game board
      * @param pos the position where the player wants to build the port
-     * @return true if the port can be build, else false
+     * @return true if the port can be built, otherwise false
      */
-    public boolean canBuildAt(Board board, Position pos) {
-        return ((board.getTile(pos) instanceof Terrestrial) && board.getTile(pos).getOwner() == null);
-    }
-
-
-
-    
+    public boolean canBuildAt(Board board, Position pos){
+        Tile tile = board.getTile(pos);
+        if (tile instanceof Terrestrial){
+            if (tile.getBuilding() == null){
+                //TODO : Vérifier les tuiles autour de celle où on veut construire le port
+                //TODO : Vérifier que la tuile est bien à côté de l'eau
+                return true;
+            }
+        }
+        return false;  
+}
 }
