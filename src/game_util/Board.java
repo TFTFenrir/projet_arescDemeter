@@ -216,11 +216,13 @@ public class Board{
             for (int j = 0; j < size; j++) {
                 if (owner == null) {
                     if (board[i][j].getOwner() == null) {
+                        if(board[i][j] instanceof Terrestrial){
+                            tilesByOwner.add(new Position(i, j));
+                        }
+                    } else {
+                        if (board[i][j].getOwner() != null && board[i][j].getOwner().equals(owner)) {
                         tilesByOwner.add(new Position(i, j));
-                    }
-                } else {
-                    if (board[i][j].getOwner() != null && board[i][j].getOwner().equals(owner)) {
-                        tilesByOwner.add(new Position(i, j));
+                        }
                     }
                 }
             }
@@ -290,6 +292,7 @@ public class Board{
      * @param player the player who want to build the camp
      * @param pos the position of the camp
      */
+<<<<<<< HEAD
     public boolean buildArmy(Player player, Position pos){
         Army army = new Army();
         if (army.canBuild(player)  && army.canBuildAt(this, pos)){
@@ -305,5 +308,23 @@ public class Board{
         System.out.println("Impossible de construire une armée à la position " + pos);
         return false;
     }
+=======
+    // public boolean buildArmy(Player player, Board board, Position pos){
+    //     Army army = new Army();
+    //     Resource wood = new Wood();
+    //     Resource wheat = new Wheat();
+    //     Resource sheep = new Sheep();
+    //     Resource warrior = new Warrior();
+    //     if (army.canBuild(player)  && this.canBuildAt(board, pos)){
+    //         player.removeResource(new Wood(), nbMinToBuildArmyWood);
+    //         player.removeResource(new Wheat(), nbMinToBuildArmyWheat);
+    //         player.removeResource(new Sheep(), nbMinToBuildArmySheep);
+    //         player.removeResource(new Warrior(), nbMinToBuildArmyWarrior);
+    //         board.setTileBuilding(pos, this);
+    //         return true;
+    //     }
+    //     return false;
+    // }
+>>>>>>> 632ab8083c68808f167c88339405d0687fd5baa8
     
 }

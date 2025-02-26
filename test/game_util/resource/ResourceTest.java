@@ -29,10 +29,4 @@ public class ResourceTest {
         assertFalse(beef.equals(fish));
     }
 
-    @Test
-    public void testToString(){
-        Resource fish = new Resource("Fish");
-        assertEquals("La ressource est Fish.", fish.toString());
-    }
-
 }
