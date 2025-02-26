@@ -175,7 +175,7 @@ public class Board{
             Position pos = new Position(x, y);
             // Vérifie si la case est déjà occupée par une tuile terrestre
             if (this.board[x][y] instanceof Sea) { // Ne remplace que la mer
-                this.board[x][y] = tiles[index];
+                this.board[x][y] = tiles[index++];
                 if (!(this.isValidPositionOfTile(pos))){ // Si la tuile placée n'a pas de voisin
                     // Trouver une case voisine disponible
                     int attempts = 0;
@@ -186,7 +186,9 @@ public class Board{
                         int newY = y + DIRECTION[choiceDir][1];
                             if (newX >= 0 && newX < this.size && newY >= 0 && newY < this.size) {
                                 if (this.board[newX][newY] instanceof Sea) { // Vérifie si c'est bien une case maritime
-                                this.board[newX][newY] = tiles[index];
+                                Tile tile = this.choiceTerrestrialTile();
+                                this.board[newX][newY] = tile;
+                                index++;   
                                 placed = true;
                         }
                     }
@@ -214,13 +216,11 @@ public class Board{
             for (int j = 0; j < size; j++) {
                 if (owner == null) {
                     if (board[i][j].getOwner() == null) {
-                        if(board[i][j] instanceof Terrestrial){
-                            tilesByOwner.add(new Position(i, j));
-                        }
-                    } else {
-                        if (board[i][j].getOwner() != null && board[i][j].getOwner().equals(owner)) {
                         tilesByOwner.add(new Position(i, j));
-                        }
+                    }
+                } else {
+                    if (board[i][j].getOwner() != null && board[i][j].getOwner().equals(owner)) {
+                        tilesByOwner.add(new Position(i, j));
                     }
                 }
             }
@@ -254,8 +254,6 @@ public class Board{
      */        
     public void setTileOwner(Position pos, Player player) {
         this.board[pos.getX()][pos.getY()].setOwner(player);
-        this.board[pos.getX()][pos.getY()].setOwner(player);
-
     }
 
     /**
@@ -292,21 +290,20 @@ public class Board{
      * @param player the player who want to build the camp
      * @param pos the position of the camp
      */
-    // public boolean buildArmy(Player player, Board board, Position pos){
-    //     Army army = new Army();
-    //     Resource wood = new Wood();
-    //     Resource wheat = new Wheat();
-    //     Resource sheep = new Sheep();
-    //     Resource warrior = new Warrior();
-    //     if (army.canBuild(player)  && this.canBuildAt(board, pos)){
-    //         player.removeResource(new Wood(), nbMinToBuildArmyWood);
-    //         player.removeResource(new Wheat(), nbMinToBuildArmyWheat);
-    //         player.removeResource(new Sheep(), nbMinToBuildArmySheep);
-    //         player.removeResource(new Warrior(), nbMinToBuildArmyWarrior);
-    //         board.setTileBuilding(pos, this);
-    //         return true;
-    //     }
-    //     return false;
-    // }
+    public boolean buildArmy(Player player, Position pos){
+        Army army = new Army();
+        if (army.canBuild(player)  && army.canBuildAt(this, pos)){
+            player.removeResource(new Wood(), army.nbMinToBuildArmyWood);
+            player.removeResource(new Wheat(), army.nbMinToBuildArmyWheat);
+            player.removeResource(new Sheep(), army.nbMinToBuildArmySheep);
+            player.removeResource(new Warrior(), army.nbMinToBuildArmyWarrior);
+            this.setTileOwner(pos, player); // Set the owner of the tile
+            this.setTileBuilding(pos, army);
+            System.out.println(player.getName() + " a construit une armée à la position " + pos);
+            return true;
+        }
+        System.out.println("Impossible de construire une armée à la position " + pos);
+        return false;
+    }
     
 }

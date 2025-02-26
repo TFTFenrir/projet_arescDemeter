@@ -1,5 +1,7 @@
 package game_util.resource;
 
+import java.util.Objects;
+
 /**
  * Class to represent a resource in the game
  */
@@ -31,10 +33,19 @@ public class Resource{
      * @return return true if o is a resource with same name
      */
     public boolean equals(Object o) {
-    if (!(o instanceof Resource))
-       return false;
-    Resource other = (Resource) o;
-    return this.getName() == other.getName();
+        if (this == o) return true;
+        if (!(o instanceof Resource)) return false;
+        Resource other = (Resource) o;
+        return this.getName().equals(other.getName());
     }
+<<<<<<< HEAD
+    /**
+     * give a string representation of the resource
+     */
+    public String toString(){
+        return "La ressource est " + this.getName() + ".";
+    }
+=======
+>>>>>>> 632ab8083c68808f167c88339405d0687fd5baa8
 
 }
