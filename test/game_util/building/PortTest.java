@@ -31,5 +31,4 @@ public class PortTest {
         Port port = new Port();
         assertEquals(1, port.getMultiplicatorResource());
     }
-
 }
