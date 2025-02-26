@@ -308,4 +308,44 @@ public class Board{
         return false;
     }
     
+    /**Définit l'ensemble des îles qui composent le plateau
+     * Une île est définie par un ensemble de cases adjacentes terrestres entourées par des cases aquatiques
+     * Seules les cases terrestres sont prises en compte, et elles doivent être toutes prises en compte en tant qu'une seule île
+     * Seules les fonctions des classes Board et Tile sont à utiliser
+     * Si une case terrestre est adjacente à une case terrestre déjà prise en compte, elle doit être prise en compte dans la même île
+     * Si un bâtiment est présent sur une case terrestre, l'île est considérée comme appartenant au joueur possédant le bâtiment
+     * @return l'ensemble des îles qui composent le plateau
+     */
+    public List<List<Position>> getIslands(){
+        List<List<Position>> islands = new ArrayList<>();
+        boolean[][] visited = new boolean[this.size][this.size];
+        for (int i = 0; i < this.size; i++){
+            for (int j = 0; j < this.size; j++){
+                if (this.board[i][j] instanceof Terrestrial && !visited[i][j]){
+                    List<Position> island = new ArrayList<>();
+                    Queue<Position> queue = new LinkedList<>();
+                    queue.add(new Position(i,j));
+                    visited[i][j] = true;
+                    while (!queue.isEmpty()){
+                        Position current = queue.poll();
+                        island.add(current);
+                        for (int[] direc : DIRECTION){
+                            int dx = direc[0] + current.getX();
+                            int dy = direc[1] + current.getY();
+                            if (dx >= 0 && dx < this.size && dy >= 0 && dy < this.size){
+                                if (this.board[dx][dy] instanceof Terrestrial && !visited[dx][dy]){
+                                    queue.add(new Position(dx,dy));
+                                    visited[dx][dy] = true;
+                                }
+                            }
+                        }
+                    }
+                    islands.add(island);
+                }
+            }
+        }
+        return islands;
+    }
+    
+
 }

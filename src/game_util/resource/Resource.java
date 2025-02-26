@@ -36,11 +36,4 @@ public class Resource{
         Resource other = (Resource) o;
         return this.getName().equals(other.getName());
     }
-    /**
-     * give a string representation of the resource
-     */
-    public String toString(){
-        return "La ressource est " + this.getName() + ".";
-    }
 
-}

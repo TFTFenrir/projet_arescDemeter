@@ -21,27 +21,93 @@ public class Port extends Building{
     }
 
     /**
-     * verify if there is 2 batiment on all tiles to build a port
-     * @param player the player who want to build the port
-     * @return true if the port can be build, else false
+     * Verify if the player has two buildings on the same island
+     * @param board the board of the game
+     * @param player the player who wants to build the port
+     * @return true if the player has two buildings on the same island, else false
      */
-    public boolean is2BatimentsOnAllTiles(Board board, Player player){
-        for (int i = 0; i < board.getSize(); i++){
-            for (int j = 0; j < board.getSize(); j++){
-                Tile tile = board.getTile(new Position(i,j));
-                if (tile.getOwner() == player){
-                    if ((tile.getBuilding() != null)){
-                        //TODO: il faut verifier que 2 batiment sont sur la tuile, or dans tile il est indiqué 
-                        // que un seul batiment est associé, comment faire ?
-                        return false;
-                    }
+    public boolean hasTwoBuildingsOnSameIsland(Board board, Player player){
+        List<List<Position>> islands = board.getIslands();
+        for (List<Position> island : islands){
+            int count = 0;
+            for (Position pos : island){
+                Tile tile = board.getTile(pos);
+                if (tile.getBuilding() != null && tile.getOwner() == player){
+                    count++;
                 }
-                else{
-                    continue;
+            }
+            if (count >= 2){
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**Verify if the player has two buildings on every islands that he owns 
+     * The hasTwoBuildingsOnSameIsland function is used to verify if the player has two buildings on the same island and can be used here
+     * @param board the board of the game
+     * @param player the player who wants to build the port
+     * @return true if the player has two buildings on every islands that he owns, else false
+    */
+    public boolean hasTwoBuildingsOnEveryIslands(Board board, Player player){
+        List<List<Position>> islands = board.getIslands();
+        for (List<Position> island : islands){
+            boolean playerOwnsIsland = true;
+            for (Position pos : island){
+                Tile tile = board.getTile(pos);
+                if (tile.getOwner() != player){
+                    playerOwnsIsland = false;
+                    break;
                 }
+            }
+            if (playerOwnsIsland && !hasTwoBuildingsOnSameIsland(board, player)){
+                return false;
             }
         }
         return true;
+    }
+    
+    /*Verify if the player already has a port on the board
+     * @param board the board of the game
+     * @param player the player who wants to build the port
+     * @return true if the player already has a port on the board, else false
+    */
+    public boolean hasPort(Board board, Player player){
+        for (int i = 0; i < board.getSize(); i++){
+            for (int j = 0; j < board.getSize(); j++){
+                Tile tile = board.getTile(new Position(i,j));
+                if (tile.getBuilding() instanceof Port && tile.getOwner() == player){
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /**Verify if the player can build a port on an island
+     * If the player owns the island, he can build a port 
+     * If he doesn't, he must have two buildings on every islands that he owns and a port on an island that he owns
+     * An island is a group of tiles that are connected to each other, if the player owns a tile of the island, he owns the island
+     * @param board the board of the game
+     * @param player the player who wants to build the port
+     * @return true if the player can build a port on an island, else false
+     */
+    public boolean canBuildPortOnIsland(Board board, Player player){
+        List<List<Position>> islands = board.getIslands();
+        for (List<Position> island : islands){
+            boolean playerOwnsIsland = true;
+            for (Position pos : island){
+                Tile tile = board.getTile(pos);
+                if (tile.getOwner() != player){
+                    playerOwnsIsland = false;
+                    break;
+                }
+            }
+            if (playerOwnsIsland){
+                return true;
+            }
+        }
+        return hasTwoBuildingsOnEveryIslands(board, player) && hasPort(board, player);
     }
 
     /**
@@ -59,6 +125,7 @@ public class Port extends Building{
             return false;
         }
     }
+
     /**
      * Verify if there is an aquatic tile next to the position where the player wants to build the port
      * The function must check all 8 tiles around the position
@@ -92,13 +159,14 @@ public class Port extends Building{
     }
 
     /**
-     * verify if a player can build a port
+     * Verify if a player can build a port
+     * @param board the board of the game
+     * @param player the player who wants to build the port
+     * @param pos the position where the player wants to build the port
+     * @return true if the player can build a port, else false
      */
-    public boolean canBuild(Board board, Player player, Position pos){
-        return (is2BatimentsOnAllTiles(board, player) && canBuildPortWithResources(player) && isAquaticTileNextTo(board, pos) && canBuildAt(board, pos));
+    public boolean canBuildPort(Board board, Player player, Position pos){
+        return canBuildPortOnIsland(board, player) && canBuildPortWithResources(player) && isAquaticTileNextTo(board, pos) && canBuildAt(board, pos);
     }
 
-
-
-    
 }
