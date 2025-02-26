@@ -29,6 +29,7 @@ public class Army extends Building{
         this.nbWarrior = 1;
     }
 
+
     /**
      * give us the number of warrior in the army
      */
@@ -69,16 +70,42 @@ public class Army extends Building{
      */
     public boolean canBuild(Player player){
         Map<Resource, Integer> resources = player.getAllResources();
-        Warrior warrior = new Warrior();
-        Wood wood = new Wood();
-        Wheat wheat = new Wheat();
-        Sheep sheep = new Sheep();
-        System.out.println(resources);
-        System.out.println(resources.containsKey(warrior));
-        return ((resources.containsKey(warrior)) && (resources.get(warrior) >= nbMinToBuildArmyWarrior))
-            && ((resources.containsKey(wood)) && (resources.get(wood) >= nbMinToBuildArmyWood))
-            && ((resources.containsKey(wheat)) && (resources.get(wheat) >= nbMinToBuildArmyWheat))
-            && ((resources.containsKey(sheep)) && ((resources.get(sheep) >= nbMinToBuildArmySheep)));
+        boolean hasWarrior = false;
+        boolean hasEnoughtwarrior = false;
+        boolean hasWeat = false;
+        boolean hasEnoughtWeat = false;
+        boolean hasWood = false;
+        boolean hasEnoughtWood = false;
+        boolean hasSheep = false;
+        boolean hasEnoughtSheep = false;
+        for (Map.Entry<Resource, Integer> entry : resources.entrySet()){
+            if (entry.getKey() instanceof Warrior){
+                hasWarrior = true;
+                if (hasWarrior){
+                    hasEnoughtwarrior = entry.getValue() >= nbMinToBuildArmyWarrior;
+                }
+            }
+            if (entry.getKey() instanceof Wheat){
+                hasWeat = true;
+                if (hasWeat){
+                    hasEnoughtWeat = entry.getValue() >= nbMinToBuildArmyWheat;
+                }
+            }
+            if (entry.getKey() instanceof Wood){
+                hasWood = true;
+                if (hasWood){
+                    hasEnoughtWood = entry.getValue() >= nbMinToBuildArmyWood;
+                }
+            }
+            if (entry.getKey() instanceof Sheep){
+                hasSheep = true;
+                if (hasSheep){
+                    hasEnoughtSheep = entry.getValue() >= nbMinToBuildArmySheep;
+                }
+            }
+        }
+        System.out.println("hasWarrior : " + hasEnoughtwarrior);
+        return hasWarrior && hasEnoughtwarrior && hasWeat && hasEnoughtWeat && hasWood && hasEnoughtWood && hasSheep && hasEnoughtSheep;
     }
 
     /**

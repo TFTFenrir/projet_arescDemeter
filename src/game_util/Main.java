@@ -69,14 +69,15 @@ public class Main {
 
                     board.buildFarm(player1, pos1);
 
-                    player1.getAllResources().toString();
+                    System.out.println(player1.getAllResources().toString());
                     
                     board.displayBoard();
 
                     /* Construction de l'Armée */
                     /* Ajout des ressources */
                     player1.addResource(Warrior, 100);
-
+                    player1.addResource(new Sheep(), 100);
+                    player1.addResource(new Wheat(), 100);
                     /* Placement pour l'armée */
                     System.out.println("Ou voulez-vous construire votre Armée ? (y,x)");
                     int x2 = sc.nextInt();
