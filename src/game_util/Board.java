@@ -215,8 +215,10 @@ public class Board{
         for (int i = 0; i < size; i++) {
             for (int j = 0; j < size; j++) {
                 if (owner == null) {
-                    if (board[i][j].getOwner() == null) {
-                        tilesByOwner.add(new Position(i, j));
+                    if (!(this.board[i][j] instanceof Sea)) {
+                        if (board[i][j].getOwner() == null) {
+                            tilesByOwner.add(new Position(i, j));
+                        }
                     }
                 } else {
                     if (board[i][j].getOwner() != null && board[i][j].getOwner().equals(owner)) {
