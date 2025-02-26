@@ -1,11 +1,11 @@
 package game_util.building;
-import org.junit.jupiter.api.*;
 
 import game_util.Player;
 import game_util.resource.*;
 import game_util.tile.Tile;
 import game_util.tile.terrestre.Pasture;
 
+import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class FarmTest {
