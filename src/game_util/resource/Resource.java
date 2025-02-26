@@ -37,4 +37,3 @@ public class Resource{
         return this.getName().equals(other.getName());
     }
 
-}
