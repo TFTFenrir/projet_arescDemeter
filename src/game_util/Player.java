@@ -59,11 +59,19 @@ public class Player{
     }
 
     /**
+     * Give us the count of building of the player
+     * @return the count of building of the player
+     */     
+    public int countOfBuilding(){
+        return this.allBuildings.size();
+    }
+
+    /**
      * Show the player and his resources
      * @return presentation of the player
      */
     public String toString(){
-        return "Le joueur " + this.name + " possède " + this.countOfResource() + " ressources.";
+        return "Le joueur " + this.name + " possède " + this.countOfResource() + " ressources et " + this.countOfBuilding() + " buildings.";
     }
 
     /** 
@@ -122,14 +130,6 @@ public class Player{
                 this.allBuildings.remove(building);
             }
         }
-    }
-
-    /**
-     * Give us the count of building of the player
-     * @return the count of building of the player
-     */     
-    public int countOfBuilding(){
-        return this.allBuildings.size();
     }
     
 }

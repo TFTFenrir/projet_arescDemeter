@@ -16,6 +16,7 @@ public class PlayerTest {
         Player player1 = new Player("Player1");
         assertEquals("Player1", player1.getName());
         assertEquals(0, player1.getAllResources().size());
+        assertEquals(0, player1.getAllBuildings().size());
     }
 
     @Test
@@ -30,6 +31,11 @@ public class PlayerTest {
         assertTrue(player1.getAllResources().isEmpty());
     }
 
+    @Test void testGetAllBuildings(){
+        Player player1 = new Player("Player1");
+        assertTrue(player1.getAllBuildings().isEmpty());
+    }
+
     @Test
     public void testCountOfResource(){
         Player player1 = new Player("Player1");
@@ -40,9 +46,18 @@ public class PlayerTest {
     }
 
     @Test
+    public void testCountOfBuilding(){
+        Player player1 = new Player("Player1");
+        Building building = new Farm();
+        assertEquals(0, player1.countOfBuilding());
+        player1.getAllBuildings().put(building,1);
+        assertEquals(1, player1.countOfBuilding());
+    }
+
+    @Test
     public void testToString(){
         Player player1 = new Player("Player1");
-        assertEquals("Le joueur Player1 possède 0 ressources.", player1.toString());
+        assertEquals("Le joueur Player1 possède 0 ressources et 0 buildings.", player1.toString());
     }
 
     @Test
