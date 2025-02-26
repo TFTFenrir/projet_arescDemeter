@@ -7,8 +7,6 @@ import game_util.tile.aquatique.*;
 import game_util.tile.terrestre.*;
 import java.util.*;
 
-import org.junit.experimental.theories.internal.AllMembersSupplier;
-
 /**
  * class to represent the board of the game
  */
@@ -254,8 +252,6 @@ public class Board{
      */        
     public void setTileOwner(Position pos, Player player) {
         this.board[pos.getX()][pos.getY()].setOwner(player);
-        this.board[pos.getX()][pos.getY()].setOwner(player);
-
     }
 
     /**
@@ -292,20 +288,23 @@ public class Board{
      * @param player the player who want to build the camp
      * @param pos the position of the camp
      */
-    public boolean buildArmy(Player player, Board board, Position pos){
+    public boolean buildArmy(Player player, Position pos){
         Army army = new Army();
         Resource wood = new Wood();
         Resource wheat = new Wheat();
         Resource sheep = new Sheep();
-        Resource warrior = new Warrior();
-        if (army.canBuild(player)  && this.canBuildAt(board, pos)){
-            player.removeResource(new Wood(), nbMinToBuildArmyWood);
-            player.removeResource(new Wheat(), nbMinToBuildArmyWheat);
-            player.removeResource(new Sheep(), nbMinToBuildArmySheep);
-            player.removeResource(new Warrior(), nbMinToBuildArmyWarrior);
-            board.setTileBuilding(pos, this);
+        Resource warrior = new Warrior(); 
+        if (army.canBuild(player)  && army.canBuildAt(this, pos)){
+            player.removeResource(new Wood(), army.nbMinToBuildArmyWood);
+            player.removeResource(new Wheat(), army.nbMinToBuildArmyWheat);
+            player.removeResource(new Sheep(), army.nbMinToBuildArmySheep);
+            player.removeResource(new Warrior(), army.nbMinToBuildArmyWarrior);
+            this.setTileOwner(pos, player); // Set the owner of the tile
+            this.setTileBuilding(pos, army);
+            System.out.println(player.getName() + " a construit une armée à la position " + pos);
             return true;
         }
+        System.out.println("Impossible de construire une armée à la position " + pos);
         return false;
     }
     

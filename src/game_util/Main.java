@@ -74,7 +74,6 @@ public class Main {
                     board.displayBoard();
 
                     /* Construction de l'Armée */
-
                     /* Ajout des ressources */
                     player1.addResource(Warrior, 1);
 
@@ -84,8 +83,9 @@ public class Main {
                     int y2 = sc.nextInt();
                     sc.nextLine();
                     Position pos2 = new Position(x2, y2);
-
-                    //board.buildArmy(player1, pos2);
+                    
+                    board.buildArmy(player1, pos2);
+                    board.displayBoard();
 
 
 
