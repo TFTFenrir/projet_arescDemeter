@@ -59,11 +59,19 @@ public class Player{
     }
 
     /**
+     * Give us the count of building of the player
+     * @return the count of building of the player
+     */     
+    public int countOfBuilding(){
+        return this.allBuildings.size();
+    }
+
+    /**
      * Show the player and his resources
      * @return presentation of the player
      */
     public String toString(){
-        return "Le joueur " + this.name + " possède " + this.countOfResource() + " ressources.";
+        return "Le joueur " + this.name + " possède " + this.countOfResource() + " ressources et " + this.countOfBuilding() + " buildings.";
     }
 
     /** 
@@ -102,7 +110,7 @@ public class Player{
      */
     public void addBuilding(Building building, int quantity){
         if (this.allBuildings.containsKey(building)){
-            this.allBuildings.put(building, this.allBuildings.get(building) + quantity);
+            this.allBuildings.put(building, this.allResources.get(building) + quantity);
         } else {
             this.allBuildings.put(building, quantity);
         }
@@ -115,16 +123,13 @@ public class Player{
      */
     public void removeBuilding(Building building, int quantity){
         if (this.allBuildings.containsKey(building)){
-            this.allBuildings.put(building, this.allBuildings.get(building) - quantity);
+            int newQuantity = this.allBuildings.get(building) - quantity;
+            if (newQuantity > 0) {
+                this.allBuildings.put(building, newQuantity);
+            } else {
+                this.allBuildings.remove(building);
+            }
         }
-    }
-
-    /**
-     * Give us the count of building of the player
-     * @return the count of building of the player
-     */     
-    public int countOfBuilding(){
-        return this.allBuildings.size();
     }
     
 }

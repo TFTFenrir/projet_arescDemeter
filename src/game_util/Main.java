@@ -57,8 +57,8 @@ public class Main {
                     /* Construction de la ferme */
 
                     /* Ajout des ressources */
-                    player1.addResource(Wood, 1);
-                    player1.addResource(Ore, 1);
+                    player1.addResource(Wood, 100);
+                    player1.addResource(Ore, 100);
 
                     /* Placement pour la ferme */
                     System.out.println("Ou voulez-vous construire votre ferme ? (y,x)");
@@ -69,23 +69,24 @@ public class Main {
 
                     board.buildFarm(player1, pos1);
 
-                    player1.getAllResources().toString();
+                    System.out.println(player1.getAllResources().toString());
                     
                     board.displayBoard();
 
                     /* Construction de l'Armée */
-
                     /* Ajout des ressources */
-                    player1.addResource(Warrior, 1);
-
+                    player1.addResource(Warrior, 100);
+                    player1.addResource(new Sheep(), 100);
+                    player1.addResource(new Wheat(), 100);
                     /* Placement pour l'armée */
                     System.out.println("Ou voulez-vous construire votre Armée ? (y,x)");
                     int x2 = sc.nextInt();
                     int y2 = sc.nextInt();
                     sc.nextLine();
                     Position pos2 = new Position(x2, y2);
-
-                    //board.buildArmy(player1, pos2);
+                    
+                    board.buildArmy(player1, pos2);
+                    board.displayBoard();
 
 
 

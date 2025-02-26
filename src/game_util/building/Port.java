@@ -165,7 +165,7 @@ public class Port extends Building{
      * @param pos the position where the player wants to build the port
      * @return true if the player can build a port, else false
      */
-    public boolean canBuild(Board board, Player player, Position pos){
+    public boolean canBuildPort(Board board, Player player, Position pos){
         return canBuildPortOnIsland(board, player) && canBuildPortWithResources(player) && isAquaticTileNextTo(board, pos) && canBuildAt(board, pos);
     }
 
