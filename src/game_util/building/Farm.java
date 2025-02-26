@@ -1,6 +1,10 @@
 package game_util.building;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import game_util.*;
+import game_util.resource.Resource;
 import game_util.tile.aquatique.*;
 
 /**
@@ -38,9 +42,12 @@ public class Farm extends Building {
      * @param player the player who want to build the exploitation
      * @return boolean if the player can build the farm
      */
-    // public boolean canBuild(Player player) {
-    //     Resource resources = getAllResources(player);
-    //     return resources.containsKey(ore) && resources.containsKey(wood) && resources.get(ore) >= 1 && resources.get(wood) >= 1;
-    // }
+    public boolean canBuild(Player player) {
+        Map<Resource, Integer> resources = player.getAllResources();
+        Resource ore = new Resource("Ore");
+        Resource wood = new Resource("Wood");
+        return resources.containsKey(ore) && resources.get(ore) >= 1 
+            && resources.containsKey(wood) && resources.get(wood) >= 1;
+    }
 
 }

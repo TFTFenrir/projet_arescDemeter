@@ -3,11 +3,6 @@ package game_util.building;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-import game_util.*;
-import game_util.resource.*;
-import game_util.tile.Tile;
-import game_util.tile.*;
-import game_util.building.*;
 
 public class BuildingTest {
 
