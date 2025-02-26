@@ -1,5 +1,9 @@
 package game_util;
 
+import game_util.resource.*;
+import game_util.*;
+import game_util.building.*;
+
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -23,7 +27,7 @@ public class PlayerTest {
     @Test
     public void testGetAllResources(){
         Player player1 = new Player("Player1");
-        assertEquals(0, player1.getAllResources().size());
+        assertTrue(player1.getAllResources().isEmpty());
     }
 
     @Test
@@ -46,7 +50,7 @@ public class PlayerTest {
         Player player1 = new Player("Player1");
         Resource resource = new Resource("Silver");
         player1.addResource(resource, 1);
-        assertEquals(1, player1.getAllResources().size());
+        assertEquals(true, player1.getAllResources().containsKey(resource));
         assertEquals(1, player1.getAllResources().get(resource));
     }
     
@@ -55,10 +59,31 @@ public class PlayerTest {
         Player player1 = new Player("Player1");
         Resource resource = new Resource("Silver");
         player1.addResource(resource, 1);
-        assertEquals(1, player1.getAllResources().size());
+        assertEquals(true, player1.getAllResources().containsKey(resource));
         assertEquals(1, player1.getAllResources().get(resource));
         player1.removeResource(resource, 1);
-        assertEquals(0, player1.getAllResources().size());
+        assertEquals(false, player1.getAllResources().containsKey(resource));
+        assertEquals(null, player1.getAllResources().get(resource));    
     }
 
+    @Test
+    public void testAddBuilding(){
+        Player player1 = new Player("Player1");
+        Building building = new Farm();
+        player1.addBuilding(building, 1);
+        assertEquals(true, player1.getAllBuildings().containsKey(building));
+        assertEquals(1, player1.getAllBuildings().get(building));
+    }
+
+    @Test
+    public void testRemoveBuilding(){
+        Player player1 = new Player("Player1");
+        Building building = new Farm();
+        player1.addBuilding(building, 1);
+        assertEquals(true, player1.getAllBuildings().containsKey(building));
+        assertEquals(1, player1.getAllBuildings().get(building));
+        player1.removeBuilding(building, 1);
+        assertEquals(false, player1.getAllBuildings().containsKey(building));
+        assertEquals(null, player1.getAllBuildings().get(building));    
+    }
 }
