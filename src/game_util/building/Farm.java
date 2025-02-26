@@ -1,8 +1,6 @@
 package game_util.building;
 
-import java.util.HashMap;
 import java.util.Map;
-
 import game_util.*;
 import game_util.resource.Resource;
 import game_util.tile.aquatique.*;
