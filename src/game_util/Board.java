@@ -175,7 +175,7 @@ public class Board{
             Position pos = new Position(x, y);
             // Vérifie si la case est déjà occupée par une tuile terrestre
             if (this.board[x][y] instanceof Sea) { // Ne remplace que la mer
-                this.board[x][y] = tiles[index];
+                this.board[x][y] = tiles[index++];
                 if (!(this.isValidPositionOfTile(pos))){ // Si la tuile placée n'a pas de voisin
                     // Trouver une case voisine disponible
                     int attempts = 0;
@@ -186,7 +186,9 @@ public class Board{
                         int newY = y + DIRECTION[choiceDir][1];
                             if (newX >= 0 && newX < this.size && newY >= 0 && newY < this.size) {
                                 if (this.board[newX][newY] instanceof Sea) { // Vérifie si c'est bien une case maritime
-                                this.board[newX][newY] = tiles[index];
+                                Tile tile = this.choiceTerrestrialTile();
+                                this.board[newX][newY] = tile;
+                                index++;
                                 placed = true;
                         }
                     }
@@ -290,10 +292,6 @@ public class Board{
      */
     public boolean buildArmy(Player player, Position pos){
         Army army = new Army();
-        Resource wood = new Wood();
-        Resource wheat = new Wheat();
-        Resource sheep = new Sheep();
-        Resource warrior = new Warrior(); 
         if (army.canBuild(player)  && army.canBuildAt(this, pos)){
             player.removeResource(new Wood(), army.nbMinToBuildArmyWood);
             player.removeResource(new Wheat(), army.nbMinToBuildArmyWheat);

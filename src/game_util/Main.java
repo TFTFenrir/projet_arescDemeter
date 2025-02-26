@@ -57,8 +57,8 @@ public class Main {
                     /* Construction de la ferme */
 
                     /* Ajout des ressources */
-                    player1.addResource(Wood, 1);
-                    player1.addResource(Ore, 1);
+                    player1.addResource(Wood, 100);
+                    player1.addResource(Ore, 100);
 
                     /* Placement pour la ferme */
                     System.out.println("Ou voulez-vous construire votre ferme ? (y,x)");
@@ -75,7 +75,7 @@ public class Main {
 
                     /* Construction de l'Armée */
                     /* Ajout des ressources */
-                    player1.addResource(Warrior, 1);
+                    player1.addResource(Warrior, 100);
 
                     /* Placement pour l'armée */
                     System.out.println("Ou voulez-vous construire votre Armée ? (y,x)");
