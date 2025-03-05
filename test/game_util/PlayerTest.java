@@ -1,14 +1,9 @@
 package game_util;
 
-import game_util.resource.*;
-import game_util.*;
 import game_util.building.*;
-
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-
 import game_util.resource.Resource;
-import game_util.resource.Wood;
 
 public class PlayerTest {
 

@@ -295,9 +295,15 @@ Concrétiser la représentation des batiments dans la board, passer les tests de
 
 ### Ce qui a été réalisé
 
+Nous avons continuer ce qu'il était demandé pour le livrable 2, nous avons bien avancé. Cependant ils nous manquent encore la trace demandé du terminal, pour qu'elle correspond au mail que nous avons reçu. Nous avons réussi à corriger l'erreur pour canBuild, avec le passage des tests de canBuild pour les différentes classes.
+
 ### Difficultés rencontrées
 
+L'affichage correct dans la Board des différents batiments, l'affichage du hashmap dans le terminal.
+
 ### Objectifs pour la semaine
+
+Finir le travail demandé pour le livrable 2
 
 ## Semaine 8
 

@@ -36,5 +36,4 @@ public class Resource{
         Resource other = (Resource) o;
         return this.getName().equals(other.getName());
     }
-
 }

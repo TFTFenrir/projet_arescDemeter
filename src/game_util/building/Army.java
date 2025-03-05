@@ -62,50 +62,30 @@ public class Army extends Building{
 
     /**
      * verify if an army can be build with the resources of a player during the game
-     * il faudra ajouter une méthode pour construire des armées au début du jeu
-     * ici cela coûte 1 bois, 1 mouton, 1 blé et il faut disposer d’au moins un guerrier dans son 
-     * stock pour installer une armée
      * @param player the player who wants to build the army
      * @return boolean if the army can be build
      */
     public boolean canBuild(Player player){
         Map<Resource, Integer> resources = player.getAllResources();
-        boolean hasWarrior = false;
-        boolean hasEnoughtwarrior = false;
-        boolean hasWeat = false;
+        boolean hasEnoughtwarrior = false;;
         boolean hasEnoughtWeat = false;
-        boolean hasWood = false;
         boolean hasEnoughtWood = false;
-        boolean hasSheep = false;
         boolean hasEnoughtSheep = false;
         for (Map.Entry<Resource, Integer> entry : resources.entrySet()){
             if (entry.getKey() instanceof Warrior){
-                hasWarrior = true;
-                if (hasWarrior){
-                    hasEnoughtwarrior = entry.getValue() >= nbMinToBuildArmyWarrior;
-                }
+                hasEnoughtwarrior = entry.getValue() >= nbMinToBuildArmyWarrior;
             }
             if (entry.getKey() instanceof Wheat){
-                hasWeat = true;
-                if (hasWeat){
-                    hasEnoughtWeat = entry.getValue() >= nbMinToBuildArmyWheat;
-                }
+                hasEnoughtWeat = entry.getValue() >= nbMinToBuildArmyWheat;
             }
             if (entry.getKey() instanceof Wood){
-                hasWood = true;
-                if (hasWood){
-                    hasEnoughtWood = entry.getValue() >= nbMinToBuildArmyWood;
-                }
+                hasEnoughtWood = entry.getValue() >= nbMinToBuildArmyWood;
             }
             if (entry.getKey() instanceof Sheep){
-                hasSheep = true;
-                if (hasSheep){
-                    hasEnoughtSheep = entry.getValue() >= nbMinToBuildArmySheep;
-                }
+                hasEnoughtSheep = entry.getValue() >= nbMinToBuildArmySheep;
             }
         }
-        System.out.println("hasWarrior : " + hasEnoughtwarrior);
-        return hasWarrior && hasEnoughtwarrior && hasWeat && hasEnoughtWeat && hasWood && hasEnoughtWood && hasSheep && hasEnoughtSheep;
+        return hasEnoughtwarrior && hasEnoughtWeat && hasEnoughtWood && hasEnoughtSheep;
     }
 
     /**
@@ -116,5 +96,4 @@ public class Army extends Building{
     public boolean canBuildAt(Board board, Position pos){
         return ((board.getTile(pos) instanceof Terrestrial) && board.getTile(pos).getOwner() == null);
     }
-    
 }

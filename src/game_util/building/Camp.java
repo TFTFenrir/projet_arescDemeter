@@ -11,6 +11,8 @@ public class Camp extends Building{
      * attributes of the class
      */
     protected int nbWarrior;
+    public static final int nbMinToBuildCampWood = 2;
+    public static final int nbMinToBuildCampOre = 3;
     
     /**
      * The constructor of the Camp
@@ -25,23 +27,44 @@ public class Camp extends Building{
      * @param pos the position where the player wants to build the camp
      */
     public boolean canBuildAt(Board board, Position pos) {
-        return ((board.getTile(pos) instanceof Terrestrial) && board.getTile(pos).getOwner() == null);
+        return board.getTile(pos).getBuilding() instanceof Army;
+    }
+
+    /**
+     * verify if the player can upgrade his army at position pos into a camp
+     * @param board the board of the game
+     * @param pos the position where the player wants to build the camp
+     * @param player the player that want to upgrade his army
+     */
+    public boolean canUpgrade(Board board, Position pos, Player player) {
+        return canBuild(player) && canBuildAt(board, pos) && board.getTile(pos).getOwner().getName() == player.getName();
     }
 
     /**
      * verify if a player can build a camp with his resources
-     * @return boolean if the camp can be build
+     * @param player the player who wants to build the army
+     * @return boolean if the army can be build
      */
-    public boolean canBuildCamp(Player player){
+    public boolean canBuild(Player player) {
         Map<Resource, Integer> resources = player.getAllResources();
-        Wood wood = new Wood();
-        Ore ore = new Ore();
-        if (resources.containsKey(wood) && resources.containsKey(ore) && resources.get(wood) >= 2 && resources.get(ore) >= 3){
-            return true;
+        Map<Building,Integer> batiments = player.getAllBuildings();
+        boolean hasArmy = false;
+        boolean hasEnoughtOre = false;
+        boolean hasEnoughtWood = false;
+        for (Map.Entry<Building, Integer> entry : batiments.entrySet()){
+            if (entry.getKey() instanceof Army){
+                hasArmy = true;
+            }
         }
-        else {
-            return false;
+        for (Map.Entry<Resource, Integer> entry : resources.entrySet()){
+            if (entry.getKey() instanceof Wood){
+                hasEnoughtWood = entry.getValue() >= nbMinToBuildCampWood;
+            }
+            if (entry.getKey() instanceof Ore){
+                hasEnoughtOre = entry.getValue() >= nbMinToBuildCampOre;
+            }
         }
+        return hasEnoughtOre && hasEnoughtWood && hasArmy;
     }
 
     
