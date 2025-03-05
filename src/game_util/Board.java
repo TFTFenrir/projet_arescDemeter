@@ -281,16 +281,42 @@ public class Board{
             player.removeResource(ore, 1);
             this.setTileOwner(pos, player);
             this.setTileBuilding(pos, farm);
+            player.addBuilding(farm, 1);
             System.out.println(player.getName() + " a construit une ferme à la position " + pos);
         } else {
             System.out.println("Impossible de construire une ferme à la position " + pos);
         }
     }
+
+    /**
+     * upgrade the farm of a player into an exploitation at a specific position
+     * @param player the player who wants to upgrade his farm
+     * @param pos the position of the farm
+     * @return void
+     **/
+    public void upgradeFarm(Player player, Position pos){
+        Exploitation exploitation = new Exploitation();
+        if (exploitation.canUpgrade(this, pos, player)){
+            player.removeResource(new Wood(), Exploitation.nbMinToBuildExploitationWood);
+            player.removeResource(new Wheat(), Exploitation.nbMinToBuildExploitationWheat);
+            player.removeResource(new Sheep(), Exploitation.nbMinToBuildExploitationSheep);
+            this.setTileBuilding(pos, exploitation);
+            System.out.println(player.getName() + " a amélioré sa ferme en exploitation à la position " + pos);
+        }
+        else {
+            System.out.println("Impossible d'améliorer la ferme en exploitation à la position " + pos);
+            System.out.println(player.getAllResources().toString());
+            System.out.println(player.getAllBuildings().toString());
+        }
+    }
+
+    
     
     /**
      * build a camp
-     * @param player the player who want to build the camp
-     * @param pos the position of the camp
+     * @param player the player who want to build the army
+     * @param pos the position of the army
+     * @return true if the army is built, else false
      */
     public boolean buildArmy(Player player, Position pos){
         Army army = new Army();
@@ -301,12 +327,36 @@ public class Board{
             player.removeResource(new Warrior(), Army.nbMinToBuildArmyWarrior);
             this.setTileOwner(pos, player); // Set the owner of the tile
             this.setTileBuilding(pos, army);
+            player.addBuilding(army, 1);
             System.out.println(player.getName() + " a construit une armée à la position " + pos);
             return true;
         }
         System.out.println("Impossible de construire une armée à la position " + pos);
         return false;
     }
+
+    /**
+     * upgrade the army of a player at a specific position
+     * @param player the player who wants to upgrade his army
+     * @param pos the position of the army
+     * @return void
+     **/
+    public void upgradeArmy(Player player, Position pos){
+        Camp camp = new Camp();
+        if (camp.canUpgrade(this, pos, player)){
+            player.removeResource(new Wood(), Camp.nbMinToBuildCampWood);
+            player.removeResource(new Ore(), Camp.nbMinToBuildCampOre);
+            this.setTileBuilding(pos, camp);
+            System.out.println(player.getName() + " a amélioré son armée en camp à la position " + pos);
+        }
+        else {
+            System.out.println("Impossible d'améliorer l'armée en camp à la position " + pos);
+            System.out.println(player.getAllResources().toString());
+            System.out.println(player.getAllBuildings().toString());
+        }
+    }
+
+
     
     /**Définit l'ensemble des îles qui composent le plateau
      * Une île est définie par un ensemble de cases adjacentes terrestres entourées par des cases aquatiques

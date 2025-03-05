@@ -10,6 +10,8 @@ public class Main {
     public static final Building Farm = new Farm();
     public static final Resource Wood = new Wood();
     public static final Resource Ore = new Ore();
+    public static final Resource Sheep = new Sheep();
+    public static final Resource Wheat = new Wheat();
     
     
         public static void main(String[] args) throws InputMismatchException {
@@ -59,6 +61,9 @@ public class Main {
                     /* Ajout des ressources */
                     player1.addResource(Wood, 100);
                     player1.addResource(Ore, 100);
+                    player1.addResource(Warrior, 100);
+                    player1.addResource(Sheep, 100);
+                    player1.addResource(Wheat, 100);
 
                     /* Placement pour la ferme */
                     System.out.println("Ou voulez-vous construire votre ferme ? (y,x)");
@@ -67,25 +72,35 @@ public class Main {
                     sc.nextLine();
                     Position pos1 = new Position(x1, y1);
 
-                    board.buildFarm(player1, pos1);
+                    board.buildFarm(player1, pos1);   
+                    board.displayBoard();
 
-                    System.out.println(player1.getAllResources().toString());
-                    
+                    /* Amélioration en exploitation */
+                    System.out.println("Améliorer la ferme en exploitation ? (y,x)");
+                    int x4 = sc.nextInt();
+                    int y4 = sc.nextInt();
+                    sc.nextLine();
+                    Position pos4 = new Position(x4, y4);
+                    board.upgradeFarm(player1, pos4);
                     board.displayBoard();
 
                     /* Construction de l'Armée */
                     /* Ajout des ressources */
-                    player1.addResource(Warrior, 100);
-                    player1.addResource(new Sheep(), 100);
-                    player1.addResource(new Wheat(), 100);
                     /* Placement pour l'armée */
                     System.out.println("Ou voulez-vous construire votre Armée ? (y,x)");
                     int x2 = sc.nextInt();
                     int y2 = sc.nextInt();
                     sc.nextLine();
                     Position pos2 = new Position(x2, y2);
-                    
                     board.buildArmy(player1, pos2);
+                    board.displayBoard();
+                    /* Améliore en camp */
+                    System.out.println("Améliorer le camp en armée ? (y,x)");
+                    int x3 = sc.nextInt();
+                    int y3 = sc.nextInt();
+                    sc.nextLine();
+                    Position pos3 = new Position(x3, y3);
+                    board.upgradeArmy(player1, pos3);
                     board.displayBoard();
 
 
