@@ -309,9 +309,16 @@ Finir le travail demandé pour le livrable 2
 
 ### Ce qui a été réalisé
 
+Récapitulatif du projet pour le livrable 3, complétion de méthodes canBuild, canBuildAt, canUpgrade pour les différentes building,
+dans le board et testés dans le main. 
+
 ### Difficultés rencontrées
 
+Les îles et leur modélisation, en particulier pour le port
+
 ### Objectifs pour la semaine
+
+Faire l'UML pour le livrable 3, commencer la rédaction des classes et des méthodes
 
 ## Semaine 9
 
