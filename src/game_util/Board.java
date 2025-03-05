@@ -295,10 +295,10 @@ public class Board{
     public boolean buildArmy(Player player, Position pos){
         Army army = new Army();
         if (army.canBuild(player)  && army.canBuildAt(this, pos)){
-            player.removeResource(new Wood(), army.nbMinToBuildArmyWood);
-            player.removeResource(new Wheat(), army.nbMinToBuildArmyWheat);
-            player.removeResource(new Sheep(), army.nbMinToBuildArmySheep);
-            player.removeResource(new Warrior(), army.nbMinToBuildArmyWarrior);
+            player.removeResource(new Wood(), Army.nbMinToBuildArmyWood);
+            player.removeResource(new Wheat(), Army.nbMinToBuildArmyWheat);
+            player.removeResource(new Sheep(), Army.nbMinToBuildArmySheep);
+            player.removeResource(new Warrior(), Army.nbMinToBuildArmyWarrior);
             this.setTileOwner(pos, player); // Set the owner of the tile
             this.setTileBuilding(pos, army);
             System.out.println(player.getName() + " a construit une armée à la position " + pos);
