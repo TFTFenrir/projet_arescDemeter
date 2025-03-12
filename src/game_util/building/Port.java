@@ -46,7 +46,8 @@ public class Port extends Building{
         return false;
     }
 
-    /**Verify if the player has two buildings on every islands that he owns 
+    /**
+     * Verify if the player has two buildings on every islands that he owns 
      * The hasTwoBuildingsOnSameIsland function is used to verify if the player has two buildings on the same island and can be used here
      * @param board the board of the game
      * @param player the player who wants to build the port
@@ -70,7 +71,8 @@ public class Port extends Building{
         return true;
     }
     
-    /*Verify if the player already has a port on the board
+    /**
+     * Verify if the player already has a port on the board
      * @param board the board of the game
      * @param player the player who wants to build the port
      * @return true if the player already has a port on the board, else false
@@ -87,7 +89,8 @@ public class Port extends Building{
         return false;
     }
 
-    /**Verify if the player can build a port on an island
+    /**
+     * Verify if the player can build a port on an island
      * If the player owns the island, he can build a port 
      * If he doesn't, he must have two buildings on every islands that he owns and a port on an island that he owns
      * An island is a group of tiles that are connected to each other, if the player owns a tile of the island, he owns the island

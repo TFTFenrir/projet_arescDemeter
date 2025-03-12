@@ -6,6 +6,7 @@ import game_util.resource.*;
 import game_util.Player;
 import game_util.Board;
 import game_util.Position;
+import game_util.tile.aquatique.Sea;
 import game_util.tile.terrestre.*;
 
 
@@ -38,6 +39,108 @@ public class PortTest {
     }
 
     @Test 
+    public void hasTwoBuildingsOnSameIsland(){
+        Port port = new Port();
+        Board board = new Board(10);
+        Player player = new Player("player");
+        Forest forest = new Forest();
+        Mountain mountain = new Mountain();
+        Farm farm = new Farm();
+        Army army = new Army();
+        Position pos1 = new Position(0, 0);
+        Position pos2 = new Position(0, 1);
+        board.putTile(pos1, forest);
+        board.putTile(pos2, mountain);
+        board.setTileBuilding(pos1, army);
+        board.setTileBuilding(pos2, farm);
+        board.getTile(pos1).setOwner(player);
+        board.getTile(pos2).setOwner(player);
+        assertTrue(port.hasTwoBuildingsOnSameIsland(board, player));
+    }
+
+    @Test 
+    public void hasTwoBuildingsOnEveryIslands() {
+        Port port = new Port();
+        Board board = new Board(10);
+        Player player = new Player("player");
+        Forest forest1 = new Forest();
+        Mountain mountain1 = new Mountain();
+        Farm farm1 = new Farm();
+        Army army1 = new Army();
+        Position pos1 = new Position(0, 0);
+        Position pos2 = new Position(0, 1);
+        Forest forest2 = new Forest();
+        Mountain mountain2 = new Mountain();
+        Farm farm2 = new Farm();
+        Army army2 = new Army();
+        Position pos3 = new Position(8, 9);
+        Position pos4 = new Position(9, 9);
+        board.putTile(pos1, forest1);
+        board.putTile(pos2, mountain1);
+        board.setTileBuilding(pos1, army1);
+        board.setTileBuilding(pos2, farm1);
+        board.getTile(pos1).setOwner(player);
+        board.getTile(pos2).setOwner(player);
+        board.putTile(pos3, forest2);
+        board.putTile(pos4, mountain2);
+        board.setTileBuilding(pos3, army2);
+        board.setTileBuilding(pos4, farm2);
+        board.getTile(pos3).setOwner(player);
+        board.getTile(pos4).setOwner(player);
+        assertTrue(port.hasTwoBuildingsOnEveryIslands(board, player));
+    }
+
+    @Test 
+    public void testHasPort() {
+        Port port = new Port();
+        Army army = new Army();
+        Board board = new Board(10);
+        Player player = new Player("player");
+        Position pos1 = new Position(3, 3);
+        Position pos2 = new Position(2, 3);
+        Position pos3 = new Position(2, 4);
+        Forest forest = new Forest();
+        Mountain mountain = new Mountain();
+        Sea sea = new Sea();
+        board.putTile(pos1, forest);
+        board.putTile(pos2, mountain);
+        board.putTile(pos3, sea);
+        board.setTileOwner(pos1, player);
+        board.setTileOwner(pos2, player);
+        board.setTileBuilding(pos1, army);
+        board.setTileBuilding(pos2, port);
+        assertTrue(port.hasPort(board, player));
+    }
+
+    @Test 
+    public void testHasNotPort() {
+        Port port = new Port();
+        Board board = new Board(10);
+        Player player = new Player("player");
+        Position pos1 = new Position(3, 3);
+        Position pos2 = new Position(2, 3);
+        Forest forest = new Forest();
+        Mountain mountain = new Mountain();
+        Army army = new Army();
+        Farm farm = new Farm();
+        board.putTile(pos1, forest);
+        board.putTile(pos2, mountain);
+        board.setTileOwner(pos1, player);
+        board.setTileOwner(pos2, player);
+        board.setTileBuilding(pos1, army);
+        board.setTileBuilding(pos2, farm);
+        assertFalse(port.hasPort(board, player));
+    }
+
+    @Test
+    public void canBuildPortOnIsland(){
+        Port port = new Port();
+        Player player = new Player("player");
+        player.addResource(new Wood(), 1);
+        assertFalse(port.canBuildPortWithResources(player));
+    }
+
+    @Test 
     public void canBuildPortWithResources() {
         Port port = new Port();
         Player player = new Player("player");
@@ -46,76 +149,80 @@ public class PortTest {
         assertTrue(port.canBuildPortWithResources(player));
     }
 
-    @Test
-    public void canBuildAt(){
-        Port port = new Port();
-        Board board = new Board(10, 10);
-        Position pos = new Position(0, 0);
-        assertTrue(port.canBuildAt(board, pos));
-    }
-
-    @Test 
-    public void canBuild(){
-        Port port = new Port();
-        Player player = new Player("player");
-        player.addResource(new Wood(), 1);
-        player.addResource(new Sheep(),2);
-        assertTrue(port.canBuild(player));
-    }
-
-    @Test 
-    public void canBuildPort() {
-        Port port = new Port();
-        Player player = new Player("player");
-        player.addResource(new Wood(), 1);
-        player.addResource(new Sheep(),2);
-        assertTrue(port.canBuildPort(player));
-    }
-
     @Test 
     public void isAquaticTileNextTo(){
-        Board board = new Board(10, 10);
-        Position pos = new Position(0, 0);
-        Port port = new Port(pos);
-        board.setTile(new Position(0, 1), new Aquatic());
-        assertTrue(port.isAquaticTileNextTo(board, pos));
+        Board board = new Board(10);
+        Position pos1 = new Position(0, 0);
+        Position pos2 = new Position(0, 1);
+        Port port = new Port();
+        Sea sea = new Sea();
+        Mountain mountain = new Mountain();
+        board.putTile(pos1, mountain);
+        board.putTile(pos2, sea);
+        assertTrue(port.isAquaticTileNextTo(board, pos1));
     }
 
     @Test 
     public void isAquaticTileNextToFalse(){
+        Board board = new Board(10);
+        Position pos1 = new Position(0, 0);
+        Position pos2 = new Position(0, 1);
         Port port = new Port();
-        Board board = new Board(10, 10);
-        Position pos = new Position(0, 0);
-        assertFalse(port.isAquaticTileNextTo(board, pos));
+        Forest forest = new Forest();
+        Mountain mountain = new Mountain();
+        board.putTile(pos1, mountain);
+        board.putTile(pos2, forest);
+        assertFalse(port.isAquaticTileNextTo(board, pos1));
+    }
+
+    @Test
+    public void canBuildAt(){
+        Port port = new Port();
+        Board board = new Board(10);
+        Position pos1 = new Position(0, 0);
+        Position pos2 = new Position(0, 1);
+        Sea sea = new Sea();
+        Forest forest = new Forest();
+        board.putTile(pos1, forest);
+        board.putTile(pos2, sea);
+        assertTrue(port.canBuildAt(board, pos1));
+        assertFalse(port.canBuildAt(board, pos2));
     }
 
     @Test 
-    public void hasTwoBuildingsOnSameIsland(){
-        Port port = new Port();
-        Board board = new Board(3);
+    public void canBuildPort() {
+        Board board = new Board(10);
         Player player = new Player("player");
-        board.getTile(new Position(0, 0)).setBuilding(new Building(player));
-        board.getTile(new Position(0, 1)).setBuilding(new Building(player));
-        assertTrue(port.hasTwoBuildingsOnSameIsland(board, player));
-    }
+        Port port = new Port();
+        Army army = new Army();
+        Farm farm = new Farm();
 
-    @Test 
-    public void hasTwoBuildingsOnEveryIslands() {
-        Port port = new Port();
-        Board board = new Board(3);
-        Player player = new Player("player");
-        board.getTile(new Position(0, 0)).setBuilding(new Building(player));
-        board.getTile(new Position(0, 1)).setBuilding(new Building(player));
-        assertTrue(port.hasTwoBuildingsOnEveryIslands(board, player));
-    }
+        Position pos1 = new Position(0, 0);
+        Position pos2 = new Position(1, 0);
+        Position pos3 = new Position(0, 1);
+        Position pos4 = new Position(1, 1);
 
-    @Test 
-    public void testHasPort() {
-        Port port = new Port();
-        Board board = new Board(3);
-        Player player = new Player("player");
-        board.getTile(new Position(0, 0)).setBuilding(new Building(player));
-        board.getTile(new Position(0, 1)).setBuilding(new Building(player));
-        assertTrue(port.hasPort(board, player));
+        Forest forest = new Forest();
+        Mountain mountain = new Mountain();
+        Pasture pasture = new Pasture();
+        Sea sea = new Sea();
+
+        player.addResource(new Wood(), 100);
+        player.addResource(new Sheep(),200);
+
+        board.putTile(pos1, forest);
+        board.putTile(pos2, mountain);
+        board.putTile(pos3, pasture);
+        board.putTile(pos4, sea);
+
+        board.setTileOwner(pos1, player);
+        board.setTileOwner(pos2, player);
+        board.setTileOwner(pos3, player);
+
+        board.setTileBuilding(pos1, army);
+        board.setTileBuilding(pos2, farm);
+
+        assertTrue(port.canBuildPort(board, player, pos3));
+        assertFalse(port.canBuildPort(board, player, pos4));
     }
 }
