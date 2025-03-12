@@ -108,4 +108,14 @@ public class PortTest {
         board.getTile(new Position(0, 1)).setBuilding(new Building(player));
         assertTrue(port.hasTwoBuildingsOnEveryIslands(board, player));
     }
+
+    @Test 
+    public void testHasPort() {
+        Port port = new Port();
+        Board board = new Board(3);
+        Player player = new Player("player");
+        board.getTile(new Position(0, 0)).setBuilding(new Building(player));
+        board.getTile(new Position(0, 1)).setBuilding(new Building(player));
+        assertTrue(port.hasPort(board, player));
+    }
 }
