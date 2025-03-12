@@ -88,4 +88,24 @@ public class PortTest {
         Position pos = new Position(0, 0);
         assertFalse(port.isAquaticTileNextTo(board, pos));
     }
+
+    @Test 
+    public void hasTwoBuildingsOnSameIsland(){
+        Port port = new Port();
+        Board board = new Board(3);
+        Player player = new Player("player");
+        board.getTile(new Position(0, 0)).setBuilding(new Building(player));
+        board.getTile(new Position(0, 1)).setBuilding(new Building(player));
+        assertTrue(port.hasTwoBuildingsOnSameIsland(board, player));
+    }
+
+    @Test 
+    public void hasTwoBuildingsOnEveryIslands() {
+        Port port = new Port();
+        Board board = new Board(3);
+        Player player = new Player("player");
+        board.getTile(new Position(0, 0)).setBuilding(new Building(player));
+        board.getTile(new Position(0, 1)).setBuilding(new Building(player));
+        assertTrue(port.hasTwoBuildingsOnEveryIslands(board, player));
+    }
 }
