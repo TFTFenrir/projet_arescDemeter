@@ -336,6 +336,31 @@ public class Board{
     }
 
     /**
+     * build a Port at the given position
+     * @param player the player who want to build the army
+     * @param pos the position of the army
+     * @return true if the army is built, else false
+     */
+    public boolean buildPort(Player player, Position pos){
+        Port port = new Port();
+        if (port.canBuildPort(this,player,pos) ){
+            player.removeResource(new Sheep(), Port.nbMinSheepToBuildPort);
+            player.removeResource(new Wood(), Port.nbMinWoodToBuildPort);
+            this.setTileOwner(pos, player); // Set the owner of the tile
+            this.setTileBuilding(pos, port);
+            player.addBuilding(port, 1);
+            System.out.println(player.getName() + " a construit un port à la position " + pos);
+            return true;
+        }
+        System.out.println(port.canBuildPortOnIsland(this,player) + "CanBuildOnIsland");
+        System.out.println(port.canBuildPortWithResources(player) + "canBuildPortWithResources");
+        System.out.println(port.isAquaticTileNextTo(this,pos) + "isAquaticTileNextTo");
+        System.out.println(port.canBuildAt(this,pos) + "canBuildAt");
+        System.out.println("Impossible de construire un port à la position " + pos);
+        return false;
+    }
+
+    /**
      * upgrade the army of a player at a specific position
      * @param player the player who wants to upgrade his army
      * @param pos the position of the army
@@ -358,13 +383,14 @@ public class Board{
 
 
     
-    /**Définit l'ensemble des îles qui composent le plateau
-     * Une île est définie par un ensemble de cases adjacentes terrestres entourées par des cases aquatiques
-     * Seules les cases terrestres sont prises en compte, et elles doivent être toutes prises en compte en tant qu'une seule île
-     * Seules les fonctions des classes Board et Tile sont à utiliser
-     * Si une case terrestre est adjacente à une case terrestre déjà prise en compte, elle doit être prise en compte dans la même île
-     * Si un bâtiment est présent sur une case terrestre, l'île est considérée comme appartenant au joueur possédant le bâtiment
-     * @return l'ensemble des îles qui composent le plateau
+    /**
+     * Defines the set of islands that make up the board
+     * An island is defined by a set of adjacent land tiles surrounded by water tiles
+     * Only land tiles are considered, and they must all be considered as a single island
+     * Only the Board and Tile class functions are to be used
+     * If a land tile is adjacent to a land tile that is already considered, it must be considered as part of the same island
+     * If a building is present on a land tile, the island is considered to belong to the player who owns the building
+     * @return the set of islands that make up the board
      */
     public List<List<Position>> getIslands(){
         List<List<Position>> islands = new ArrayList<>();

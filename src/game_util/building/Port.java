@@ -13,6 +13,9 @@ import game_util.tile.terrestre.*;
  */
 public class Port extends Building{
 
+    public static final int nbMinSheepToBuildPort = 2;
+    public static final int nbMinWoodToBuildPort = 1;
+
     /**
      * The constructor of the Port
      */
@@ -95,16 +98,11 @@ public class Port extends Building{
     public boolean canBuildPortOnIsland(Board board, Player player){
         List<List<Position>> islands = board.getIslands();
         for (List<Position> island : islands){
-            boolean playerOwnsIsland = true;
             for (Position pos : island){
                 Tile tile = board.getTile(pos);
-                if (tile.getOwner() != player){
-                    playerOwnsIsland = false;
-                    break;
+                if (tile.getOwner() == player){
+                    return true;
                 }
-            }
-            if (playerOwnsIsland){
-                return true;
             }
         }
         return hasTwoBuildingsOnEveryIslands(board, player) && hasPort(board, player);
@@ -116,14 +114,17 @@ public class Port extends Building{
      */
     public boolean canBuildPortWithResources(Player player){
         Map<Resource, Integer> resources = player.getAllResources();
-        Wood wood = new Wood();
-        Sheep sheep = new Sheep();
-        if (resources.containsKey(wood) && resources.containsKey(sheep) && resources.get(wood) >= 1 && resources.get(sheep) >= 2){
-            return true;
+        boolean hasEnoughtWood = false;
+        boolean hasEnoughtSheep = false ;
+        for (Map.Entry<Resource, Integer> entry : resources.entrySet()){
+            if (entry.getKey() instanceof Wood){
+                hasEnoughtWood = entry.getValue() >= nbMinWoodToBuildPort;
+            }
+            if (entry.getKey() instanceof Sheep){
+                hasEnoughtSheep = entry.getValue() >= nbMinSheepToBuildPort;
+            }
         }
-        else {
-            return false;
-        }
+        return hasEnoughtWood && hasEnoughtSheep;
     }
 
     /**

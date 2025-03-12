@@ -55,7 +55,6 @@ public class Main {
                     //     System.out.println(player + " possède " + player.countOfBuilding() + " bâtiments.");
                     //     System.out.println(player + " possède " + player.countOfResource() + " ressources.");
                     // }
-                
                     /* Construction de la ferme */
 
                     /* Ajout des ressources */
@@ -93,7 +92,7 @@ public class Main {
                     Position pos2 = new Position(x2, y2);
                     board.buildArmy(player1, pos2);
                     board.displayBoard();
-                    /* Améliore en camp */
+                    /** Améliore en camp 
                     System.out.println("Améliorer le camp en armée ? (y,x)");
                     int x3 = sc.nextInt();
                     int y3 = sc.nextInt();
@@ -101,8 +100,16 @@ public class Main {
                     Position pos3 = new Position(x3, y3);
                     board.upgradeArmy(player1, pos3);
                     board.displayBoard();
+                    */
 
-
+                    /* contruiction d'un port */
+                    System.out.println("Ou voulez-vous construire votre Port ? (y,x)");
+                    int x5 = sc.nextInt();
+                    int y5 = sc.nextInt();
+                    sc.nextLine();
+                    Position pos5 = new Position(x5, y5);
+                    board.buildPort(player1,pos5);
+                    board.displayBoard();
 
 
                 
