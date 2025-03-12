@@ -64,7 +64,6 @@ public class Main {
                     player1.addResource(Warrior, 100);
                     player1.addResource(Sheep, 100);
                     player1.addResource(Wheat, 100);
-
                     /* Placement pour la ferme */
                     System.out.println("Ou voulez-vous construire votre ferme ? (y,x)");
                     int x1 = sc.nextInt();
@@ -102,6 +101,7 @@ public class Main {
                     Position pos3 = new Position(x3, y3);
                     board.upgradeArmy(player1, pos3);
                     board.displayBoard();
+
 
 
 
