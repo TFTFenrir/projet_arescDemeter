@@ -102,6 +102,15 @@ public class Main {
                     board.displayBoard();
                     */
 
+                    /* contruiction d'un port */
+                    System.out.println("Ou voulez-vous construire votre Port ? (y,x)");
+                    int x5 = sc.nextInt();
+                    int y5 = sc.nextInt();
+                    sc.nextLine();
+                    Position pos5 = new Position(x5, y5);
+                    board.buildPort(player1,pos5);
+                    board.displayBoard();
+
                 
                 } catch (InputMismatchException e){
                     
