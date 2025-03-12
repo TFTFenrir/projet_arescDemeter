@@ -357,9 +357,15 @@ Faire l'UML pour le livrable 3, commencer la rédaction des classes et des méth
 
 ### Ce qui a été réalisé
 
+Completion du l'UML du livrable 3 et du projet, debut de redaction de la classe game pour le livrable 3, rectification et ajout de tests sur certaines méthodes, en particulier sur la classe port
+
 ### Difficultés rencontrées
 
+Redaction des tests pour le port
+
 ### Objectifs pour la semaine
+
+Continuer ce qui a été commncer durant cette séance
 
 ## Semaine 10
 
