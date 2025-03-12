@@ -74,9 +74,10 @@ public class PortTest {
 
     @Test 
     public void isAquaticTileNextTo(){
-        Port port = new Port();
         Board board = new Board(10, 10);
         Position pos = new Position(0, 0);
+        Port port = new Port(pos);
+        board.setTile(new Position(0, 1), new Aquatic());
         assertTrue(port.isAquaticTileNextTo(board, pos));
     }
 
