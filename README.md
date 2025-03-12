@@ -31,7 +31,7 @@ Nous avons effectué les classes Resource et ces sous-classes, Tile et ces sous-
 Mais aussi, les tests de l'intégralité des classes décrites ci-dessus sont écrits.
 A présent, je vais vous expliquer les choix que nous avons fait pour les diffférentes classes :
 
-![alt text](UML_Livrable_1.png)
+![alt text](UML/UML_Livrable_1.png)
 
 1. Resource :
 
@@ -163,6 +163,8 @@ A ce stade, les seules "difficultés" à résoudre sont :
 ## Livrable 2
 
 ### Atteinte des objectifs
+
+![alt text](UML/UML_Livrable_2.png)
 
 Concernant la classe Building, nous avons défini une structure de base pour représenter les différents types de bâtiments que les joueurs peuvent construire sur le plateau. Voici un résumé des principales caractéristiques et méthodes de cette classe et de ses sous-classes :
 
