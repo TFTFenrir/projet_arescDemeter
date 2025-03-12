@@ -111,6 +111,7 @@ public class Main {
                     board.buildPort(player1,pos5);
                     board.displayBoard();
 
+
                 
                 } catch (InputMismatchException e){
                     
