@@ -3,7 +3,7 @@ Actions
 Ares
 
 - construire une armée
-- construire un port //
+- construire un port 
 - remplacer une armée par un camp 
 - positionner des guerriers dans une armée ou un camp
 - ajouter 5 guerriers à son stock
@@ -25,7 +25,7 @@ Démarrage du jeu :
 Demeter
 
 - construire une ferme
-- construire un port //
+- construire un port 
 - remplacer une ferme par une exploitation 
 - échanger des ressources via un port
 - échanger 3 ressources identiques contre une autre

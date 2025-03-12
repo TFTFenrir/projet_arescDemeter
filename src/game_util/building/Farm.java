@@ -2,7 +2,9 @@ package game_util.building;
 
 import java.util.Map;
 import game_util.*;
+import game_util.resource.Ore;
 import game_util.resource.Resource;
+import game_util.resource.Wood;
 import game_util.tile.aquatique.*;
 
 /**
@@ -10,6 +12,8 @@ import game_util.tile.aquatique.*;
  */
 public class Farm extends Building {
     
+    public static final int nbMinOreToBuildFarm = 1;
+    public static final int nbMinWoodToBuildFarm = 1;
     /**
      * The constructor of the class Farm
      */
@@ -42,10 +46,18 @@ public class Farm extends Building {
      */
     public boolean canBuild(Player player) {
         Map<Resource, Integer> resources = player.getAllResources();
-        Resource ore = new Resource("Ore");
-        Resource wood = new Resource("Wood");
-        return resources.containsKey(ore) && resources.get(ore) >= 1 
-            && resources.containsKey(wood) && resources.get(wood) >= 1;
+        boolean hasEnoughtOre = false;
+        boolean hasEnoughtWood = false;
+        for (Map.Entry<Resource, Integer> entry : resources.entrySet()){
+            if (entry.getKey() instanceof Ore){
+                hasEnoughtOre = entry.getValue() >= nbMinOreToBuildFarm;
+            }
+            if (entry.getKey() instanceof Wood){
+                hasEnoughtWood = entry.getValue() >= nbMinWoodToBuildFarm;
+            }
+        }
+        return hasEnoughtOre && hasEnoughtWood;
     }
 
-}
+    }
+

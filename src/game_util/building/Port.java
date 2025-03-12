@@ -17,7 +17,7 @@ public class Port extends Building{
      * The constructor of the Port
      */
     public Port(){
-        super(1,3,"Port");
+        super(1,1,"Port");
     }
 
     /**
