@@ -57,8 +57,8 @@ public class FarmTest {
         public void testCanBuildFarm() {
         Farm farm = new Farm();
         Player player = new Player("player");
-        player.addResource(new Ore(), 1);
-        player.addResource(new Wood(), 1);
+        player.addResource(new Ore(), 1000);
+        player.addResource(new Wood(), 1000);
         assertTrue(farm.canBuild(player));
     }
 
