@@ -336,6 +336,27 @@ public class Board{
     }
 
     /**
+     * build a Port at the given position
+     * @param player the player who want to build the army
+     * @param pos the position of the army
+     * @return true if the army is built, else false
+     */
+    public boolean buildPort(Player player, Position pos){
+        Port port = new Port();
+        if (port.canBuildPort(this,player,pos) ){
+            player.removeResource(new Sheep(), Port.nbMinSheepToBuildPort);
+            player.removeResource(new Wood(), Port.nbMinWoodToBuildPort);
+            this.setTileOwner(pos, player); // Set the owner of the tile
+            this.setTileBuilding(pos, port);
+            player.addBuilding(port, 1);
+            System.out.println(player.getName() + " a construit un port à la position " + pos);
+            return true;
+        }
+        System.out.println("Impossible de construire un port à la position " + pos);
+        return false;
+    }
+
+    /**
      * upgrade the army of a player at a specific position
      * @param player the player who wants to upgrade his army
      * @param pos the position of the army

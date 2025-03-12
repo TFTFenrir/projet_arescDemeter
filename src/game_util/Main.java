@@ -55,7 +55,6 @@ public class Main {
                     //     System.out.println(player + " possède " + player.countOfBuilding() + " bâtiments.");
                     //     System.out.println(player + " possède " + player.countOfResource() + " ressources.");
                     // }
-                
                     /* Construction de la ferme */
 
                     /* Ajout des ressources */
@@ -93,7 +92,7 @@ public class Main {
                     Position pos2 = new Position(x2, y2);
                     board.buildArmy(player1, pos2);
                     board.displayBoard();
-                    /* Améliore en camp */
+                    /** Améliore en camp 
                     System.out.println("Améliorer le camp en armée ? (y,x)");
                     int x3 = sc.nextInt();
                     int y3 = sc.nextInt();
@@ -101,9 +100,7 @@ public class Main {
                     Position pos3 = new Position(x3, y3);
                     board.upgradeArmy(player1, pos3);
                     board.displayBoard();
-
-
-
+                    */
 
                 
                 } catch (InputMismatchException e){

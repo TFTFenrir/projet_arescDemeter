@@ -13,6 +13,9 @@ import game_util.tile.terrestre.*;
  */
 public class Port extends Building{
 
+    public static final int nbMinSheepToBuildPort = 2;
+    public static final int nbMinWoodToBuildPort = 1;
+
     /**
      * The constructor of the Port
      */
