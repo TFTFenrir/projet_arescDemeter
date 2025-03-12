@@ -383,13 +383,14 @@ public class Board{
 
 
     
-    /**Définit l'ensemble des îles qui composent le plateau
-     * Une île est définie par un ensemble de cases adjacentes terrestres entourées par des cases aquatiques
-     * Seules les cases terrestres sont prises en compte, et elles doivent être toutes prises en compte en tant qu'une seule île
-     * Seules les fonctions des classes Board et Tile sont à utiliser
-     * Si une case terrestre est adjacente à une case terrestre déjà prise en compte, elle doit être prise en compte dans la même île
-     * Si un bâtiment est présent sur une case terrestre, l'île est considérée comme appartenant au joueur possédant le bâtiment
-     * @return l'ensemble des îles qui composent le plateau
+    /**
+     * Defines the set of islands that make up the board
+     * An island is defined by a set of adjacent land tiles surrounded by water tiles
+     * Only land tiles are considered, and they must all be considered as a single island
+     * Only the Board and Tile class functions are to be used
+     * If a land tile is adjacent to a land tile that is already considered, it must be considered as part of the same island
+     * If a building is present on a land tile, the island is considered to belong to the player who owns the building
+     * @return the set of islands that make up the board
      */
     public List<List<Position>> getIslands(){
         List<List<Position>> islands = new ArrayList<>();
