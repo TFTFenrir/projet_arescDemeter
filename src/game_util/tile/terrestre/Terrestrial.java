@@ -20,7 +20,9 @@ public class Terrestrial extends Tile{
      * harvest the resources on the tile
      */
     public void harvest(){
-        this.owner.addResource(this.resource, 1);
+        if (this.owner != null){
+            this.owner.addResource(this.resource, 1);
+        }
     }
 
 }
