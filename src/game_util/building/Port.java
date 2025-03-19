@@ -81,7 +81,7 @@ public class Port extends Building{
         for (int i = 0; i < board.getSize(); i++){
             for (int j = 0; j < board.getSize(); j++){
                 Tile tile = board.getTile(new Position(i,j));
-                if (tile.getBuilding() instanceof Port && tile.getOwner() == player){
+                if (tile != null && tile.getBuilding() instanceof Port && tile.getOwner() == player){
                     return true;
                 }
             }

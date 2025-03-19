@@ -208,7 +208,7 @@ public class PortTest {
         Sea sea = new Sea();
 
         player.addResource(new Wood(), 100);
-        player.addResource(new Sheep(),200);
+        player.addResource(new Sheep(), 200);
 
         board.putTile(pos1, forest);
         board.putTile(pos2, mountain);
@@ -217,12 +217,97 @@ public class PortTest {
 
         board.setTileOwner(pos1, player);
         board.setTileOwner(pos2, player);
-        board.setTileOwner(pos3, player);
+        // Ne pas définir de propriétaire pour pos3
 
         board.setTileBuilding(pos1, army);
         board.setTileBuilding(pos2, farm);
 
+        // Ajout des assertions pour chaque condition
+        assertTrue(port.canBuildPortOnIsland(board, player), "canBuildPortOnIsland failed");
+        assertTrue(port.canBuildPortWithResources(player), "canBuildPortWithResources failed");
+        assertTrue(port.isAquaticTileNextTo(board, pos3), "isAquaticTileNextTo failed");
+        assertTrue(port.canBuildAt(board, pos3), "canBuildAt failed");
+
         assertTrue(port.canBuildPort(board, player, pos3));
         assertFalse(port.canBuildPort(board, player, pos4));
+    }
+
+    @Test 
+    public void canBuildPortOnAnotherIsland() {
+        
+        Board board = new Board(10);
+        Player player = new Player("player");
+        
+        /**
+         * Initialize the first island where we can build a port
+         */
+
+        Port port = new Port();
+        Army army = new Army();
+        Farm farm = new Farm();
+
+        Position pos1 = new Position(0, 0);
+        Position pos2 = new Position(1, 0);
+        Position pos3 = new Position(0, 1);
+        Position pos4 = new Position(1, 1);
+
+        Forest forest = new Forest();
+        Mountain mountain = new Mountain();
+        Pasture pasture = new Pasture();
+        Sea sea = new Sea();
+
+        player.addResource(new Wood(), 100);
+        player.addResource(new Sheep(), 200);
+
+        board.putTile(pos1, forest);
+        board.putTile(pos2, mountain);
+        board.putTile(pos3, pasture);
+        board.putTile(pos4, sea);
+
+        board.setTileOwner(pos1, player);
+        board.setTileOwner(pos2, player);
+        // Don't define an owner for pos3
+
+        board.setTileBuilding(pos1, army);
+        board.setTileBuilding(pos2, farm);
+
+        // Add assertions for each condition
+        assertTrue(port.canBuildPortOnIsland(board, player), "canBuildPortOnIsland failed");
+        assertTrue(port.canBuildPortWithResources(player), "canBuildPortWithResources failed");
+        assertTrue(port.isAquaticTileNextTo(board, pos3), "isAquaticTileNextTo failed");
+        assertTrue(port.canBuildAt(board, pos3), "canBuildAt failed");
+
+        assertTrue(port.canBuildPort(board, player, pos3));
+        assertFalse(port.canBuildPort(board, player, pos4));
+
+
+
+        /**
+         * Initialize the second island where we can build a port
+         */
+
+        Position pos5 = new Position(7, 7);
+        Position pos6 = new Position(8, 7);
+        Position pos7 = new Position(7, 8);
+        Position pos8 = new Position(8, 8);
+
+        Mountain mountain2 = new Mountain();
+        Sea sea2 = new Sea();
+        Sea sea3 = new Sea();
+        Sea sea4 = new Sea();
+
+        board.putTile(pos5, mountain2);
+        board.putTile(pos6, sea2);
+        board.putTile(pos7, sea3);
+        board.putTile(pos8, sea4);
+
+        // Add assertions for each condition
+        assertTrue(port.canBuildPortOnIsland(board, player), "canBuildPortOnIsland failed");
+        assertTrue(port.canBuildPortWithResources(player), "canBuildPortWithResources failed");
+        assertTrue(port.isAquaticTileNextTo(board, pos5), "isAquaticTileNextTo failed");
+        assertTrue(port.canBuildAt(board, pos5), "canBuildAt failed");
+
+        assertTrue(port.canBuildPort(board, player, pos5));
+        assertFalse(port.canBuildPort(board, player, pos6));
     }
 }
