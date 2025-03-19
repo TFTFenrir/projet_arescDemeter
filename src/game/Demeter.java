@@ -65,4 +65,8 @@ public class Demeter extends Game {
             player.removeResource(new Thief(), 1);
         }
     }
+
+    /* Play a turn of the game */
+    public void playATurn(Player player) {
+    }
 }
