@@ -371,9 +371,15 @@ Continuer ce qui a été commncer durant cette séance
 
 ### Ce qui a été réalisé
 
+Organisation des tâches, redaction de tests dans port, avancement du code dans Ares, Game et Demeter.
+
 ### Difficultés rencontrées
 
+Pas de difficultés rencontrées lors de cette séance.
+
 ### Objectifs pour la semaine
+
+Faire une méthode harvest dans player, check playTurn dans Ares, continuer les classes ARES et DEMETER
 
 ## Semaine 11
 
