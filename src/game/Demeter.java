@@ -14,9 +14,14 @@ import java.util.Map;
 import game_util.Player;
 
 public class Demeter extends Game {
+
+    protected int nbThiefs;
+
+
    /*Constructor */
-    public Demeter(int size, int nbPlayers){
+    public Demeter(int size, int nbPlayers, int nbThiefs){
          super(size, nbPlayers);
+         this.nbThiefs = nbThiefs;
     }
     /*Builds a farm at the given position */
     public void buildFarm(Player player, Position pos){
@@ -24,22 +29,25 @@ public class Demeter extends Game {
     }
 
     public boolean canBuyThief(Player player) {
-    Map<Resource, Integer> resources = player.getAllResources();
-    boolean hasEnoughtOre = false;
-    boolean hasEnoughtWood = false;
-    boolean hasEnoughtWheat = false;
-    for (Map.Entry<Resource, Integer> entry : resources.entrySet()){
-        if (entry.getKey() instanceof Ore){
-            hasEnoughtOre = entry.getValue() >= 1;
+        if (this.nbThiefs > 0){
+            Map<Resource, Integer> resources = player.getAllResources();
+            boolean hasEnoughtOre = false;
+            boolean hasEnoughtWood = false;
+            boolean hasEnoughtWheat = false;
+            for (Map.Entry<Resource, Integer> entry : resources.entrySet()){
+                if (entry.getKey() instanceof Ore){
+                    hasEnoughtOre = entry.getValue() >= 1;
+                }
+                if (entry.getKey() instanceof Wood){
+                    hasEnoughtWood = entry.getValue() >= 1;
+                }
+                if (entry.getKey() instanceof Wheat){
+                    hasEnoughtWheat = entry.getValue() >= 1;
+                }
+            }
+            return hasEnoughtOre && hasEnoughtWood && hasEnoughtWheat;
         }
-        if (entry.getKey() instanceof Wood){
-            hasEnoughtWood = entry.getValue() >= 1;
-        }
-        if (entry.getKey() instanceof Wheat){
-            hasEnoughtWheat = entry.getValue() >= 1;
-        }
-    }
-    return hasEnoughtOre && hasEnoughtWood && hasEnoughtWheat;
+        return false;
     }
 
     public void buyThief(Player player){
