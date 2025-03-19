@@ -1,12 +1,53 @@
 package game;
 
-public class Demeter extends Game {
+import game_util.Position;
+import game_util.resource.Ore;
+import game_util.resource.Resource;
+import game_util.resource.Wood;
+import game_util.resource.Wheat;
+import game_util.resource.Resource;
+import game_util.Player;
+import game_util.Board;
 
-    /**
-     * Constructor of Demeter game
-     */
+import java.util.Map;
+
+import game_util.Player;
+
+public class Demeter extends Game {
+   /*Constructor */
     public Demeter(int size, int nbPlayers){
-        super(size,nbPlayers);
+         super(size, nbPlayers);
     }
-    
+    /*Builds a farm at the given position */
+    public void buildFarm(Player player, Position pos){
+        this.board.buildFarm(player, pos);
+    }
+
+    public boolean canBuyThief(Player player) {
+    Map<Resource, Integer> resources = player.getAllResources();
+    boolean hasEnoughtOre = false;
+    boolean hasEnoughtWood = false;
+    boolean hasEnoughtWheat = false;
+    for (Map.Entry<Resource, Integer> entry : resources.entrySet()){
+        if (entry.getKey() instanceof Ore){
+            hasEnoughtOre = entry.getValue() >= 1;
+        }
+        if (entry.getKey() instanceof Wood){
+            hasEnoughtWood = entry.getValue() >= 1;
+        }
+        if (entry.getKey() instanceof Wheat){
+            hasEnoughtWheat = entry.getValue() >= 1;
+        }
+    }
+    return hasEnoughtOre && hasEnoughtWood && hasEnoughtWheat;
+    }
+
+    public void buyThief(Player player){
+        if (canBuyThief(player)){
+            player.removeResource(new Ore(),1);
+            player.removeResource(new Wood(),1);
+            player.removeResource(new Wheat(),1);
+            player.addThief();
+        }
+    }
 }
