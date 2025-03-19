@@ -8,6 +8,7 @@ import game_util.resource.Wheat;
 import game_util.resource.Resource;
 import game_util.Player;
 import game_util.Board;
+import game_util.resource.Thief;
 
 import java.util.Map;
 
@@ -55,7 +56,13 @@ public class Demeter extends Game {
             player.removeResource(new Ore(),1);
             player.removeResource(new Wood(),1);
             player.removeResource(new Wheat(),1);
-            player.addThief();
+            player.addResource(new Thief(), 1);
+        }
+    }
+
+    public void useThief(Player player) {
+        if (player.getAllResources().containsKey(new Thief())){
+            player.removeResource(new Thief(), 1);
         }
     }
 }
