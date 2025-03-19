@@ -131,5 +131,18 @@ public class Player{
             }
         }
     }
+
+    /**
+     * say if the player can trade his resources
+     * @return true if the player can trade, else false
+     */
+    public boolean canPlayerTrade(){
+        for (Map.Entry<Resource, Integer> entry : this.allResources.entrySet()){
+            if (entry.getValue() > 3 ){
+                return true; // Return True if one of the resources can be trade
+            }
+        }
+        return false; // Return false if none of the player's resources can be trade
+    }
     
 }
