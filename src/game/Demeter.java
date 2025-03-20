@@ -68,5 +68,12 @@ public class Demeter extends Game {
 
     /* Play a turn of the game */
     public void playATurn(Player player) {
-    }
+        System.out.println("###   Tour " + n + "   ###");
+        for (int i = 0; i < this.nbPlayers; i ++){
+            this.players[i].harvest();
+        }
+        // Afficher le joueur qui va jouer
+        System.out.println("C'est au tour de " + player.getName() + " de jouer");
+        // Afficher les actions possibles (A faire)
+}
 }
