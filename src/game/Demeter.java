@@ -62,6 +62,7 @@ public class Demeter extends Game {
             try (java.util.Scanner scanner = new java.util.Scanner(System.in)) {
                 System.out.println("Quelle ressource voulez-vous voler ? (Options: Ore, Wood, Wheat)");
                 resourceToSteal = scanner.nextLine().trim();
+
                 switch (resourceToSteal.toLowerCase()) {
                     case "ore":
                         resource = new Ore();
@@ -75,7 +76,7 @@ public class Demeter extends Game {
                     default:
                         System.out.println("Ressource invalide.");
                         return;
-                } //switch case à changer plus tard pour un système plus dynamique
+                }
             }
             int stolenCount = 0;
             if (player != null && resource != null) {
