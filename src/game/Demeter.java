@@ -58,16 +58,62 @@ public class Demeter extends Game {
             player.removeResource(new Wheat(),1);
             player.addResource(new Thief(), 1);
         }
-    }
 
-    public void useThief(Player player) {
-        if (player.getAllResources().containsKey(new Thief())){
+        public void useThief(Player player) {
+            // Create a Scanner object for user input
+            java.util.Scanner scanner = new java.util.Scanner(System.in);
+
+            // Ask the player which resource they want to steal
+            System.out.println("Quelle ressource voulez-vous voler ? (Options: Ore, Wood, Wheat)");
+            String resourceToSteal = scanner.nextLine().trim();
+
+            Resource resource = null;
+            switch (resourceToSteal.toLowerCase()) {
+                case "ore":
+                    resource = new Ore();
+                    break;
+                case "wood":
+                    resource = new Wood();
+                    break;
+                case "wheat":
+                    resource = new Wheat();
+                    break;
+                default:
+                    System.out.println("Ressource invalide.");
+                    return;
+            }
+
+            int stolenCount = 0;
+
+            // Iterate through all players except the one using the thief
+            for (Player otherPlayer : this.players) {
+                if (!otherPlayer.equals(player)) {
+                    Map<Resource, Integer> resources = otherPlayer.getAllResources();
+                    boolean hasEnoughResource = false;
+                    for (Map.Entry<Resource, Integer> entry : resources.entrySet()) {
+                        if (resource.getClass().isInstance(entry.getKey())) {
+                            hasEnoughResource = entry.getValue() >= 1;
+                            break;
+                        }
+                    }
+                    if (hasEnoughResource) {
+                        otherPlayer.removeResource(resource, 1);
+                        stolenCount++;
+                    }
+                }
+            }
+
+            // Add the stolen resources to the player using the thief
+            player.addResource(resource, stolenCount);
+
+            // Remove the thief from the player
             player.removeResource(new Thief(), 1);
+
+            System.out.println("Vous avez volé " + stolenCount + " " + resourceToSteal + "(s).");
         }
-    }
 
     /* Play a turn of the game */
-    public void playATurn(Player player) {
+    public void playATurn(Player player, int n) {
         System.out.println("###   Tour " + n + "   ###");
         for (int i = 0; i < this.nbPlayers; i ++){
             this.players[i].harvest();
