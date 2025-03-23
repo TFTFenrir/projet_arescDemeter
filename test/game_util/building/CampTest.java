@@ -3,13 +3,80 @@ package game_util.building;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.*;
 
+import game_util.*;
+import game_util.resource.*;
+import game_util.tile.Tile;
+import game_util.tile.terrestre.*;
 
 public class CampTest {
 
+    private Camp camp;
+    private Army army;
+    private Player player;
+    private Board board;
+    private Position position;
+    private Tile forestTile;
+
+    @BeforeEach
+    public void before() {
+        camp = new Camp();
+        army = new Army();
+        player = new Player("TestPlayer");
+        board = new Board(5);
+        position = new Position(2, 2);
+        forestTile = new Forest();
+        board.putTile(position, forestTile);
+    }
+
     @Test
-    public void CampConstructorTest() {
-        Camp camp = new Camp();
+    public void testConstructor(){
         assertEquals(1, camp.getSize());
+        assertEquals(2, camp.getMultiplicatorResource());
         assertEquals("Camp", camp.getName());
     }
+
+    @Test
+    public void testGetName(){
+        assertEquals("Camp", camp.getName());
+    }
+
+    @Test
+    public void testGetSize(){
+        assertEquals(1, camp.getSize());
+    }
+
+    @Test
+    public void testGetMultiplicatorResource(){
+        assertEquals(2, camp.getMultiplicatorResource());
+    }
+
+    @Test
+    public void testCanBuildAt(){
+        assertFalse(camp.canBuildAt(board, position));
+        forestTile.setBuilding(army);
+        player.addResource(new Wood(), 2);
+        player.addResource(new Ore(), 3);
+        assertTrue(camp.canBuildAt(board, position));
+    }
+
+    @Test
+    public void testCanUpgrade(){
+        assertFalse(camp.canUpgrade(board, position, player));
+        player.addBuilding(army, 1);
+        forestTile.setBuilding(army);
+        forestTile.setOwner(player);
+        player.addResource(new Wood(), 2);
+        player.addResource(new Ore(), 3);
+        assertTrue(camp.canUpgrade(board, position, player));
+    }
+
+    @Test
+    public void testCanBuild(){
+        assertFalse(camp.canBuild(player));
+        player.addResource(new Wood(), 2);
+        player.addResource(new Ore(), 3);
+        player.addBuilding(army, 1);
+        assertTrue(camp.canBuild(player));
+    }
+
 }
