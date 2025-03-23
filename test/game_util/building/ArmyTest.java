@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.*;
 
 import game_util.*;
+
 import game_util.resource.*;
 import game_util.tile.Tile;
 import game_util.tile.terrestre.*;
@@ -27,12 +28,20 @@ public class ArmyTest {
     }
 
     @Test
+    public testConstructor() {
+        assertEquals(1, army.getMultiplicatorResource());
+        assertEquals(1, army.getNbWarrior());
+        assertEquals("Army", army.getName());
+    }
+
+    @Test
     public void testGetNbWarrior() {
         assertEquals(1, army.getNbWarrior());
     }
 
     @Test
     public void testAddWarrior() {
+        assertEquals(1, army.getNbWarrior());
         army.addWarrior();
         assertEquals(2, army.getNbWarrior());
     }
@@ -54,7 +63,7 @@ public class ArmyTest {
     }
 
     @Test
-    public void testCanBuildArmyDuringTheGame() {
+    public void testCanBuild() {
         Warrior warrior = new Warrior();
         Wood wood = new Wood();
         Wheat wheat = new Wheat();
@@ -70,7 +79,6 @@ public class ArmyTest {
     @Test
     public void testCanBuildAt() {
         assertTrue(army.canBuildAt(board, position));
-
         forestTile.setOwner(player);
         assertFalse(army.canBuildAt(board, position));
     }
