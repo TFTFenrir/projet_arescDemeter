@@ -27,10 +27,25 @@ public class ArmyTest {
     }
 
     @Test
-    public testConstructor() {
+    public void testConstructor() {
+        assertEquals(1, army.getSize());
         assertEquals(1, army.getMultiplicatorResource());
-        assertEquals(1, army.getNbWarrior());
         assertEquals("Army", army.getName());
+    }
+
+    @Test
+    public void testGetName() {
+        assertEquals("Army", army.getName());
+    }
+
+    @Test
+    public void testGetSize() {
+        assertEquals(1, army.getSize());
+    }
+
+    @Test
+    public void testGetMultiplicatorResource() {
+        assertEquals(1, army.getMultiplicatorResource());
     }
 
     @Test
