@@ -1,8 +1,6 @@
-package game_util.building;
+ package game_util.building;
 
 import game_util.*;
-import game_util.resource.Resource;
-import game_util.resource.Wood;
 
 /**
  * class to represent a tile in the game
@@ -50,10 +48,6 @@ public abstract class Building {
      */
     public int getMultiplicatorResource(){
         return this.multiplicatorResource;
-    }
-
-    public void harvest(Player player){
-        player.addResource(new Resource(), this.multiplicatorResource);
     }
 
     /**
