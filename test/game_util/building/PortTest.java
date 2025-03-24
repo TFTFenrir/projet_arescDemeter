@@ -44,7 +44,6 @@ public class PortTest {
     
     @Test 
     public void testConstructor (){
-        Port port = new Port();
         assertEquals("Port", port.getName());
         assertEquals(1, port.getSize());
         assertEquals(1, port.getMultiplicatorResource());
@@ -52,19 +51,16 @@ public class PortTest {
 
     @Test 
     public void testGetName(){
-        Port port = new Port();
         assertEquals("Port", port.getName());
     }
 
     @Test 
     public void testGetSize(){
-        Port port = new Port();
         assertEquals(1, port.getSize());
     }
 
     @Test 
     public void testGetMultiplicatorResource(){
-        Port port = new Port();
         assertEquals(1, port.getMultiplicatorResource());
     }
 
@@ -177,6 +173,7 @@ public class PortTest {
 
     @Test 
     public void canBuildPort() {
+        Position pos2 = new Position(1, 0);
         Position pos3 = new Position(0, 1);
         Position pos4 = new Position(1, 1);
 
@@ -208,29 +205,15 @@ public class PortTest {
     @Test 
     public void canBuildPortOnAnotherIsland() {
         
-        Board board = new Board(10);
-        Player player = new Player("player");
-        
         /**
          * Initialize the first island where we can build a port
          */
-
-        Port port = new Port();
-        Army army = new Army();
-        Farm farm = new Farm();
-
-        Position pos1 = new Position(0, 0);
         Position pos2 = new Position(1, 0);
         Position pos3 = new Position(0, 1);
         Position pos4 = new Position(1, 1);
 
-        Forest forest = new Forest();
-        Mountain mountain = new Mountain();
-        Pasture pasture = new Pasture();
-        Sea sea = new Sea();
-
-        player.addResource(new Wood(), 100);
-        player.addResource(new Sheep(), 200);
+        player.addResource(wood, 100);
+        player.addResource((sheep), 200);
 
         board.putTile(pos1, forest);
         board.putTile(pos2, mountain);
@@ -254,7 +237,6 @@ public class PortTest {
         assertFalse(port.canBuild(board, player, pos4));
 
 
-
         /**
          * Initialize the second island where we can build a port
          */
@@ -265,14 +247,11 @@ public class PortTest {
         Position pos8 = new Position(8, 8);
 
         Mountain mountain2 = new Mountain();
-        Sea sea2 = new Sea();
-        Sea sea3 = new Sea();
-        Sea sea4 = new Sea();
 
         board.putTile(pos5, mountain2);
-        board.putTile(pos6, sea2);
-        board.putTile(pos7, sea3);
-        board.putTile(pos8, sea4);
+        board.putTile(pos6, sea);
+        board.putTile(pos7, sea);
+        board.putTile(pos8, sea);
 
         // Add assertions for each condition
         assertTrue(port.canBuildPortOnIsland(board, player), "canBuildPortOnIsland failed");

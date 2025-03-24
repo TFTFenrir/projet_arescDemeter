@@ -2,8 +2,8 @@ package game_util.building;
 
 import game_util.*;
 import game_util.resource.*;
-import game_util.tile.Tile;
-import game_util.tile.terrestre.Forest;
+import game_util.tile.*;
+import game_util.tile.terrestre.*;
 
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
@@ -15,6 +15,8 @@ public class FarmTest {
     private Board board;
     private Position position;
     private Tile forestTile;
+    private Resource ore;
+    private Resource wood;
 
     @BeforeEach
     public void before() {
@@ -23,7 +25,10 @@ public class FarmTest {
         board = new Board(5);
         position = new Position(2, 2);
         forestTile = new Forest();
+        ore = new Ore();
+        wood = new Wood();
         board.putTile(position, forestTile);
+
     }
     
     @Test 
@@ -66,8 +71,8 @@ public class FarmTest {
 
     @Test 
         public void testCanBuild() {
-        player.addResource(new Ore(), 1);
-        player.addResource(new Wood(), 1);
+        player.addResource(ore, 1);
+        player.addResource((wood), 1);
         assertTrue(farm.canBuild(player));
     }
 

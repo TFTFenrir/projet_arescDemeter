@@ -5,7 +5,7 @@ import org.junit.jupiter.api.*;
 
 import game_util.*;
 import game_util.resource.*;
-import game_util.tile.Tile;
+import game_util.tile.*;
 import game_util.tile.terrestre.*;
 
 public class CampTest {
