@@ -3,38 +3,33 @@ package game_util.building;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-import org.junit.jupiter.api.BeforeEach;
-
 
 public class BuildingTest {
 
-    private Building building;
-
-    @BeforeEach
-    public void before(){
-        building = new Building(1, 1, "building");
-    }
-
     @Test
     public void testConstructor(){
-        assertEquals(1, building.getSize());
-        assertEquals(1, building.getMultiplicatorResource());
-        assertEquals("building", building.getName());
+        Army army = new Army();
+        assertEquals(1, army.getSize());
+        assertEquals(1, army.getMultiplicatorResource());
+        assertEquals("Army", army.getName());
     }
 
     @Test
     public void testGetName(){
-        assertEquals("building", building.getName());
+        Army army = new Army();
+        assertEquals("Army", army.getName());
     }
 
     @Test
     public void testGetSize(){
-        assertEquals(1, building.getSize());
+        Army army = new Army();
+        assertEquals(1, army.getSize());
     }
 
     @Test
     public void testGetMultiplicatorResource(){
-        assertEquals(1, building.getMultiplicatorResource());
+        Army army = new Army();
+        assertEquals(1, army.getMultiplicatorResource());
     }
 
 }

@@ -172,4 +172,9 @@ public class Port extends Building{
         return canBuildPortOnIsland(board, player) && canBuildPortWithResources(player) && isAquaticTileNextTo(board, pos) && canBuildAt(board, pos);
     }
 
+    @Override
+    public boolean canBuild(Player player) {
+        throw new UnsupportedOperationException("Unimplemented method 'canBuild'");
+    }
+
 }
