@@ -1,10 +1,7 @@
 package game_util.building;
 
 import static org.junit.jupiter.api.Assertions.*;
-
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.*;
 
 import game_util.resource.*;
 import game_util.*;
@@ -19,10 +16,14 @@ public class PortTest {
     private Player player;
     private Forest forest;
     private Mountain mountain;
+    private Pasture pasture;
     private Farm farm;
     private Army army;
+    private Sea sea;
     private Position pos1;
     private Position pos2;
+    private Resource wood;
+    private Resource sheep;
 
     @BeforeEach
     public void before() {
@@ -31,10 +32,14 @@ public class PortTest {
         player = new Player("player");
         forest = new Forest();
         mountain = new Mountain();
+        sea = new Sea();
+        pasture = new Pasture();
         farm = new Farm();
         army = new Army();
+        wood = new Wood();
         pos1 = new Position(0, 0);
         pos2 = new Position(0, 1);
+        sheep = new Sheep();
     }
     
     @Test 
@@ -72,25 +77,16 @@ public class PortTest {
 
     @Test 
     public void hasTwoBuildingsOnEveryIslands() {
-        Port port = new Port();
-        Board board = new Board(10);
-        Player player = new Player("player");
-        Forest forest1 = new Forest();
-        Mountain mountain1 = new Mountain();
-        Farm farm1 = new Farm();
-        Army army1 = new Army();
-        Position pos1 = new Position(0, 0);
-        Position pos2 = new Position(0, 1);
         Forest forest2 = new Forest();
         Mountain mountain2 = new Mountain();
         Farm farm2 = new Farm();
         Army army2 = new Army();
         Position pos3 = new Position(8, 9);
         Position pos4 = new Position(9, 9);
-        board.putTile(pos1, forest1);
-        board.putTile(pos2, mountain1);
-        board.setTileBuilding(pos1, army1);
-        board.setTileBuilding(pos2, farm1);
+        board.putTile(pos1, forest);
+        board.putTile(pos2, mountain);
+        board.setTileBuilding(pos1, army);
+        board.setTileBuilding(pos2, farm);
         board.getTile(pos1).setOwner(player);
         board.getTile(pos2).setOwner(player);
         board.putTile(pos3, forest2);
@@ -104,16 +100,9 @@ public class PortTest {
 
     @Test 
     public void testHasPort() {
-        Port port = new Port();
-        Army army = new Army();
-        Board board = new Board(10);
-        Player player = new Player("player");
         Position pos1 = new Position(3, 3);
         Position pos2 = new Position(2, 3);
         Position pos3 = new Position(2, 4);
-        Forest forest = new Forest();
-        Mountain mountain = new Mountain();
-        Sea sea = new Sea();
         board.putTile(pos1, forest);
         board.putTile(pos2, mountain);
         board.putTile(pos3, sea);
@@ -126,15 +115,8 @@ public class PortTest {
 
     @Test 
     public void testHasNotPort() {
-        Port port = new Port();
-        Board board = new Board(10);
-        Player player = new Player("player");
         Position pos1 = new Position(3, 3);
         Position pos2 = new Position(2, 3);
-        Forest forest = new Forest();
-        Mountain mountain = new Mountain();
-        Army army = new Army();
-        Farm farm = new Farm();
         board.putTile(pos1, forest);
         board.putTile(pos2, mountain);
         board.setTileOwner(pos1, player);
@@ -146,29 +128,20 @@ public class PortTest {
 
     @Test
     public void canBuildPortOnIsland(){
-        Port port = new Port();
-        Player player = new Player("player");
-        player.addResource(new Wood(), 1);
+        player.addResource(wood, 1);
         assertFalse(port.canBuildPortWithResources(player));
     }
 
     @Test 
     public void canBuildPortWithResources() {
-        Port port = new Port();
-        Player player = new Player("player");
-        player.addResource(new Wood(), 1);
-        player.addResource(new Sheep(),2);
+        player.addResource(sheep,2);
+        assertFalse(port.canBuildPortWithResources(player));
+        player.addResource(wood, 1);
         assertTrue(port.canBuildPortWithResources(player));
     }
 
     @Test 
     public void isAquaticTileNextTo(){
-        Board board = new Board(10);
-        Position pos1 = new Position(0, 0);
-        Position pos2 = new Position(0, 1);
-        Port port = new Port();
-        Sea sea = new Sea();
-        Mountain mountain = new Mountain();
         board.putTile(pos1, mountain);
         board.putTile(pos2, sea);
         assertTrue(port.isAquaticTileNextTo(board, pos1));
@@ -176,12 +149,6 @@ public class PortTest {
 
     @Test 
     public void isAquaticTileNextToFalse(){
-        Board board = new Board(10);
-        Position pos1 = new Position(0, 0);
-        Position pos2 = new Position(0, 1);
-        Port port = new Port();
-        Forest forest = new Forest();
-        Mountain mountain = new Mountain();
         board.putTile(pos1, mountain);
         board.putTile(pos2, forest);
         assertFalse(port.isAquaticTileNextTo(board, pos1));
@@ -189,12 +156,6 @@ public class PortTest {
 
     @Test
     public void canBuildAt(){
-        Port port = new Port();
-        Board board = new Board(10);
-        Position pos1 = new Position(0, 0);
-        Position pos2 = new Position(0, 1);
-        Sea sea = new Sea();
-        Forest forest = new Forest();
         board.putTile(pos1, forest);
         board.putTile(pos2, sea);
         assertTrue(port.canBuildAt(board, pos1));
@@ -203,24 +164,11 @@ public class PortTest {
 
     @Test 
     public void canBuildPort() {
-        Board board = new Board(10);
-        Player player = new Player("player");
-        Port port = new Port();
-        Army army = new Army();
-        Farm farm = new Farm();
-
-        Position pos1 = new Position(0, 0);
-        Position pos2 = new Position(1, 0);
         Position pos3 = new Position(0, 1);
         Position pos4 = new Position(1, 1);
 
-        Forest forest = new Forest();
-        Mountain mountain = new Mountain();
-        Pasture pasture = new Pasture();
-        Sea sea = new Sea();
-
-        player.addResource(new Wood(), 100);
-        player.addResource(new Sheep(), 200);
+        player.addResource(wood, 100);
+        player.addResource(sheep, 200);
 
         board.putTile(pos1, forest);
         board.putTile(pos2, mountain);
