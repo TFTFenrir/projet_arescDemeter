@@ -1,42 +1,50 @@
 package game_util.tile.aquatique;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-import java.io.ByteArrayOutputStream;
-import java.io.PrintStream;
+import java.io.*;
 
 import game_util.resource.*;
 import game_util.tile.*;
+import game_util.*;
 
 public class AquatiqueTest {
+
+    private Resource resource;
+    private Tile aquatique;
+    private Player player;
+    private ByteArrayOutputStream outContent;
+
+    @BeforeEach
+    void before() {
+        resource = new Resource("resource");
+        aquatique = new Aquatique(resource, "Aquatique");
+        outContent = new ByteArrayOutputStream();
+        player = new Player("player");
+        System.setOut(new PrintStream(outContent));
+    }
 
     /**
      * Tests if a Aquatique instance is correctly initialized.
      * Verifies the default name, resource, owner, and building values.
      */
     @Test
-    public void testAquatiqueConstructor(){
-        Resource resource = new Resource("resource");
-        Tile Aquatique = new Aquatique(resource,"Aquatique");
-        assertEquals("Aquatique",Aquatique.getName());
-        assertEquals(resource, Aquatique.getResource());
-        assertEquals(null, Aquatique.getOwner());
-        assertEquals(null, Aquatique.getBuilding());
+    public void testAquatiqueConstructor() {
+        assertEquals("Aquatique", aquatique.getName());
+        assertEquals(resource, aquatique.getResource());
+        assertNull(aquatique.getOwner());
+        assertNull(aquatique.getBuilding());
     }
 
-     /**
+    /**
      * Tests if a Aquatique tile is displayed correctly.
      * Ensures displayTile() returns "Aq".
      */
-    @Test 
-    public void testdisplayTile() {
-        Resource resource = new Resource("resource");
-        Tile Aquatique = new Aquatique(resource,"Aquatique");
-        ByteArrayOutputStream outContent = new ByteArrayOutputStream();
-        System.setOut(new PrintStream(outContent));
-        Aquatique.displayTile();
+    @Test
+    public void testDisplayTile() {
+        aquatique.displayTile();
         assertEquals("Aq", outContent.toString().trim());
     }
-
 }

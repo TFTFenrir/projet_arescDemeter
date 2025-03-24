@@ -11,11 +11,22 @@ import game_util.building.*;
 
 public class TileTest {
 
+    private Ore ore;
+    private Tile tile;
+    private Player owner;
+    private Building building;
+
+    @BeforeEach
+    public void before() {
+        ore = new Ore();
+        tile = new Terrestrial(ore, "Mountain");
+        owner = new Player("Player1");
+        building = new Army();
+    }
+
     @Test
     public void testConstructor(){
-        Resource Ore = new Ore();
-        Tile tile = new Terrestrial(Ore,"Mountain");
-        assertEquals(Ore, tile.getResource());
+        assertEquals(ore, tile.getResource());
         assertEquals("Mountain", tile.getName());
         assertEquals(null, tile.getOwner());
         assertEquals(null, tile.getBuilding());
@@ -23,66 +34,83 @@ public class TileTest {
 
     @Test
     public void testGetResource() {
-        Resource wood = new Wood();
-        Tile tile = new Terrestrial(wood,"Forest");
-        assertEquals(wood, tile.getResource());
+        assertEquals(ore, tile.getResource());
     }
 
     @Test
     public void testGetName() {
-        Resource wood = new Wood();
-        Tile tile = new Terrestrial(wood,"Forest");
-        assertEquals("Forest", tile.getName());
+        assertEquals("Mountain", tile.getName());
     }
 
     @Test 
     public void testGetOwner() {
-        Resource Ore = new Ore();
-        Tile tile = new Terrestrial(Ore,"Mountain");
         assertEquals(null, tile.getOwner());
-        Player owner = new Player("Player1");
         tile.setOwner(owner);
         assertEquals(owner, tile.getOwner());
     }
 
     @Test 
     public void testGetBuilding() {
-        Resource Ore = new Ore();
-        Tile tile = new Terrestrial(Ore,"Mountain");
         assertEquals(null, tile.getBuilding());
-        Building building = new Army();
         tile.setBuilding(building);
         assertEquals(building, tile.getBuilding());
     }
 
     @Test 
     public void testSetOwner() {
-        Resource wheat = new Wheat();
-        Tile tile = new Terrestrial(wheat,"Pasturage");
         assertEquals(null, tile.getOwner());
-        Player owner = new Player("Player1");
         tile.setOwner(owner);
         assertEquals(owner, tile.getOwner());
     }
 
-    @Test 
-    public void testputBuilding() {
-        Resource wheat = new Wheat();
-        Tile tile = new Terrestrial(wheat,"Pasturage");
+    @Test
+    public void testSetBuilding() {
         assertEquals(null, tile.getBuilding());
-        Building building = new Army();
         tile.setBuilding(building);
         assertEquals(building, tile.getBuilding());
     }
 
     @Test
     public void testDisplayTile() {
-        Resource resource = new Resource("Gold");
-        Tile tile = new Terrestrial(resource, "GoldMine");
         ByteArrayOutputStream outContent = new ByteArrayOutputStream();
         System.setOut(new PrintStream(outContent));
         tile.displayTile();
-        assertEquals("Go", outContent.toString().trim());
+        assertEquals("Mo", outContent.toString().trim());
     }
+
+    @Test
+    public void testDisplayBuildingWithoutBuilding() {
+        ByteArrayOutputStream outContent = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(outContent));
+        tile.displayBuilding();
+        assertEquals("--", outContent.toString().trim());
+    }
+
+    @Test
+    public void testDisplayBuildingWithBuilding() {
+        ByteArrayOutputStream outContent = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(outContent));
+        tile.setBuilding(building);
+        tile.displayBuilding();
+        assertEquals("Ar", outContent.toString().trim());
+    }
+
+    @Test
+    public void testDisplayOwnerWithoutOwner() {
+        ByteArrayOutputStream outContent = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(outContent));
+        tile.displayOwner();
+        assertEquals("..", outContent.toString().trim());
+    }
+
+    @Test
+    public void testDisplayOwnerWithOwner() {
+        ByteArrayOutputStream outContent = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(outContent));
+        tile.setOwner(owner);
+        tile.displayOwner();
+        assertEquals("Pl", outContent.toString().trim());
+    }
+
 
 }

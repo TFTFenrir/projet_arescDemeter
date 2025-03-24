@@ -20,8 +20,8 @@ public class Aquatique extends Tile {
     /**
      * harvest the resources on the tile
      */
-    public void harvest(){
-        this.owner.addResource(this.resource, 1);
-    }
+    // public void harvest(){
+    //     this.owner.addResource(this.resource, 1);
+    // }
     
 }

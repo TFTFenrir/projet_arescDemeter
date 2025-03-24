@@ -95,7 +95,7 @@ public abstract class Tile {
      * display the building
      */
     public void displayBuilding(){
-        if (this.owner == null) 
+        if (this.building == null) 
             System.out.print("--");
         else
             System.out.print(this.building.getName().substring(0, 2));
