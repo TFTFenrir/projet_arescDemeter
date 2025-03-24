@@ -10,21 +10,41 @@ import game_util.resource.Thief;
 
 import java.util.Map;
 
+/**
+ * class to represent the game Demeter
+ */
 public class Demeter extends Game {
 
+    /**
+     * Attributes of the class Demeter
+     */
     protected int nbThiefs;
 
-
-   /*Constructor */
+    /**
+     * Constructor of the class Demeter
+     * @param size the size of the board
+     * @param nbPlayers the number of players
+     * @param nbThiefs the number of thiefs
+     */
     public Demeter(int size, int nbPlayers, int nbThiefs){
-         super(size, nbPlayers);
-         this.nbThiefs = nbThiefs;
+        super(size, nbPlayers);
+        this.nbThiefs = nbThiefs;
     }
-    /*Builds a farm at the given position */
+
+    /**
+     * Build a farm on the board
+     * @param player the player who wants to build the farm
+     * @param pos the position where the player wants to build the farm
+     */
     public void buildFarm(Player player, Position pos){
         this.board.buildFarm(player, pos);
     }
 
+    /**
+     * Verify if the player can buy a thief
+     * @param player the player who wants to buy a thief
+     * @return true if the player can buy a thief, else false
+     */
     public boolean canBuyThief(Player player) {
         if (this.nbThiefs > 0){
             Map<Resource, Integer> resources = player.getAllResources();
@@ -47,65 +67,77 @@ public class Demeter extends Game {
         return false;
     }
 
+    /**
+     * Buy a thief
+     * @param player the player who wants to buy a thief
+     */
     public void buyThief(Player player){
         if (canBuyThief(player)){
             player.removeResource(new Ore(),1);
             player.removeResource(new Wood(),1);
             player.removeResource(new Wheat(),1);
-                player.addResource(new Thief(), 1);
+            player.addResource(new Thief(), 1);
+        }
+    }
+
+    /**
+     * Use a thief
+     * @param player the player who wants to use the thief
+     */
+    public void useThief(Player player) {
+        Resource resource = null;
+        String resourceToSteal = null;
+        try (java.util.Scanner scanner = new java.util.Scanner(System.in)) {
+            System.out.println("Quelle ressource voulez-vous voler ? (Options: Ore, Wood, Wheat)");
+            resourceToSteal = scanner.nextLine().trim();
+
+            switch (resourceToSteal.toLowerCase()) {
+                case "ore":
+                    resource = new Ore();
+                    break;
+                case "wood":
+                    resource = new Wood();
+                    break;
+                case "wheat":
+                    resource = new Wheat();
+                    break;
+                default:
+                    System.out.println("Ressource invalide.");
+                    return;
             }
         }
-    
-        public void useThief(Player player) {
-            Resource resource = null;
-            String resourceToSteal = null;
-            try (java.util.Scanner scanner = new java.util.Scanner(System.in)) {
-                System.out.println("Quelle ressource voulez-vous voler ? (Options: Ore, Wood, Wheat)");
-                resourceToSteal = scanner.nextLine().trim();
-
-                switch (resourceToSteal.toLowerCase()) {
-                    case "ore":
-                        resource = new Ore();
-                        break;
-                    case "wood":
-                        resource = new Wood();
-                        break;
-                    case "wheat":
-                        resource = new Wheat();
-                        break;
-                    default:
-                        System.out.println("Ressource invalide.");
-                        return;
-                }
-            }
-            int stolenCount = 0;
-            if (player != null && resource != null) {
-                for (Player otherPlayer : this.players) {
-                    if (!otherPlayer.equals(player)) {
-                        Map<Resource, Integer> resources = otherPlayer.getAllResources();
-                        boolean hasEnoughResource = false;
-                        for (Map.Entry<Resource, Integer> entry : resources.entrySet()) {
-                            if (resource.getClass().isInstance(entry.getKey())) {
-                                hasEnoughResource = entry.getValue() >= 1;
-                                break;
-                            }
-                        }
-                        if (hasEnoughResource) {
-                            otherPlayer.removeResource(resource, 1);
-                            stolenCount++;
+        int stolenCount = 0;
+        if (player != null && resource != null) {
+            for (Player otherPlayer : this.players) {
+                if (!otherPlayer.equals(player)) {
+                    Map<Resource, Integer> resources = otherPlayer.getAllResources();
+                    boolean hasEnoughResource = false;
+                    for (Map.Entry<Resource, Integer> entry : resources.entrySet()) {
+                        if (resource.getClass().isInstance(entry.getKey())) {
+                            hasEnoughResource = entry.getValue() >= 1;
+                            break;
                         }
                     }
+                    if (hasEnoughResource) {
+                        otherPlayer.removeResource(resource, 1);
+                        stolenCount++;
+                    }
                 }
-                player.addResource(resource, stolenCount);
-                player.removeResource(new Thief(), 1);
-                System.out.println("Vous avez volé " + stolenCount + " " + resourceToSteal + "(s).");
             }
+            player.addResource(resource, stolenCount);
+            player.removeResource(new Thief(), 1);
+            System.out.println("Vous avez volé " + stolenCount + " " + resourceToSteal + "(s).");
         }
+    }
 
-    /* Play a turn of the game */
+    /**
+     * Play a turn
+     * @param player the player who will play the turn
+     * @param n the number of the turn
+     */
     public void playATurn(Player player, int n) {
         System.out.println("###   Tour " + n + "   ###");
-        for (int i = 0; i < this.nbPlayers; i ++){
+        for (int i = 0; i < this.nbPlayers; i++){
             this.players[i].harvest();
         }
         // Afficher le joueur qui va jouer

@@ -44,6 +44,7 @@ public class PortTest {
     
     @Test 
     public void testConstructor (){
+        Port port = new Port();
         assertEquals("Port", port.getName());
         assertEquals(1, port.getSize());
         assertEquals(1, port.getMultiplicatorResource());
@@ -51,21 +52,33 @@ public class PortTest {
 
     @Test 
     public void testGetName(){
+        Port port = new Port();
         assertEquals("Port", port.getName());
     }
 
     @Test 
     public void testGetSize(){
+        Port port = new Port();
         assertEquals(1, port.getSize());
     }
 
     @Test 
     public void testGetMultiplicatorResource(){
+        Port port = new Port();
         assertEquals(1, port.getMultiplicatorResource());
     }
 
     @Test 
     public void hasTwoBuildingsOnSameIsland(){
+        Port port = new Port();
+        Board board = new Board(10);
+        Player player = new Player("player");
+        Forest forest = new Forest();
+        Mountain mountain = new Mountain();
+        Farm farm = new Farm();
+        Army army = new Army();
+        Position pos1 = new Position(0, 0);
+        Position pos2 = new Position(0, 1);
         board.putTile(pos1, forest);
         board.putTile(pos2, mountain);
         board.setTileBuilding(pos1, army);
@@ -188,8 +201,8 @@ public class PortTest {
         assertTrue(port.isAquaticTileNextTo(board, pos3), "isAquaticTileNextTo failed");
         assertTrue(port.canBuildAt(board, pos3), "canBuildAt failed");
 
-        assertTrue(port.canBuildPort(board, player, pos3));
-        assertFalse(port.canBuildPort(board, player, pos4));
+        assertTrue(port.canBuild(board, player, pos3));
+        assertFalse(port.canBuild(board, player, pos4));
     }
 
     @Test 
@@ -237,8 +250,8 @@ public class PortTest {
         assertTrue(port.isAquaticTileNextTo(board, pos3), "isAquaticTileNextTo failed");
         assertTrue(port.canBuildAt(board, pos3), "canBuildAt failed");
 
-        assertTrue(port.canBuildPort(board, player, pos3));
-        assertFalse(port.canBuildPort(board, player, pos4));
+        assertTrue(port.canBuild(board, player, pos3));
+        assertFalse(port.canBuild(board, player, pos4));
 
 
 
@@ -267,7 +280,7 @@ public class PortTest {
         assertTrue(port.isAquaticTileNextTo(board, pos5), "isAquaticTileNextTo failed");
         assertTrue(port.canBuildAt(board, pos5), "canBuildAt failed");
 
-        assertTrue(port.canBuildPort(board, player, pos5));
-        assertFalse(port.canBuildPort(board, player, pos6));
+        assertTrue(port.canBuild(board, player, pos5));
+        assertFalse(port.canBuild(board, player, pos6));
     }
 }

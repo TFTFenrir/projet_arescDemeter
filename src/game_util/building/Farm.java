@@ -14,6 +14,7 @@ public class Farm extends Building {
     
     public static final int nbMinOreToBuildFarm = 1;
     public static final int nbMinWoodToBuildFarm = 1;
+    
     /**
      * The constructor of the class Farm
      */

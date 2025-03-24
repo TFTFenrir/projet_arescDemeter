@@ -6,12 +6,13 @@ import java.util.*;
 
 public class Camp extends Building{
 
+    public static final int nbMinToBuildCampWood = 2;
+    public static final int nbMinToBuildCampOre = 3;
+    
     /**
      * attributes of the class
      */
     protected int nbWarrior;
-    public static final int nbMinToBuildCampWood = 2;
-    public static final int nbMinToBuildCampOre = 3;
     
     /**
      * The constructor of the Camp
