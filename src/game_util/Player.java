@@ -145,6 +145,9 @@ public class Player{
         return false; // Return false if none of the player's resources can be trade
     }
 
+    /**
+     * harvest the ressources during a turn
+     */
     public void harvest(){
         for (Map.Entry<Building, Integer> entry : this.allBuildings.entrySet()){
             entry.getKey().harvest(this);

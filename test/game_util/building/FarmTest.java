@@ -3,9 +3,7 @@ package game_util.building;
 import game_util.*;
 import game_util.resource.*;
 import game_util.tile.Tile;
-import game_util.tile.aquatique.Sea;
 import game_util.tile.terrestre.Forest;
-import game_util.tile.terrestre.Pasture;
 
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;

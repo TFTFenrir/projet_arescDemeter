@@ -5304,6 +5304,24 @@
 											"height": 13,
 											"text": "+removeBuilding(Building building, int quantity)",
 											"horizontalAlignment": 0
+										},
+										{
+											"_type": "UMLOperationView",
+											"_id": "AAAAAAGVx5hBoiZheiw=",
+											"_parent": {
+												"$ref": "AAAAAAGURVaLx1QU334="
+											},
+											"model": {
+												"$ref": "AAAAAAGVx5hBmyZJRxs="
+											},
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"left": 709,
+											"top": 304,
+											"width": 305.55419921875,
+											"height": 13,
+											"text": "+harvest()",
+											"horizontalAlignment": 0
 										}
 									],
 									"font": "Arial;13;0",
@@ -5311,7 +5329,7 @@
 									"left": 704,
 									"top": 134,
 									"width": 315.55419921875,
-									"height": 173
+									"height": 188
 								},
 								{
 									"_type": "UMLReceptionCompartmentView",
@@ -5354,7 +5372,7 @@
 							"left": 704,
 							"top": 56,
 							"width": 314.55419921875,
-							"height": 251,
+							"height": 266,
 							"nameCompartment": {
 								"$ref": "AAAAAAGURVaLx1QOIDo="
 							},
@@ -8410,8 +8428,8 @@
 											"visible": false,
 											"font": "Arial;13;0",
 											"parentStyle": true,
-											"left": -352,
-											"top": -160,
+											"left": -80,
+											"top": -352,
 											"height": 13
 										},
 										{
@@ -8422,8 +8440,8 @@
 											},
 											"font": "Arial;13;1",
 											"parentStyle": true,
-											"left": 1133,
-											"top": 311,
+											"left": 1269,
+											"top": 215,
 											"width": 299.2890625,
 											"height": 13,
 											"text": "Actions"
@@ -8437,8 +8455,8 @@
 											"visible": false,
 											"font": "Arial;13;0",
 											"parentStyle": true,
-											"left": -352,
-											"top": -160,
+											"left": -80,
+											"top": -352,
 											"width": 73.67724609375,
 											"height": 13,
 											"text": "(from Model)"
@@ -8452,16 +8470,16 @@
 											"visible": false,
 											"font": "Arial;13;0",
 											"parentStyle": true,
-											"left": -352,
-											"top": -160,
+											"left": -80,
+											"top": -352,
 											"height": 13,
 											"horizontalAlignment": 1
 										}
 									],
 									"font": "Arial;13;0",
 									"parentStyle": true,
-									"left": 1128,
-									"top": 304,
+									"left": 1264,
+									"top": 208,
 									"width": 309.2890625,
 									"height": 25,
 									"stereotypeLabel": {
@@ -8488,8 +8506,8 @@
 									},
 									"font": "Arial;13;0",
 									"parentStyle": true,
-									"left": 1128,
-									"top": 329,
+									"left": 1264,
+									"top": 233,
 									"width": 309.2890625,
 									"height": 10
 								},
@@ -8514,8 +8532,8 @@
 											},
 											"font": "Arial;13;0",
 											"parentStyle": true,
-											"left": 1133,
-											"top": 344,
+											"left": 1269,
+											"top": 248,
 											"width": 299.2890625,
 											"height": 13,
 											"text": "+Trade(resource1: Resource, resource2: Resource)",
@@ -8532,8 +8550,8 @@
 											},
 											"font": "Arial;13;0",
 											"parentStyle": true,
-											"left": 1133,
-											"top": 359,
+											"left": 1269,
+											"top": 263,
 											"width": 299.2890625,
 											"height": 13,
 											"text": "+canTrade(player: Player): boolean",
@@ -8550,8 +8568,8 @@
 											},
 											"font": "Arial;13;0",
 											"parentStyle": true,
-											"left": 1133,
-											"top": 374,
+											"left": 1269,
+											"top": 278,
 											"width": 299.2890625,
 											"height": 13,
 											"text": "+canBuild(player: Player): boolean",
@@ -8568,8 +8586,8 @@
 											},
 											"font": "Arial;13;0",
 											"parentStyle": true,
-											"left": 1133,
-											"top": 389,
+											"left": 1269,
+											"top": 293,
 											"width": 299.2890625,
 											"height": 13,
 											"text": "+build(building: Building, tile: Tile)",
@@ -8586,8 +8604,8 @@
 											},
 											"font": "Arial;13;0",
 											"parentStyle": true,
-											"left": 1133,
-											"top": 404,
+											"left": 1269,
+											"top": 308,
 											"width": 299.2890625,
 											"height": 13,
 											"text": "+canAttack(player: Player): boolean",
@@ -8604,8 +8622,8 @@
 											},
 											"font": "Arial;13;0",
 											"parentStyle": true,
-											"left": 1133,
-											"top": 419,
+											"left": 1269,
+											"top": 323,
 											"width": 299.2890625,
 											"height": 13,
 											"text": "+canBuy(Player player): boolean",
@@ -8614,8 +8632,8 @@
 									],
 									"font": "Arial;13;0",
 									"parentStyle": true,
-									"left": 1128,
-									"top": 339,
+									"left": 1264,
+									"top": 243,
 									"width": 309.2890625,
 									"height": 98
 								},
@@ -8631,8 +8649,8 @@
 									"visible": false,
 									"font": "Arial;13;0",
 									"parentStyle": true,
-									"left": -176,
-									"top": -80,
+									"left": -40,
+									"top": -176,
 									"width": 10,
 									"height": 10
 								},
@@ -8648,8 +8666,8 @@
 									"visible": false,
 									"font": "Arial;13;0",
 									"parentStyle": true,
-									"left": -176,
-									"top": -80,
+									"left": -40,
+									"top": -176,
 									"width": 10,
 									"height": 10
 								}
@@ -8657,8 +8675,8 @@
 							"font": "Arial;13;0",
 							"parentStyle": false,
 							"containerChangeable": true,
-							"left": 1128,
-							"top": 304,
+							"left": 1264,
+							"top": 208,
 							"width": 308.2890625,
 							"height": 133,
 							"nameCompartment": {
@@ -11292,12 +11310,52 @@
 									"model": {
 										"$ref": "AAAAAAGViexSaBItWxQ="
 									},
+									"subViews": [
+										{
+											"_type": "UMLAttributeView",
+											"_id": "AAAAAAGVx5YZfbwJZ4k=",
+											"_parent": {
+												"$ref": "AAAAAAGViexSaRI1OD8="
+											},
+											"model": {
+												"$ref": "AAAAAAGVx5YZcbvWu5k="
+											},
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"left": 2581,
+											"top": 1534,
+											"width": 414.7021484375,
+											"height": 13,
+											"underline": true,
+											"text": "+nbMinSheepToBuildPort : int",
+											"horizontalAlignment": 0
+										},
+										{
+											"_type": "UMLAttributeView",
+											"_id": "AAAAAAGVx5c/l76oCU8=",
+											"_parent": {
+												"$ref": "AAAAAAGViexSaRI1OD8="
+											},
+											"model": {
+												"$ref": "AAAAAAGVx5c/j751w40="
+											},
+											"font": "Arial;13;0",
+											"parentStyle": true,
+											"left": 2581,
+											"top": 1549,
+											"width": 414.7021484375,
+											"height": 13,
+											"underline": true,
+											"text": "+nbMinWoodToBuildPort",
+											"horizontalAlignment": 0
+										}
+									],
 									"font": "Arial;13;0",
 									"parentStyle": true,
 									"left": 2576,
 									"top": 1529,
 									"width": 424.7021484375,
-									"height": 10
+									"height": 38
 								},
 								{
 									"_type": "UMLOperationCompartmentView",
@@ -11321,7 +11379,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 2581,
-											"top": 1544,
+											"top": 1572,
 											"width": 414.7021484375,
 											"height": 13,
 											"text": "+Port()",
@@ -11339,7 +11397,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 2581,
-											"top": 1559,
+											"top": 1587,
 											"width": 414.7021484375,
 											"height": 13,
 											"text": "+hasTwoBuildingsOnSomeIsland(Board board, Player player): boolean",
@@ -11357,7 +11415,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 2581,
-											"top": 1574,
+											"top": 1602,
 											"width": 414.7021484375,
 											"height": 13,
 											"text": "+hasTwoBuildingsOnEveryIslands(Board board, Player player): boolean",
@@ -11375,7 +11433,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 2581,
-											"top": 1589,
+											"top": 1617,
 											"width": 414.7021484375,
 											"height": 13,
 											"text": "+hasPort(Board board, Player player): boolean",
@@ -11393,7 +11451,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 2581,
-											"top": 1604,
+											"top": 1632,
 											"width": 414.7021484375,
 											"height": 13,
 											"text": "+canBuildPortOnIsland(Board board, Player player): boolean",
@@ -11411,7 +11469,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 2581,
-											"top": 1619,
+											"top": 1647,
 											"width": 414.7021484375,
 											"height": 13,
 											"text": "+canBuildPortWithResources(Player player): boolean",
@@ -11429,7 +11487,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 2581,
-											"top": 1634,
+											"top": 1662,
 											"width": 414.7021484375,
 											"height": 13,
 											"text": "+isAquaticTileNextTo(Board board, Position pos): boolean",
@@ -11447,7 +11505,7 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 2581,
-											"top": 1649,
+											"top": 1677,
 											"width": 414.7021484375,
 											"height": 13,
 											"text": "+canBuildAt(Board board, Position pos): boolean",
@@ -11465,17 +11523,17 @@
 											"font": "Arial;13;0",
 											"parentStyle": true,
 											"left": 2581,
-											"top": 1664,
+											"top": 1692,
 											"width": 414.7021484375,
 											"height": 13,
-											"text": "+canBuildPort(Board board, Player player, Position pos): boolean",
+											"text": "+canBuild(Board board, Player player, Position pos): boolean",
 											"horizontalAlignment": 0
 										}
 									],
 									"font": "Arial;13;0",
 									"parentStyle": true,
 									"left": 2576,
-									"top": 1539,
+									"top": 1567,
 									"width": 424.7021484375,
 									"height": 143
 								},
@@ -11520,7 +11578,7 @@
 							"left": 2576,
 							"top": 1504,
 							"width": 423.7021484375,
-							"height": 178,
+							"height": 206,
 							"nameCompartment": {
 								"$ref": "AAAAAAGViexSaRIwSGg="
 							},
@@ -11559,7 +11617,7 @@
 									"visible": false,
 									"font": "Arial;13;0",
 									"parentStyle": false,
-									"left": 2581,
+									"left": 2575,
 									"top": 1350,
 									"height": 13,
 									"alpha": 1.5707963267948966,
@@ -11581,7 +11639,7 @@
 									"visible": null,
 									"font": "Arial;13;0",
 									"parentStyle": false,
-									"left": 2569,
+									"left": 2563,
 									"top": 1359,
 									"height": 13,
 									"alpha": 1.5707963267948966,
@@ -11603,7 +11661,7 @@
 									"visible": false,
 									"font": "Arial;13;0",
 									"parentStyle": false,
-									"left": 2604,
+									"left": 2598,
 									"top": 1331,
 									"height": 13,
 									"alpha": -1.5707963267948966,
@@ -11625,7 +11683,7 @@
 									"visible": false,
 									"font": "Arial;13;0",
 									"parentStyle": false,
-									"left": 2688,
+									"left": 2679,
 									"top": 1485,
 									"height": 13,
 									"alpha": 0.5235987755982988,
@@ -11647,8 +11705,8 @@
 									"visible": false,
 									"font": "Arial;13;0",
 									"parentStyle": false,
-									"left": 2676,
-									"top": 1492,
+									"left": 2667,
+									"top": 1491,
 									"height": 13,
 									"alpha": 0.7853981633974483,
 									"distance": 40,
@@ -11669,7 +11727,7 @@
 									"visible": false,
 									"font": "Arial;13;0",
 									"parentStyle": false,
-									"left": 2712,
+									"left": 2703,
 									"top": 1472,
 									"height": 13,
 									"alpha": -0.5235987755982988,
@@ -11691,7 +11749,7 @@
 									"visible": false,
 									"font": "Arial;13;0",
 									"parentStyle": false,
-									"left": 2474,
+									"left": 2471,
 									"top": 1214,
 									"height": 13,
 									"alpha": -0.5235987755982988,
@@ -11712,7 +11770,7 @@
 									"visible": false,
 									"font": "Arial;13;0",
 									"parentStyle": false,
-									"left": 2465,
+									"left": 2462,
 									"top": 1224,
 									"height": 13,
 									"alpha": -0.7853981633974483,
@@ -11733,7 +11791,7 @@
 									"visible": false,
 									"font": "Arial;13;0",
 									"parentStyle": false,
-									"left": 2493,
+									"left": 2491,
 									"top": 1194,
 									"height": 13,
 									"alpha": 0.5235987755982988,
@@ -11786,7 +11844,7 @@
 								"$ref": "AAAAAAGViexSaRIvBcc="
 							},
 							"lineStyle": 1,
-							"points": "2716:1503;2470:1191",
+							"points": "2707:1503;2468:1191",
 							"showVisibility": true,
 							"nameLabel": {
 								"$ref": "AAAAAAGVifL7sBFPyu8="
@@ -11878,7 +11936,8 @@
 									"_parent": {
 										"$ref": "AAAAAAGUZjCu5rzO1Ms="
 									},
-									"name": "int size"
+									"name": "int size",
+									"type": ""
 								}
 							]
 						},
@@ -12422,7 +12481,8 @@
 									"_parent": {
 										"$ref": "AAAAAAGUZnKyrgkXCRY="
 									},
-									"name": "Resource resource"
+									"name": "Resource resource",
+									"type": ""
 								},
 								{
 									"_type": "UMLParameter",
@@ -12550,7 +12610,8 @@
 									"_parent": {
 										"$ref": "AAAAAAGUaX8F0i55VhY="
 									},
-									"name": "Building building"
+									"name": "Building building",
+									"type": ""
 								}
 							]
 						},
@@ -13172,7 +13233,8 @@
 									"_parent": {
 										"$ref": "AAAAAAGUZryFKBcP6xg="
 									},
-									"name": "String name"
+									"name": "String name",
+									"type": ""
 								}
 							]
 						},
@@ -13379,6 +13441,14 @@
 									"type": ""
 								}
 							]
+						},
+						{
+							"_type": "UMLOperation",
+							"_id": "AAAAAAGVx5hBmyZJRxs=",
+							"_parent": {
+								"$ref": "AAAAAAGURVaLx1QLB98="
+							},
+							"name": "harvest"
 						}
 					]
 				},
@@ -13425,7 +13495,8 @@
 									"_parent": {
 										"$ref": "AAAAAAGUZlQ+PZxU6Yk="
 									},
-									"name": "String name"
+									"name": "String name",
+									"type": ""
 								}
 							]
 						},
@@ -13522,7 +13593,8 @@
 									"_parent": {
 										"$ref": "AAAAAAGUZmkFxAp1aYc="
 									},
-									"name": "int X"
+									"name": "int X",
+									"type": ""
 								},
 								{
 									"_type": "UMLParameter",
@@ -13530,7 +13602,8 @@
 									"_parent": {
 										"$ref": "AAAAAAGUZmkFxAp1aYc="
 									},
-									"name": "int Y"
+									"name": "int Y",
+									"type": ""
 								}
 							]
 						},
@@ -14842,6 +14915,28 @@
 							}
 						}
 					],
+					"attributes": [
+						{
+							"_type": "UMLAttribute",
+							"_id": "AAAAAAGVx5YZcbvWu5k=",
+							"_parent": {
+								"$ref": "AAAAAAGViexSaBItWxQ="
+							},
+							"name": "nbMinSheepToBuildPort : int",
+							"isStatic": true,
+							"type": ""
+						},
+						{
+							"_type": "UMLAttribute",
+							"_id": "AAAAAAGVx5c/j751w40=",
+							"_parent": {
+								"$ref": "AAAAAAGViexSaBItWxQ="
+							},
+							"name": "nbMinWoodToBuildPort",
+							"isStatic": true,
+							"type": ""
+						}
+					],
 					"operations": [
 						{
 							"_type": "UMLOperation",
@@ -15107,7 +15202,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGViexSaBItWxQ="
 							},
-							"name": "canBuildPort",
+							"name": "canBuild",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -15115,8 +15210,7 @@
 									"_parent": {
 										"$ref": "AAAAAAGVifAP0F7g9/k="
 									},
-									"name": "Board board",
-									"type": ""
+									"name": "Board board"
 								},
 								{
 									"_type": "UMLParameter",
@@ -15124,8 +15218,7 @@
 									"_parent": {
 										"$ref": "AAAAAAGVifAP0F7g9/k="
 									},
-									"name": "Player player",
-									"type": ""
+									"name": "Player player"
 								},
 								{
 									"_type": "UMLParameter",
@@ -15133,8 +15226,7 @@
 									"_parent": {
 										"$ref": "AAAAAAGVifAP0F7g9/k="
 									},
-									"name": "Position pos",
-									"type": ""
+									"name": "Position pos"
 								},
 								{
 									"_type": "UMLParameter",
