@@ -1,6 +1,5 @@
 package game_util.resource;
 
-import javax.crypto.spec.OAEPParameterSpec;
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -33,7 +32,5 @@ public class OreTest {
         assertFalse(fish.equals(ore));
         assertTrue(ore2.equals(ore));
     }
-
-
 
 }
