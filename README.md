@@ -365,7 +365,8 @@ Redaction des tests pour le port
 
 ### Objectifs pour la semaine
 
-Continuer ce qui a été commncer durant cette séance
+Continuer ce qui a été commencer durant cette séance
++Régler le problème des différences de code dans canBuildPort (attributs différents qui empêche la factorisation)
 
 ## Semaine 10
 

@@ -17,7 +17,7 @@ public class ArmyTest {
     private Tile forestTile;
 
     @BeforeEach
-    public void setUp() {
+    public void before() {
         army = new Army();
         player = new Player("TestPlayer");
         board = new Board(5);

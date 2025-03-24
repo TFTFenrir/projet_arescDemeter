@@ -1,20 +1,44 @@
 package game_util.building;
 
 import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.Before;
 import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+
 import game_util.resource.*;
-import game_util.Player;
-import game_util.Board;
-import game_util.Position;
-import game_util.tile.aquatique.Sea;
+import game_util.*;
+import game_util.tile.aquatique.*;
 import game_util.tile.terrestre.*;
 
 
 public class PortTest {
+
+    private Port port;
+    private Board board;
+    private Player player;
+    private Forest forest;
+    private Mountain mountain;
+    private Farm farm;
+    private Army army;
+    private Position pos1;
+    private Position pos2;
+
+    @BeforeEach
+    public void before() {
+        port = new Port();
+        board = new Board(10);
+        player = new Player("player");
+        forest = new Forest();
+        mountain = new Mountain();
+        farm = new Farm();
+        army = new Army();
+        pos1 = new Position(0, 0);
+        pos2 = new Position(0, 1);
+    }
     
     @Test 
     public void testConstructor (){
-        Port port = new Port();
         assertEquals("Port", port.getName());
         assertEquals(1, port.getSize());
         assertEquals(1, port.getMultiplicatorResource());
@@ -22,33 +46,21 @@ public class PortTest {
 
     @Test 
     public void testGetName(){
-        Port port = new Port();
         assertEquals("Port", port.getName());
     }
 
     @Test 
     public void testGetSize(){
-        Port port = new Port();
         assertEquals(1, port.getSize());
     }
 
     @Test 
     public void testGetMultiplicatorResource(){
-        Port port = new Port();
         assertEquals(1, port.getMultiplicatorResource());
     }
 
     @Test 
     public void hasTwoBuildingsOnSameIsland(){
-        Port port = new Port();
-        Board board = new Board(10);
-        Player player = new Player("player");
-        Forest forest = new Forest();
-        Mountain mountain = new Mountain();
-        Farm farm = new Farm();
-        Army army = new Army();
-        Position pos1 = new Position(0, 0);
-        Position pos2 = new Position(0, 1);
         board.putTile(pos1, forest);
         board.putTile(pos2, mountain);
         board.setTileBuilding(pos1, army);

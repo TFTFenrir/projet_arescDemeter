@@ -347,7 +347,7 @@ public class Board{
      */
     public boolean buildPort(Player player, Position pos){
         Port port = new Port();
-        if (port.canBuildPort(this,player,pos) ){
+        if (port.canBuild(this,player,pos) ){
             player.removeResource(new Sheep(), Port.nbMinSheepToBuildPort);
             player.removeResource(new Wood(), Port.nbMinWoodToBuildPort);
             this.setTileOwner(pos, player); // Set the owner of the tile

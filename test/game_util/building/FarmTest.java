@@ -1,64 +1,75 @@
 package game_util.building;
 
-import game_util.Player;
+import game_util.*;
 import game_util.resource.*;
 import game_util.tile.Tile;
+import game_util.tile.aquatique.Sea;
+import game_util.tile.terrestre.Forest;
 import game_util.tile.terrestre.Pasture;
 
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class FarmTest {
+
+    private Farm farm;
+    private Player player;
+    private Board board;
+    private Position position;
+    private Tile forestTile;
+
+    @BeforeEach
+    public void before() {
+        farm = new Farm();
+        player = new Player("TestPlayer");
+        board = new Board(5);
+        position = new Position(2, 2);
+        forestTile = new Forest();
+        board.putTile(position, forestTile);
+    }
     
     @Test 
     public void testConstructor() {
-        Farm farm = new Farm();
         assertEquals("Farm", farm.getName());
         assertEquals(1, farm.getSize());
         assertEquals(1, farm.getMultiplicatorResource());
     }
 
+    @Test
+    public void testGetName() {
+        assertEquals("Farm", farm.getName());
+    }
+
+    @Test
+    public void testGetSize() {
+        assertEquals(1, farm.getSize());
+    }
+
+    @Test
+    public void testGetMultiplicatorResource() {
+        assertEquals(1, farm.getMultiplicatorResource());
+    }
+
     @Test 
-    public void testEvolve() {
-        Farm farm = new Farm();
+    public void testEvolveToExploitation() {
+        assertEquals(1, farm.getSize());
+        assertEquals(1, farm.getMultiplicatorResource());
         farm.evolveToExploitation();
         assertEquals(2, farm.getSize());
         assertEquals(2, farm.getMultiplicatorResource());
     }
 
-    @Test 
-    public void testDisplayBuilding() {
-        Farm farm = new Farm();
-        Tile tile = new Pasture();
-        tile.setBuilding(farm);
-        tile.displayBuilding();
-        assertEquals("Fa", farm.getName().substring(0, 2));
+    @Test
+    public void testCanBuildAt() {
+        assertTrue(farm.canBuildAt(board, position));
+        forestTile.setOwner(player);
+        assertFalse(farm.canBuildAt(board, position));
     }
 
     @Test 
-    public void testGetName() {
-        Farm farm = new Farm();
-        assertEquals(farm.getName(), "Farm");
-    }
-
-    @Test 
-    public void testGetSize() {
-        Farm farm = new Farm();
-        assertEquals(farm.getSize(), 1);
-    }
-
-    @Test 
-    public void testGetMultiplicatorResource() {
-        Farm farm = new Farm();
-        assertEquals(farm.getMultiplicatorResource(), 1);
-    }
-
-    @Test 
-        public void testCanBuildFarm() {
-        Farm farm = new Farm();
-        Player player = new Player("player");
-        player.addResource(new Ore(), 1000);
-        player.addResource(new Wood(), 1000);
+        public void testCanBuild() {
+        player.addResource(new Ore(), 1);
+        player.addResource(new Wood(), 1);
         assertTrue(farm.canBuild(player));
     }
 

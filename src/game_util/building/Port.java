@@ -1,12 +1,11 @@
 package game_util.building;
 
-import java.util.*;
-
 import game_util.*;
 import game_util.resource.*;
 import game_util.tile.*;
 import game_util.tile.aquatique.Aquatique;
 import game_util.tile.terrestre.*;
+import java.util.*;
 
 /**
  * class to represent a port
@@ -169,7 +168,7 @@ public class Port extends Building{
      * @param pos the position where the player wants to build the port
      * @return true if the player can build a port, else false
      */
-    public boolean canBuildPort(Board board, Player player, Position pos){
+    public boolean canBuild(Board board, Player player, Position pos){
         return canBuildPortOnIsland(board, player) && canBuildPortWithResources(player) && isAquaticTileNextTo(board, pos) && canBuildAt(board, pos);
     }
 
