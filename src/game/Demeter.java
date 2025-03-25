@@ -1,6 +1,8 @@
 package game;
 
 import game_util.Position;
+import game_util.building.Farm;
+import game_util.building.Port;
 import game_util.resource.Ore;
 import game_util.resource.Resource;
 import game_util.resource.Wood;
@@ -9,6 +11,7 @@ import game_util.Player;
 import game_util.resource.Thief;
 
 import java.util.Map;
+import java.util.Scanner;
 
 /**
  * class to represent the game Demeter
@@ -199,5 +202,33 @@ public class Demeter extends Game {
                 }
             }
         }
+    }
+
+    public void chooseAction(Player player) {
+        if (Farm.canBuild(player)) {
+            System.out.println("1. Construire une ferme (1 bois, 1 minerai)");
+        }
+        if (Port.canBuild(player)) {
+            System.out.println("2. Construire un port (1 bois, 2 moutons)");
+        }
+        if (Farm.canEvolve(player)) {
+            System.out.println("3. Remplacer une ferme par une exploitation (2 bois, 1 blé, 1 mouton)");
+        }
+        if (player.getAllBuildings().containsKey(Port.class)) {
+            System.out.println("4. Échanger des ressources via un port (gratuit)");
+        }
+        if (player.canPlayerTrade()) {
+            System.out.println("5. Échanger 3 ressources identiques contre une autre (gratuit)");
+        }
+        if (canBuyThief(player)) {
+            System.out.println("6. Acheter un voleur (1 minerai, 1 bois, 1 blé)");
+        }
+        if (player.getAllResources().containsKey(Thief.class)) {
+            System.out.println("7. Jouer le voleur (gratuit)");
+        }
+
+        Scanner scanner;
+        int choice = scanner.nextInt();
+        scanner.nextLine();
     }
 }
