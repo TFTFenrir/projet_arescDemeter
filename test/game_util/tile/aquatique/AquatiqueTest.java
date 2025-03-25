@@ -8,21 +8,18 @@ import java.io.*;
 
 import game_util.resource.*;
 import game_util.tile.*;
-import game_util.*;
 
 public class AquatiqueTest {
 
     private Resource resource;
     private Tile aquatique;
-    private Player player;
     private ByteArrayOutputStream outContent;
 
     @BeforeEach
-    void before() {
+    public void before() {
         resource = new Resource("resource");
         aquatique = new Aquatique(resource, "Aquatique");
         outContent = new ByteArrayOutputStream();
-        player = new Player("player");
         System.setOut(new PrintStream(outContent));
     }
 

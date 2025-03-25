@@ -5,6 +5,7 @@ import java.util.Scanner;
 
 import game_util.Board;
 import game_util.Player;
+import game_util.Position;
 import game_util.resource.Ore;
 import game_util.resource.Resource;
 import game_util.resource.Wood;
@@ -75,16 +76,52 @@ public abstract class Game {
 
 
     /**
-     * exchange ressources
-     * @param player the player who want to trade
-     * if we want, we can do a method to exchange resources between two players
+     * exchange resources
+     * @param player the player who wants to trade
+     * if we want, we can do a method to exchange between two players
      */
     public void exchangeRessources(Player player){
-        System.out.println(player.getAllResources());
-        System.out.println("Enter the resource you want to trade : ");
-        Scanner sc = new Scanner(System.in);
-        String resource = sc.nextLine();
-        
+        try (Scanner sc = new Scanner(System.in)) {
+            Map<Resource, Integer> resources = player.getAllResources();
+            
+            // Afficher les ressources que le joueur peut échanger
+            System.out.println("Ressources disponibles pour l'échange (quantité >= 3) :");
+            for (Map.Entry<Resource, Integer> entry : resources.entrySet()){
+                if (entry.getValue() >= 3){
+                    System.out.println(entry.getKey().getName() + " : " + entry.getValue());
+                }
+            }
 
+            // Demander au joueur quelle ressource il veut échanger
+            System.out.println("Entrez le nom de la ressource que vous voulez échanger (quantité >= 3) : ");
+            String resourceToTrade = sc.nextLine().trim();
+            Resource resource = null;
+
+            // Vérifier si la ressource est valide et disponible en quantité suffisante
+            for (Map.Entry<Resource, Integer> entry : resources.entrySet()){
+                if (entry.getKey().getName().equalsIgnoreCase(resourceToTrade) && entry.getValue() >= 3){
+                    resource = entry.getKey();
+                    break;
+                }
+            }
+
+            if (resource == null) {
+                System.out.println("Ressource invalide ou quantité insuffisante.");
+                return;
+            }
+
+            // Demander au joueur quelle ressource il veut recevoir
+            System.out.println("Entrez le nom de la ressource que vous voulez recevoir : ");
+            String resourceToReceive = sc.nextLine().trim();
+            Resource newResource = new Resource(resourceToReceive);
+
+            // Effectuer l'échange
+            player.removeResource(resource, 3);
+            player.addResource(newResource, 1);
+
+            System.out.println("Échange effectué : 3 " + resource.getName() + " contre 1 " + newResource.getName());
+        }
     }
+
+
 }
