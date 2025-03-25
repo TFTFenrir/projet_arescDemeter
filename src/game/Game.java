@@ -206,17 +206,6 @@ public abstract class Game {
     }
 
     /**
-     * calculate the score of the player
-     */
-    public abstract void calculateScore();
-
-    /**
-     * say if a player is the winner
-     * @return the player who is the winner
-     */
-    public abstract Player isWinner();
-
-    /**
      * build a port on the board
      * @param player the player who wants to build the port
      */
@@ -238,7 +227,15 @@ public abstract class Game {
      */
     public abstract void playATurn(Player player, int n);
 
+    /**
+     * calculate the score of the player
+     */
+    public abstract void calculateScore();
 
-
-
+    /**
+     * say if a player is the winner
+     * @return the player who is the winner
+     */
+    public abstract Player isWinner();
+    
 }

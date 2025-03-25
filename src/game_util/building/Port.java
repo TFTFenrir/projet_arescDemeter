@@ -179,7 +179,7 @@ public class Port extends Building{
      */
     @Override
     public boolean canBuild(Player player) {
-        throw new UnsupportedOperationException("Unimplemented method 'canBuild'");
+        throw new UnsupportedOperationException("Arguments are missing");
     }
 
 }
