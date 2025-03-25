@@ -97,4 +97,40 @@ public class PlayerTest {
         assertEquals(false, player1.getAllBuildings().containsKey(building));
         assertEquals(null, player1.getAllBuildings().get(building));    
     }
+
+    /**
+     * test a corriger
+     */
+    @Test
+    public void testShowRessources() {
+        Player player1 = new Player("Player1");
+        Resource ore = new Resource("Ore");
+        Resource sheep = new Resource("Sheep");
+        Resource wheat = new Resource("Wheat");
+        Resource wood = new Resource("Wood");
+        Resource warrior = new Resource("Warrior");
+
+        player1.addResource(ore, 10);
+        player1.addResource(sheep, 7);
+        player1.addResource(wheat, 10);
+        player1.addResource(wood, 6);
+        player1.addResource(warrior, 30);
+
+        String expectedOutput = "--->Player1: [ Ore(10) Sheep(7) Wheat(10) Wood(6) ](30 warriors)";
+        assertEquals(expectedOutput, player1.showRessources());
+    }
+
+    @Test
+    public void testGetWarriorCount() {
+        Player player1 = new Player("Player1");
+        Resource warrior = new Resource("Warrior");
+        player1.addResource(warrior, 30);
+        assertEquals(30, player1.getWarriorCount());
+
+        player1.addResource(warrior, 10);
+        assertEquals(40, player1.getWarriorCount());
+
+        player1.removeResource(warrior, 15);
+        assertEquals(25, player1.getWarriorCount());
+    }
 }
