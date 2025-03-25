@@ -171,5 +171,33 @@ public class Player{
     //         entry.getKey().harvest(this);
     //     }
     // }
+
+    /**
+     * Show all the resources that the player possesses
+     */
+    public void showRessources() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("--->").append(this.name).append(": [ ");
+        for (Map.Entry<Resource, Integer> entry : this.allResources.entrySet()) {
+            sb.append(entry.getKey().getName()).append("(").append(entry.getValue()).append(") ");
+        }
+        sb.append("](").append(this.getWarriorCount()).append(" warriors)");
+        System.out.println(sb.toString());
+    }
+
+    /**
+     * Get the count of warriors the player possesses
+     * @return the count of warriors
+     */
+    private int getWarriorCount() {
+        int warriorCount = 0;
+        for (Map.Entry<Resource, Integer> entry : this.allResources.entrySet()) {
+            if (entry.getKey().getName().equalsIgnoreCase("Warrior")) {
+                warriorCount = entry.getValue();
+                break;
+            }
+        }
+        return warriorCount;
+    }
     
 }
