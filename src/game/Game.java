@@ -166,6 +166,13 @@ public abstract class Game {
         }
     }
 
+    /**
+     * play a turn
+     * @param player the player who will play the turn
+     * @param n the number of the turn
+     */
+    public abstract void playATurn(Player player, int n);
+
 
 
 
