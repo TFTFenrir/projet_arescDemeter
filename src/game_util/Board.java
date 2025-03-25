@@ -356,10 +356,6 @@ public class Board{
             System.out.println(player.getName() + " a construit un port à la position " + pos);
             return true;
         }
-        System.out.println(port.canBuildPortOnIsland(this,player) + "CanBuildOnIsland");
-        System.out.println(port.canBuildPortWithResources(player) + "canBuildPortWithResources");
-        System.out.println(port.isAquaticTileNextTo(this,pos) + "isAquaticTileNextTo");
-        System.out.println(port.canBuildAt(this,pos) + "canBuildAt");
         System.out.println("Impossible de construire un port à la position " + pos);
         return false;
     }

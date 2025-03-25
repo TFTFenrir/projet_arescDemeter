@@ -12,6 +12,8 @@ import game_util.Player;
 import game_util.Position;
 import game_util.resource.Ore;
 import game_util.resource.Resource;
+import game_util.resource.Sheep;
+import game_util.resource.Wheat;
 import game_util.resource.Wood;
 
 /**
@@ -78,6 +80,27 @@ public abstract class Game {
         sc.close();
     }
 
+    /**
+     * create a resource based on the name of the resource
+     * @param name the name of the resource
+     * @return the resource created
+     * change for the hashmap of the player with all the ressources created at the beginning
+     */
+    public Resource createRessource(String name){
+        switch (name){
+            case "Ore":
+                return new Ore();
+            case "Wood":
+                return new Wood();
+            case "Wheat":
+                return new Wheat();
+            case "Sheep":
+                return new Sheep();
+            default:
+                return null;
+        }
+    }
+
 
     /**
      * exchange resources
@@ -101,31 +124,31 @@ public abstract class Game {
             // Demander au joueur quelle ressource il veut échanger
             System.out.println("Entrez le nom de la ressource que vous voulez échanger (quantité >= 3) : ");
             String resourceToTrade = sc.nextLine().trim();
-            Resource resource = null;
-
-            // Vérifier si la ressource est valide et disponible en quantité suffisante
-            for (Map.Entry<Resource, Integer> entry : resources.entrySet()){
-                if (entry.getKey().getName().equalsIgnoreCase(resourceToTrade) && entry.getValue() >= 3){
-                    resource = entry.getKey();
-                    break;
-                }
-            }
-
-            if (resource == null) {
-                System.out.println("Ressource invalide ou quantité insuffisante.");
-                return;
+            Resource newResource = createRessource(resourceToTrade);
+            while (!lstResources.contains(resourceToTrade)) {
+                System.out.println("Ressource invalide.");
+                System.out.println("Veuillez entrer une ressource valide : ");
+                resourceToTrade = sc.nextLine().trim();
+                newResource = createRessource(resourceToTrade);
             }
 
             // Demander au joueur quelle ressource il veut recevoir
             System.out.println("Entrez le nom de la ressource que vous voulez recevoir : ");
+            System.out.println("Options : Ore, Wood, Wheat, Sheep");
             String resourceToReceive = sc.nextLine().trim();
-            Resource newResource = new Resource(resourceToReceive);
+            Resource resource = createRessource(resourceToReceive);
+            while (resource == null) {
+                System.out.println("Ressource invalide.");
+                System.out.println("Veuillez entrer une ressource valide : ");
+                resourceToReceive = sc.nextLine().trim();
+                resource = createRessource(resourceToReceive);
+            }
 
             // Effectuer l'échange
             player.removeResource(resource, 3);
             player.addResource(newResource, 1);
 
-            System.out.println("Échange effectué : 3 " + resource.getName() + " contre 1 " + newResource.getName());
+            System.out.println("Échange effectué : 3 " + newResource.getName() + " contre 1 " + resource.getName());
         }
     }
 
@@ -142,6 +165,8 @@ public abstract class Game {
             this.board.buildPort(player, new Position(x, y));
         }
     }
+
+
 
 
 }
