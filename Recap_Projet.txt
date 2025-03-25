@@ -34,7 +34,7 @@ Demeter
 - Vainqueur 
 
 - Vainqueur :
-	- Atteindre 12 points ( bâtiments -> (1pt/ferme, 2pts/exploitation), implantation sur des îles -> (1 joueur sur 2 îles diff -> 1 pt bonus, 1 joueur 2 ou + -> 2 pts bonus))
+	- Atteindre 12 points ( bâtiments -> (1pt/ferme, 2pts/exploitation), implantation sur des îles -> (1 joueur sur 2 îles diff -> 1 pt bonus, 1 joueur sur 2 ou + -> 2 pts bonus))
 
 - Voleur : 
 	- nbr de voleur défini au début de la partie :

@@ -1,13 +1,7 @@
 package game;
 
-import java.util.Map;
-import java.util.Scanner;
-
-import game_util.Board;
-import game_util.Player;
-import game_util.resource.Ore;
-import game_util.resource.Resource;
-import game_util.resource.Wood;
+import game_util.*;
+import java.util.*;
 
 /**
  * class to represent a game
@@ -73,7 +67,6 @@ public abstract class Game {
         sc.close();
     }
 
-
     /**
      * exchange ressources
      * @param player the player who want to trade
@@ -87,4 +80,9 @@ public abstract class Game {
         
 
     }
+
+    public abstract void calculateScore();
+
+    public abstract Player isWinner();
+
 }

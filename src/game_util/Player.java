@@ -13,6 +13,7 @@ public class Player{
      * attribute of the class Player
      */
     private String name;
+    private int score;
     private Map<Resource, Integer> allResources;
     private Map<Building, Integer> allBuildings;
 
@@ -22,6 +23,7 @@ public class Player{
      */
     public Player(String name){
         this.name = name;
+        this.score = 0;
         this.allResources = new HashMap<Resource, Integer>();
         this.allBuildings = new HashMap<Building, Integer>();
     }
@@ -32,6 +34,14 @@ public class Player{
      */
     public String getName(){
         return this.name;
+    }
+
+    /**
+     * Give us the score of the player
+     * @return the score of the player
+     */
+    public int getScore(){
+        return this.score;
     }
 
     /**
@@ -56,6 +66,14 @@ public class Player{
      */
     public int countOfResource(){
         return this.getAllResources().size();
+    }
+
+    /**
+     * Add a score to the player
+     * @param score the score to add
+     */
+    public void addScore(int score){
+        this.score += score;
     }
 
     /**

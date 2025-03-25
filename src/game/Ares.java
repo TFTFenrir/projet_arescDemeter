@@ -1,7 +1,8 @@
 package game;
 
-import game_util.Board;
-import game_util.Player;
+import java.util.*;
+
+import game_util.*;
 
 /**
  * class to represent the Ares game
@@ -30,5 +31,44 @@ public class Ares extends Game {
             this.players[i].harvest(); // En gros, faut faire une méthode harvest dans player pour recolter les ressources des batiments et faire une dans batiments pour prendre en compte les multiplicateurs
         }
 
-    }    
+    }  
+    
+    public String chooseObjective() {
+        List<String> objectives = new ArrayList<>();
+
+        int boardSize = this.board.getSize();
+        int conquestGoal = (int) ((Math.pow(boardSize, 2)) * (1 / 9));
+
+        objectives.add("Conquérir " + conquestGoal + " cases");
+        objectives.add("Construire 3 bâtiments");
+        objectives.add("Capturer 1 île");
+        objectives.add("Avoir 20 guerriers installés");
+
+        int alea = (int) (Math.random() * objectives.size());
+        return objectives.get(alea);
+    }
+
+    //TODO: Implement this method
+    public void calculateScore(String objective){
+        switch (objective) {
+            case "Conquérir " + conquestGoal + " cases":
+                // insérer code 
+                break;
+            case "Construire 3 bâtiments":
+                // insérer code
+                break;
+            case "Capturer 1 île":
+                // insérer code
+                break;
+            case "Avoir 20 guerriers installés":
+                // insérer code
+                break;
+            default:
+                throw new AssertionError();
+        }
+        for (int i = 0; i < this.nbPlayers; i++){
+            Player player = this.players[i];
+
+        }
+    }
 }

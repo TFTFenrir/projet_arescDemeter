@@ -3,51 +3,53 @@ package game_util;
 import game_util.tile.*;
 import game_util.tile.aquatique.*;
 import game_util.tile.terrestre.*;
+import java.lang.reflect.Field;
 
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class BoardTest {
 
+    private Board board;
+    private Field field;
+
+    @BeforeEach
+    public void before() {
+        board = new Board(3);
+        field = new Field();
+    }
+
     @Test
     public void testGetSize() {
-        Board board = new Board(3);
         assertEquals(3, board.getSize());
     }
 
     @Test
     public void testNumbersOfTilesSea() {
-        Board board = new Board(3);
         assertEquals(6, board.numbersOfTilesSea());
     }
 
     @Test
     public void testNumbersOfTileNotSea() {
-        Board board = new Board(3);
         assertEquals(3, board.numbersOfTileNotSea());
     }
 
     @Test
     public void testPutTile() {
-        Board board = new Board(3);
-        Tile tile = new Field();
         Position pos = new Position(1, 1);
-        board.putTile(pos, tile);
-        assertEquals(tile, board.getTile(pos));
+        board.putTile(pos, field);
+        assertEquals(field, board.getTile(pos));
     }
 
     @Test
     public void testGetTile() {
-        Board board = new Board(3);
-        Tile tile = new Forest();
         Position pos = new Position(2, 2);
-        board.putTile(pos, tile);
-        assertEquals(tile, board.getTile(pos));
+        board.putTile(pos, field);
+        assertEquals(field, board.getTile(pos));
     }
 
     @Test
     public void testIsValidPositionOfTile() {
-        Board board = new Board(3);
         Position pos = new Position(1, 1);
         board.putTile(pos, new Sea());
         assertTrue(board.isValidPositionOfTile(pos));
@@ -59,14 +61,13 @@ public class BoardTest {
 
     @Test
     public void testChoiceTerrestrialTile() {
-        Board board = new Board(5);
-        Tile tile = board.choiceTerrestrialTile();
+        Board board5 = new Board(5); // Besoin d'une taille différente
+        Tile tile = board5.choiceTerrestrialTile();
         assertTrue(tile instanceof Field || tile instanceof Forest || tile instanceof Mountain || tile instanceof Pasture);
     }
 
     @Test
     public void testGenerateListOfTilesTerrestrial() {
-        Board board = new Board(3);
         Tile[] tiles = board.generateListOfTilesTerrestrial();
         assertEquals(3, tiles.length);
         int terrestrialCount = 0;
@@ -80,18 +81,16 @@ public class BoardTest {
 
     @Test
     public void testFillBoard() {
-        Board board = new Board(3);
         board.fillBoard();
         for (int i = 0; i < board.getSize(); i++) {
             for (int j = 0; j < board.getSize(); j++) { 
-                assertEquals(board.getTile(new Position(i, j)) instanceof Sea, true);
+                assertTrue(board.getTile(new Position(i, j)) instanceof Sea);
             }
         }
     }
 
     @Test
     public void testGenerateBoard() {
-        Board board = new Board(3);
         assertTrue(board.generateBoard());
         for (int i = 0; i < board.getSize(); i++) {
             for (int j = 0; j < board.getSize(); j++) {
