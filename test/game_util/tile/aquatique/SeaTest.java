@@ -5,7 +5,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.io.*;
 import game_util.*;
-import game_util.tile.*;
 import game_util.building.*;
 
 public class SeaTest {

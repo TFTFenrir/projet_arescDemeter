@@ -1,6 +1,7 @@
 package game;
 
 import game_util.Position;
+import game_util.building.Exploitation;
 import game_util.building.Farm;
 import game_util.building.Port;
 import game_util.resource.Ore;
@@ -133,88 +134,100 @@ public class Demeter extends Game {
         }
     }
 
+    // /**
+    //  * Play a turn
+    //  * @param player the player who will play the turn
+    //  * @param n the number of the turn
+    //  */
+    // public void playATurn(Player player, int n) {
+    //     System.out.println("###   Tour " + n + "   ###");
+    //     for (int i = 0; i < this.nbPlayers; i++){
+    //         this.players[i].harvest();
+    //     }
+    //     // Afficher le joueur qui va jouer
+    //     System.out.println("C'est au tour de " + player.getName() + " de jouer");
+    //     try (java.util.Scanner scanner = new java.util.Scanner(System.in)) {
+    //         boolean endTurn = false;
+    //         while (!endTurn) {
+    //             System.out.println("Choisissez une action :");
+    //             System.out.println("1. Construire une ferme (1 bois, 1 minerai)");
+    //             System.out.println("2. Construire un port (1 bois, 2 moutons)");
+    //             System.out.println("3. Remplacer une ferme par une exploitation (2 bois, 1 blé, 1 mouton)");
+    //             System.out.println("4. Échanger des ressources via un port (gratuit)");
+    //             System.out.println("5. Échanger 3 ressources identiques contre une autre (gratuit)");
+    //             System.out.println("6. Acheter un voleur (1 minerai, 1 bois, 1 blé)");
+    //             System.out.println("7. Jouer le voleur (gratuit)");
+    //             System.out.println("8. Terminer le tour");
+
+    //             int choice = scanner.nextInt();
+    //             scanner.nextLine();
+
+    //             switch (choice) {
+    //                 case 1:
+    //                     System.out.println("Entrez la position pour construire une ferme (x y) :");
+    //                     int x = scanner.nextInt();
+    //                     int y = scanner.nextInt();
+    //                     scanner.nextLine();
+    //                     buildFarm(player, new Position(x, y));
+    //                     break;
+    //                 case 2:
+    //                     System.out.println("Entrez la position pour construire un port (x y) :");
+    //                     x = scanner.nextInt();
+    //                     y = scanner.nextInt();
+    //                     scanner.nextLine();
+    //                     this.board.buildPort(player, new Position(x, y));
+    //                     break;
+    //                 case 3:
+    //                     System.out.println("Entrez la position de la ferme à remplacer par une exploitation (x y) :");
+    //                     x = scanner.nextInt();
+    //                     y = scanner.nextInt();
+    //                     scanner.nextLine();
+    //                     break;
+    //                 case 4:
+    //                     System.out.println("Échange de ressources via un port.");
+    //                     break;
+    //                 case 5:
+    //                     System.out.println("Échange de 3 ressources identiques contre une autre.");
+    //                     break;
+    //                 case 6:
+    //                     buyThief(player);
+    //                     break;
+    //                 case 7:
+    //                     useThief(player);
+    //                     break;
+    //                 case 8:
+    //                     endTurn = true;
+    //                     break;
+    //                 default:
+    //                     System.out.println("Choix invalide. Veuillez réessayer.");
+    //             }
+    //         }
+    //     }
+    // }
+
     /**
-     * Play a turn
-     * @param player the player who will play the turn
-     * @param n the number of the turn
+     * choose which action the player wants to do
+     * @param player the player who will choose the action
      */
-    public void playATurn(Player player, int n) {
-        System.out.println("###   Tour " + n + "   ###");
-        for (int i = 0; i < this.nbPlayers; i++){
-            this.players[i].harvest();
-        }
-        // Afficher le joueur qui va jouer
-        System.out.println("C'est au tour de " + player.getName() + " de jouer");
-        try (java.util.Scanner scanner = new java.util.Scanner(System.in)) {
-            boolean endTurn = false;
-            while (!endTurn) {
-                System.out.println("Choisissez une action :");
-                System.out.println("1. Construire une ferme (1 bois, 1 minerai)");
-                System.out.println("2. Construire un port (1 bois, 2 moutons)");
-                System.out.println("3. Remplacer une ferme par une exploitation (2 bois, 1 blé, 1 mouton)");
-                System.out.println("4. Échanger des ressources via un port (gratuit)");
-                System.out.println("5. Échanger 3 ressources identiques contre une autre (gratuit)");
-                System.out.println("6. Acheter un voleur (1 minerai, 1 bois, 1 blé)");
-                System.out.println("7. Jouer le voleur (gratuit)");
-                System.out.println("8. Terminer le tour");
-
-                int choice = scanner.nextInt();
-                scanner.nextLine();
-
-                switch (choice) {
-                    case 1:
-                        System.out.println("Entrez la position pour construire une ferme (x y) :");
-                        int x = scanner.nextInt();
-                        int y = scanner.nextInt();
-                        scanner.nextLine();
-                        buildFarm(player, new Position(x, y));
-                        break;
-                    case 2:
-                        System.out.println("Entrez la position pour construire un port (x y) :");
-                        x = scanner.nextInt();
-                        y = scanner.nextInt();
-                        scanner.nextLine();
-                        this.board.buildPort(player, new Position(x, y));
-                        break;
-                    case 3:
-                        System.out.println("Entrez la position de la ferme à remplacer par une exploitation (x y) :");
-                        x = scanner.nextInt();
-                        y = scanner.nextInt();
-                        scanner.nextLine();
-                        break;
-                    case 4:
-                        System.out.println("Échange de ressources via un port.");
-                        break;
-                    case 5:
-                        System.out.println("Échange de 3 ressources identiques contre une autre.");
-                        break;
-                    case 6:
-                        buyThief(player);
-                        break;
-                    case 7:
-                        useThief(player);
-                        break;
-                    case 8:
-                        endTurn = true;
-                        break;
-                    default:
-                        System.out.println("Choix invalide. Veuillez réessayer.");
-                }
-            }
-        }
-    }
-
     public void chooseAction(Player player) {
-        if (Farm.canBuild(player)) {
+        /**
+         * Propose the actions the player can do
+         */
+        System.out.println("Choisissez une action et entrez le numéro correspondant :");
+        Farm farm = new Farm();
+        if (farm.canBuild(player)) {
             System.out.println("1. Construire une ferme (1 bois, 1 minerai)");
         }
-        if (Port.canBuild(player)) {
+        Port port = new Port();
+        if (port.canBuild(player)) {
             System.out.println("2. Construire un port (1 bois, 2 moutons)");
         }
-        if (Farm.canEvolve(player)) {
+        // A améliorer pour prendre en compte la position de la ferme à remplacer
+        Exploitation exploitation = new Exploitation();
+        if (exploitation.canBuild(player)) {
             System.out.println("3. Remplacer une ferme par une exploitation (2 bois, 1 blé, 1 mouton)");
         }
-        if (player.getAllBuildings().containsKey(Port.class)) {
+        if (player.getAllBuildings().keySet().stream().anyMatch(building -> building instanceof Port)) {
             System.out.println("4. Échanger des ressources via un port (gratuit)");
         }
         if (player.canPlayerTrade()) {
@@ -223,12 +236,61 @@ public class Demeter extends Game {
         if (canBuyThief(player)) {
             System.out.println("6. Acheter un voleur (1 minerai, 1 bois, 1 blé)");
         }
-        if (player.getAllResources().containsKey(Thief.class)) {
+        if (player.getAllResources().keySet().stream().anyMatch(resource -> resource instanceof Thief)) {
             System.out.println("7. Jouer le voleur (gratuit)");
         }
 
-        Scanner scanner;
-        int choice = scanner.nextInt();
-        scanner.nextLine();
+        /**
+         * Take the choice of the player and do the corresponding action
+         */
+        try (Scanner scanner = new Scanner(System.in)) {
+            int choice = scanner.nextInt();
+            scanner.nextLine();
+            switch (choice) {
+                case 1:
+                    System.out.println("Entrez la position pour construire une ferme (x y) :");
+                    int x = scanner.nextInt();
+                    int y = scanner.nextInt();
+                    scanner.nextLine();
+                    Position posFarm = new Position(x, y);
+                    buildFarm(player, posFarm);
+                    break;
+                case 2:
+                    System.out.println("Entrez la position pour construire un port (x y) :");
+                    x = scanner.nextInt();
+                    y = scanner.nextInt();
+                    scanner.nextLine();
+                    Position posPort = new Position(x, y);
+                    this.board.buildPort(player, posPort);
+                    break;
+                case 3:
+                // A améliorer pour prendre en compte la position de la ferme à remplacer
+                    System.out.println("Entrez la position de la ferme à remplacer par une exploitation (x y) :");
+                    x = scanner.nextInt();
+                    y = scanner.nextInt();
+                    scanner.nextLine();
+                    break;
+                case 4:
+                    System.out.println("Échange de ressources via un port.");
+                    exchangeRessourcesWithPort(player);
+                    break;
+                case 5:
+                    System.out.println("Échange de 3 ressources identiques contre une autre.");
+                    exchangeRessources(player);
+                    break;
+                case 6:
+                    buyThief(player);
+                    break;
+                case 7:
+                    useThief(player);
+                    break;
+                case 8:
+                    System.out.println("Fin du tour.");
+                    break;
+                default:
+                    System.out.println("Choix invalide. Veuillez réessayer.");
+                    break;
+            }
+        }
     }
 }

@@ -7,21 +7,15 @@ import java.io.*;
 
 import game_util.resource.*;
 import game_util.tile.*;
-<<<<<<< HEAD
-=======
 import game_util.*;
 import game_util.building.*;
->>>>>>> 8ebee7c1bd053f696ca7c36c00afbdbb2e84fa5e
 
 public class AquatiqueTest {
 
     private Resource resource;
     private Tile aquatique;
-<<<<<<< HEAD
-=======
     private Player player;
     private Army army;
->>>>>>> 8ebee7c1bd053f696ca7c36c00afbdbb2e84fa5e
     private ByteArrayOutputStream outContent;
 
     @BeforeEach

@@ -1,25 +1,18 @@
 package game;
 
-<<<<<<< HEAD
-import game_util.*;
-import java.util.*;
-=======
 import java.util.Map;
 import java.util.Scanner;
 import java.util.List;
 import java.util.ArrayList;
-
-import org.junit.jupiter.api.parallel.Resources;
-
 import game_util.Board;
 import game_util.Player;
 import game_util.Position;
+import game_util.building.Port;
 import game_util.resource.Ore;
 import game_util.resource.Resource;
 import game_util.resource.Sheep;
 import game_util.resource.Wheat;
 import game_util.resource.Wood;
->>>>>>> 4d34b9921ec7327524620b7980960989ea66618d
 
 /**
  * class to represent a game
@@ -85,8 +78,6 @@ public abstract class Game {
         sc.close();
     }
 
-<<<<<<< HEAD
-=======
     /**
      * create a resource based on the name of the resource
      * @param name the name of the resource
@@ -109,7 +100,6 @@ public abstract class Game {
     }
 
 
->>>>>>> 4d34b9921ec7327524620b7980960989ea66618d
     /**
      * exchange resources
      * @param player the player who wants to trade
@@ -160,13 +150,72 @@ public abstract class Game {
         }
     }
 
-<<<<<<< HEAD
+    /**
+     * exchange resources
+     * @param player the player who wants to trade
+     * if we want, we can do a method to exchange between two players
+     */;
+     public void exchangeRessourcesWithPort(Player player){
+        Port port = new Port();
+        if (port.hasPort(this.board, player)){
+            try (Scanner sc = new Scanner(System.in)) {
+                Map<Resource, Integer> resources = player.getAllResources();
+                List<String> lstResources = new ArrayList<>();
+                
+                // Afficher les ressources que le joueur peut échanger
+                System.out.println("Ressources disponibles pour l'échange (quantité >= 2) :");
+                for (Map.Entry<Resource, Integer> entry : resources.entrySet()){
+                    if (entry.getValue() >= 2){
+                        System.out.println(entry.getKey().getName() + " : " + entry.getValue());
+                        lstResources.add(entry.getKey().getName());
+                    }
+                }
+
+                // Demander au joueur quelle ressource il veut échanger
+                System.out.println("Entrez le nom de la ressource que vous voulez échanger (quantité >= 2) : ");
+                String resourceToTrade = sc.nextLine().trim();
+                Resource newResource = createRessource(resourceToTrade);
+                while (!lstResources.contains(resourceToTrade)) {
+                    System.out.println("Ressource invalide.");
+                    System.out.println("Veuillez entrer une ressource valide : ");
+                    resourceToTrade = sc.nextLine().trim();
+                    newResource = createRessource(resourceToTrade);
+                }
+
+                // Demander au joueur quelle ressource il veut recevoir
+                System.out.println("Entrez le nom de la ressource que vous voulez recevoir : ");
+                System.out.println("Options : Ore, Wood, Wheat, Sheep");
+                String resourceToReceive = sc.nextLine().trim();
+                Resource resource = createRessource(resourceToReceive);
+                while (resource == null) {
+                    System.out.println("Ressource invalide.");
+                    System.out.println("Veuillez entrer une ressource valide : ");
+                    resourceToReceive = sc.nextLine().trim();
+                    resource = createRessource(resourceToReceive);
+                }
+
+                // Effectuer l'échange
+                player.removeResource(resource, 2);
+                player.addResource(newResource, 1);
+
+                System.out.println("Échange effectué : 2 " + newResource.getName() + " contre 1 " + resource.getName());
+            }
+        } else {
+            System.out.println("Vous n'avez pas de port sur le plateau.");
+        }
+    }
+
+    /**
+     * calculate the score of the player
+     */
     public abstract void calculateScore();
 
+    /**
+     * say if a player is the winner
+     * @return the player who is the winner
+     */
     public abstract Player isWinner();
 
-}
-=======
     /**
      * build a port on the board
      * @param player the player who wants to build the port
@@ -177,7 +226,8 @@ public abstract class Game {
             int x = sc.nextInt();
             System.out.println("Entrez la position y du port : ");
             int y = sc.nextInt();
-            this.board.buildPort(player, new Position(x, y));
+            Position pos = new Position(x, y);
+            this.board.buildPort(player, pos);
         }
     }
 
@@ -192,4 +242,3 @@ public abstract class Game {
 
 
 }
->>>>>>> 4d34b9921ec7327524620b7980960989ea66618d
