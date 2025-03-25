@@ -2,6 +2,10 @@ package game;
 
 import java.util.Map;
 import java.util.Scanner;
+import java.util.List;
+import java.util.ArrayList;
+
+import org.junit.jupiter.api.parallel.Resources;
 
 import game_util.Board;
 import game_util.Player;
@@ -79,8 +83,9 @@ public abstract class Game {
      * exchange resources
      * @param player the player who wants to trade
      * if we want, we can do a method to exchange between two players
-     */
+     */;
     public void exchangeRessources(Player player){
+        List<String> lstResources = new ArrayList<>();
         try (Scanner sc = new Scanner(System.in)) {
             Map<Resource, Integer> resources = player.getAllResources();
             
@@ -89,6 +94,7 @@ public abstract class Game {
             for (Map.Entry<Resource, Integer> entry : resources.entrySet()){
                 if (entry.getValue() >= 3){
                     System.out.println(entry.getKey().getName() + " : " + entry.getValue());
+                    lstResources.add(entry.getKey().getName());
                 }
             }
 
@@ -120,6 +126,20 @@ public abstract class Game {
             player.addResource(newResource, 1);
 
             System.out.println("Échange effectué : 3 " + resource.getName() + " contre 1 " + newResource.getName());
+        }
+    }
+
+    /**
+     * build a port on the board
+     * @param player the player who wants to build the port
+     */
+    public void buildPort(Player player){
+        try (Scanner sc = new Scanner(System.in)) {
+            System.out.println("Entrez la position x du port : ");
+            int x = sc.nextInt();
+            System.out.println("Entrez la position y du port : ");
+            int y = sc.nextInt();
+            this.board.buildPort(player, new Position(x, y));
         }
     }
 
