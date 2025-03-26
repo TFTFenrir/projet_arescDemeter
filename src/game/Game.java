@@ -8,11 +8,7 @@ import game_util.Board;
 import game_util.Player;
 import game_util.Position;
 import game_util.building.Port;
-import game_util.resource.Ore;
-import game_util.resource.Resource;
-import game_util.resource.Sheep;
-import game_util.resource.Wheat;
-import game_util.resource.Wood;
+import game_util.resource.*;
 
 /**
  * class to represent a game
@@ -218,6 +214,18 @@ public abstract class Game {
             Position pos = new Position(x, y);
             this.board.buildPort(player, pos);
         }
+    }
+
+    public void startGame(){
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the size of the board : ");
+        int size = sc.nextInt();
+        System.out.println("Enter the number of players : ");
+        int nbPlayers = sc.nextInt();
+        this.board = new Board(size);
+        this.nbPlayers = nbPlayers;
+        this.players = namePlayers(); // Corriger 
+        sc.close();
     }
 
     /**

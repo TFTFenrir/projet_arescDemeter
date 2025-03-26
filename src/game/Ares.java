@@ -106,6 +106,11 @@ public class Ares extends Game {
         }
         return winner;
     }
+
+    public void startGame(){
+        //TODO
+    }
+
     
     
 
