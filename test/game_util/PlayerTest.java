@@ -107,5 +107,6 @@ public class PlayerTest {
         assertEquals("Le joueur Player1 possède les ressources suivantes :\nWood : 5\nSilver : 10", outContent.toString().trim());
 
     }
+    
 
 }
