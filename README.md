@@ -222,7 +222,8 @@ Cependant, pour la finaliser ce livrable correctement, il reste à :
 
 ## Livrable 3
 
-![alt text](UML/UML_Livrable_2.png)
+![Livrable 3](UML/UML_Livrable_3.png)
+![Livrable Projet final](UML/UML_Projet.png)
 
 ### Atteinte des objectifs
 
@@ -336,7 +337,6 @@ Pour voir le placement des méthodes merci de voir l'UML ci joint (cf Livrable 3
  - On souhaite que tout soit automatique lors de l'éxécution des jar, or on doit quand même entrer la taille de la Board. Elle est souhaité de taille 10 dans le livrable, il faut donc entrez 10
  - Les tests des classes Game, Ares et Demeter ne sont pas tous rédigés, comme les méthodes qui font parties de cette classe. Ce sont des classes pour le livrable 4.
  - Les traces obtenues dans le terminal sont propres à notre projet, nous n'avons pas voulu faire exactement comme dans le mail car on spécifie que ce sont des traces possibles
-
 
 ### Difficultés restant à résoudre
 
