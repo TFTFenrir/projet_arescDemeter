@@ -1,13 +1,8 @@
 package game;
 
-import java.util.Map;
-import java.util.Scanner;
-import java.util.List;
-import java.util.ArrayList;
-import game_util.Board;
-import game_util.Player;
-import game_util.Position;
-import game_util.building.Port;
+import java.util.*;
+import game_util.*;
+import game_util.building.*;
 import game_util.resource.*;
 
 /**
