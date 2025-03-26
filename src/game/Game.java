@@ -65,9 +65,9 @@ public abstract class Game {
     /**
      * name all the players of the list players
      */
-    public void namePlayers(){
+    public void namePlayers(int nbPlayers){
         Scanner sc = new Scanner(System.in);
-        for (int i = 0; i < this.nbPlayers; i++){
+        for (int i = 0; i < nbPlayers; i++){
             System.out.println("Enter the name of the player " + i + " : ");
             Player player = new Player(sc.nextLine());
             this.players.add(player);
@@ -225,7 +225,7 @@ public abstract class Game {
         int nbPlayers = sc.nextInt();
         this.board = new Board(size);
         this.nbPlayers = nbPlayers;
-        this.players = namePlayers(); // Corriger 
+        namePlayers(nbPlayers);
         sc.close();
     }
 
