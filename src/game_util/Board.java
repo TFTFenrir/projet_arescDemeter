@@ -422,6 +422,52 @@ public class Board{
         }
         return islands;
     }
+
+    public List<List<Position>> getIslandsByOwner(Player player){
+        List<List<Position>> islands = new ArrayList<>();
+        boolean[][] visited = new boolean[this.size][this.size];
+        for (int i = 0; i < this.size; i++){
+            for (int j = 0; j < this.size; j++){
+                if (this.board[i][j] instanceof Terrestrial && !visited[i][j] && this.board[i][j].getOwner() == player){
+                    List<Position> island = new ArrayList<>();
+                    Queue<Position> queue = new LinkedList<>();
+                    queue.add(new Position(i,j));
+                    visited[i][j] = true;
+                    while (!queue.isEmpty()){
+                        Position current = queue.poll();
+                        island.add(current);
+                        for (int[] direc : DIRECTION){
+                            int dx = direc[0] + current.getX();
+                            int dy = direc[1] + current.getY();
+                            if (dx >= 0 && dx < this.size && dy >= 0 && dy < this.size){
+                                if (this.board[dx][dy] instanceof Terrestrial && !visited[dx][dy] && this.board[dx][dy].getOwner() == player){
+                                    queue.add(new Position(dx,dy));
+                                    visited[dx][dy] = true;
+                                }
+                            }
+                        }
+                    }
+                    islands.add(island);
+                }
+            }
+        }
+        return islands;
+    }
     
+    public int countOfWarriorInCampOrInArmyByPlayer(Player player){
+        int count = 0;
+        for (int i = 0; i < this.size; i++){
+            for (int j = 0; j < this.size; j++){
+                if (this.board[i][j].getOwner() == player){
+                    if (this.board[i][j].getBuilding() instanceof Army){
+                        count += ((Army) this.board[i][j].getBuilding()).getNbWarrior(); 
+                    } else if (this.board[i][j].getBuilding() instanceof Camp){
+                        count += ((Camp) this.board[i][j].getBuilding()).getNbWarrior();
+                    }
+                }
+            }
+        }
+        return count;
+    }
 
 }

@@ -12,11 +12,14 @@ public class Ares extends Game {
     protected Board board;
     protected int nbPlayers;
     protected Player[] players;
+    protected String objective;
+
     /** 
      * The constructor of the Ares game
      */
     public Ares(int size, int nbPlayers){
         super(size, nbPlayers);
+        this.objective = chooseObjective();
     }
 
 
@@ -33,6 +36,10 @@ public class Ares extends Game {
 
     }  
     
+    /**
+     * method to choose the objective of the game
+     * @return the objective
+     */
     public String chooseObjective() {
         List<String> objectives = new ArrayList<>();
 
@@ -48,27 +55,58 @@ public class Ares extends Game {
         return objectives.get(alea);
     }
 
-    //TODO: Implement this method
-    public void calculateScore(String objective){
-        switch (objective) {
-            case "Conquérir " + conquestGoal + " cases":
-                // insérer code 
-                break;
-            case "Construire 3 bâtiments":
-                // insérer code
-                break;
-            case "Capturer 1 île":
-                // insérer code
-                break;
-            case "Avoir 20 guerriers installés":
-                // insérer code
-                break;
-            default:
-                throw new AssertionError();
-        }
-        for (int i = 0; i < this.nbPlayers; i++){
-            Player player = this.players[i];
+    /**
+     * method to calculate the score of a player
+     * @param player the player
+     */
+    public void calculateScore(Player player){
+        int score = 0;
+        int boardSize = this.board.getSize();
+        int conquestGoal = (int) ((Math.pow(boardSize, 2)) * (1 / 9));
 
+        if (this.objective.equals("Conquérir " + conquestGoal + " cases")){
+            score = this.board.getTilesByOwner(player).size();
+        } else if (this.objective.equals("Construire 3 bâtiments")){
+            score = player.countOfBuilding(); 
+        } else if (this.objective.equals("Capturer 1 île")){
+            score = this.board.getIslandsByOwner(player).size();
+        } else if (this.objective.equals("Avoir 20 guerriers installés")){
+            score = this.board.countOfWarriorInCampOrInArmyByPlayer(player);
         }
+        player.addScore(score);
     }
+
+    /**
+     * method to know if a player is the winner
+     * @return the winner
+     */
+    public Player isWinner(){
+        Player winner = null;
+        int boardSize = this.board.getSize();
+        int conquestGoal = (int) ((Math.pow(boardSize, 2)) * (1 / 9));
+        
+        for (int i = 0; i < this.nbPlayers; i++){
+            if (this.objective.equals("Conquérir " + conquestGoal + " cases")){
+                if (this.board.getTilesByOwner(this.players[i]).size() >= conquestGoal){
+                    winner = this.players[i];
+                }
+            } else if (this.objective.equals("Construire 3 bâtiments")){
+                if (this.players[i].countOfBuilding() >= 3){
+                    winner = this.players[i];
+                }
+            } else if (this.objective.equals("Capturer 1 île")){
+                if (this.board.getIslandsByOwner(this.players[i]).size() >= 1){
+                    winner = this.players[i];
+                }
+            } else if (this.objective.equals("Avoir 20 guerriers installés")){
+                if (this.board.countOfWarriorInCampOrInArmyByPlayer(this.players[i]) >= 20){
+                    winner = this.players[i];
+                }
+            }
+        }
+        return winner;
+    }
+    
+    
+
 }

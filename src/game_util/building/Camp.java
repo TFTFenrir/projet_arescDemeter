@@ -22,6 +22,14 @@ public class Camp extends Building{
     }
 
     /**
+     * give us the number of warrior in the camp
+     * @return the number of warrior in the camp
+     */
+    public int getNbWarrior(){
+        return this.nbWarrior;
+    }
+
+    /**
      * verify if the player can build a camp at a specific position
      * @param board the board of the game
      * @param pos the position where the player wants to build the camp
