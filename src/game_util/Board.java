@@ -81,7 +81,7 @@ public class Board{
         System.out.println("BOARD");
         for (int i = 0; i < this.size; i++) {
             for (int j = 0; j < this.size; j++) {
-                System.out.print("<┏━━━━━━━━");
+                System.out.print("┏━━━━━━━━");
             }
             System.out.println("┓");
             for (int j = 0; j < this.size; j++) {

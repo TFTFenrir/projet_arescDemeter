@@ -49,6 +49,19 @@ public abstract class Building {
     public int getMultiplicatorResource(){
         return this.multiplicatorResource;
     }
+    /*
+      give a description of the building
+     */
+    public String toString(){
+        return this.name;
+    }
+
+    /**
+     * Give the resources to te given player
+     * @param player : the player 
+     */
+
+
 
     /**
      * Return if th building can build in a position
