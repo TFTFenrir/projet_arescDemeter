@@ -222,7 +222,7 @@ Cependant, pour la finaliser ce livrable correctement, il reste à :
 
 ## Livrable 3
 
-![Livrable 3](UML/UML_Livrable_3.mdj)
+![Livrable 3](UML/UML_Livrable_3.png)
 
 ![Livrable Projet final](UML/UML_Projet.png)
 
