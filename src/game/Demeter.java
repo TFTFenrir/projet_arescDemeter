@@ -272,11 +272,11 @@ public class Demeter extends Game {
                     break;
                 case 4:
                     System.out.println("Échange de ressources via un port.");
-                    exchangeRessourcesWithPort(player);
+                    player.exchangeRessourcesWithPort(board);;
                     break;
                 case 5:
                     System.out.println("Échange de 3 ressources identiques contre une autre.");
-                    exchangeRessources(player);
+                    player.exchangeRessources();;
                     break;
                 case 6:
                     buyThief(player);
