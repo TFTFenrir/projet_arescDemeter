@@ -192,7 +192,7 @@ public class Player{
      * Show all the resources that the player possesses
      */
     public void showRessources() {
-        System.out.println("Le joueur " + this.name + " possède les ressources suivantes : ");
+        System.out.println("Le joueur " + this.name + " possède les ressources suivantes :");
         for (Map.Entry<Resource, Integer> entry : this.allResources.entrySet()) {
             System.out.println(entry.getKey().getName() + " : " + entry.getValue());
         }
