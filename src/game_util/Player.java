@@ -305,7 +305,7 @@ public class Player{
      **/
     public void addWarrior(){
         for (Map.Entry<Resource,Integer> entry : this.allResources.entrySet()){
-            if ()
+            // TODO
         }
     }
 }

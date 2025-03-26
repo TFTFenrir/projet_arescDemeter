@@ -1,5 +1,9 @@
 package game_util.actions;
 
+import game_util.Board;
+import game_util.Player;
+import game_util.Position;
+
 public class PutWarriorInArmyOrInACampAction implements Actions {
 
     public boolean canBeExecute(Board board, Player player, Position pos) {

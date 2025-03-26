@@ -4,7 +4,7 @@ import game_util.building.*;
 import game_util.resource.*;
 import java.util.*;
 
-public class Livrable3Ares {
+public class Livrable3ares {
 
     public static final Resource Warrior = new Warrior();
     public static final Building Farm = new Farm();

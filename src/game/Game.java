@@ -2,8 +2,6 @@ package game;
 
 import java.util.*;
 import game_util.*;
-import game_util.building.*;
-import game_util.resource.*;
 
 /**
  * class to represent a game

@@ -222,9 +222,112 @@ Cependant, pour la finaliser ce livrable correctement, il reste à :
 
 ## Livrable 3
 
+![alt text](UML/UML_Livrable_2.png)
+
 ### Atteinte des objectifs
 
+Pour ce livrable, nous avons décidé de se placer dans un dossier nommé game, pour représenter les jeux, admettons que l'on veut créer un nouveau jeu avec ses propres règles, de manière à bien respecter le principe OCP. Ce package, définissant les jeux, va piocher ce dont il a besoin dans game_util (pour les utilities) pour définir sont fonctionnement. Les jeux Ares et Demeter ont des choses en commun, ce qui nous a conforté dans l'idée de choisir les classes Ares et Demeter, héritant de Game, pour représenter les jeux que nous avons à modéliser. Voici comment sont organisés ses classes :
+
+
+1. Organisation pour les jeux
+
+--> Game (abstract)
+
+Attributs : - Board board => la board de la game
+            - int nbPlayers => le nombre de joueurs, qui servira pour des boucles, par exemple pour faire jouer les joueurs un par un
+            - List<Player> players => la liste des joueurs
+
+Méthodes :  - Board getBoard() => un accesseur pour la board
+            - int getNbPlayers() => un accesseur pour le nombre de players
+            - displayBoard() => affiche la board
+            - namePlayers(int nbPlayers) => permet de nommer les joueurs un par un
+            - buildPort(Player player) => permet de construire un port
+            - startGame() => méthode a appeler lorsqu'on commence une partie
+            - abstract playATurn() => permet un tour lors d'une partie quand le joueur doit jouer son tour
+            - abstract calculateScore(Player player) => calcule le score du joueur
+            - abstract Player isWinner() => permet de savoir si un player a gagner
+
+
+--> Ares (hérite de Game)
+
+Attributs : - Board board => la board de la game
+            - int nbPlayers => le nombre de player de la game
+            - Player[] players => les players de la game
+            - String objective => l'objectif à atteindre pour gagner la partie
+
+Méthodes :  - playATurn(Player player, int n) => permet un tour lors d'une partie quand le joueur doit jouer son tour
+            - String chooseObjective() => renvoie l'objectif choisi aléatoirement pour la partie 
+            - calculateScore(Player player) => calcule le score du player
+            - isWinner() => vérifie si un player a gagné la partie en focntion de l'objectif
+
+
+--> Demeter (hérite de game)
+
+Attributs : - int nbThiefs => le nombre de voleurs
+
+Méthodes :  - buildFarm(Player player, Position pos) => construit une ferme
+            - canBuyThief(Player player) => vérifie si le player peut acheter un joueur
+            - buyThief(Player player) => le player achète un voleur
+            - useThief(Player player) => le player utilise le voleur
+            - playATurn(Player player, int n) => permet un tour lors d'une partie quand le joueur doit jouer son tour
+            - Player isWinner() => vérifie si un player a gagné la partie en focntion de l'objectif
+            - calculateScore(Player player) => calcule le score du player
+            - checkWinner() => vérifie si un joueur est un winner
+            - announceWinner(Player winner) => annonce le joueur gagnant
+            - startGame() => méthode a appeler lorsqu'on commence une partie
+
+
+Comme on peut le voir si on regarde l'intérieur des classes, certaines méthodes ne sont pas finis. En effet, nous nous sommes rendu compte que nous allions trop loin par rapport à ce qui est demandé dans le rendu du livrable 3. Nous avons mit ce que nous faisions de côté pour nous concentrer pleinement sur le livrable 3. De nombreuses modifications ont été apportés dans les classes des précédents livrables. 
+
+
+2. Modification apportés sur les classes des Building
+
+Le plus gros travaille a été toutes les méthodes consistant à vérifier si le joueur peut faire l'action qu'il souhaite. C'est à dire vérifier toutes les conditions pour qu'il puisse construire le batiment ou faire l'action qu'il souhaite.
+**Actuellement ces méthodes sont placés dans les fichiers qui leurs sont liés (exemple: canBuild Port dans la classe Port), nous allons implémenter une interface pour le livrable 4 pour les actions, de manière à mieux respecter le principe OCP et améliorer la factorisation du code**
+Pour voir le placement des méthodes merci de voir l'UML ci joint (cf Livrable 3)
+
+
+3. Commandes
+
+# Pour exécuter l'ensemble de ces lignes de commande, il faut être dans le dossier du projet (l-2-s-4-projet-2025/src/)
+
+# Génération de la documentation 
+
+```javadoc -sourcepath src -subpackages game_util game -d docs```
+
+# Compilation 
+
+```javac -sourcepath src src/game_util/*.java -d classes```
+```javac -sourcepath src src/game/*.java -d classes```
+
+# Compilation des tests
+
+```javac -classpath junit-console.jar:classes test/game_util/*.java test/game_util/tile/*.java test/game_util/tile/aquatique/*.java test/game_util/tile/terrestre/*.java test/game_util/resource/*.java -d classes```
+(nous vous invitons à utiliser les tests dans l'interface de VSCode, des erreurs peuvent être générés dans le terminal)
+
+## Exécution des tests
+
+```java -jar junit-console.jar -classpath test:classes -scan-classpath```
+
+# Exécution des programmes
+
+```java -classpath classes game_util.Livrable3ares```
+```java -classpath classes game_util.Livrable3demeter```
+
+# Création des jar exécutables
+
+```jar cvfe Livrable3ares.jar game_util.Livrable3ares -C classes .```
+```jar cvfe Livrable3demeter.jar game_util.Livrable3demeter -C classes .```
+
+# Exécution des fichier jar
+
+```java -jar Livrable3ares.jar```
+```java -jar Livrable3demeter.jar```
+
+
 ### Difficultés restant à résoudre
+
+Il nous reste à replacer toutes les méthodes pour mettre en forme l'interface des actions, des améliorations sont a apportés pour optimiser notre projet de manière à avoir le moins de code possible. Nous voyons que quelques méthodes restantes sont encore à rédiger pour finir notre projet, mais globalement le plus gros a été fait.
 
 ## Livrable 4
 
