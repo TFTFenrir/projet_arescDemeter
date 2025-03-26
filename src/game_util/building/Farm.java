@@ -1,11 +1,11 @@
 package game_util.building;
 
-import java.util.Map;
 import game_util.*;
 import game_util.resource.Ore;
 import game_util.resource.Resource;
 import game_util.resource.Wood;
 import game_util.tile.aquatique.*;
+import java.util.Map;
 
 /**
  * class that represent a farm
