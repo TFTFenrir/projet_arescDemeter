@@ -11,13 +11,13 @@ public class BuildFarmAction implements Actions {
 
     @Override
     public boolean isPossible(Player player) {
-        // Ensure the method signature matches the Actions interface
         return farm.canBuild(player);
     }
 
     @Override
     public void execute(Player player, Position pos) {
         if (isPossible(player)) {
+            //Ajouter le plateau ici pour pouvoir appeler la méthode buildFarm
             board.buildFarm(player, pos);
             return;
         }
