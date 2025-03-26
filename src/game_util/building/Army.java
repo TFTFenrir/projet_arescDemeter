@@ -96,4 +96,11 @@ public class Army extends Building{
     public boolean canBuildAt(Board board, Position pos){
         return ((board.getTile(pos) instanceof Terrestrial) && board.getTile(pos).getOwner() == null);
     }
+
+    /*
+     * Display the army
+     **/
+    public String toString(){
+        return this.name + '(' + this.nbWarrior + "Warriors" + ')'  ;
+    }
 }
