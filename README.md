@@ -325,6 +325,13 @@ Pour voir le placement des méthodes merci de voir l'UML ci joint (cf Livrable 3
 ```java -jar Livrable3demeter.jar```
 
 
+4. Petits defaults ne respectant pas ce qui est demandé pour le livrable
+
+ - On souhaite que tout soit automatique lors de l'éxécution des jar, or on doit quand même entrer la taille de la Board. Elle est souhaité de taille 10 dans le livrable, il faut donc entrez 10
+ - Les tests des classes Game, Ares et Demeter ne sont pas tous rédigés, comme les méthodes qui font parties de cette classe. Ce sont des classes pour le livrable 4.
+ - Les traces obtenues dans le terminal sont propres à notre projet, nous n'avons pas voulu faire exactement comme dans le mail car on spécifie que ce sont des traces possibles
+
+
 ### Difficultés restant à résoudre
 
 Il nous reste à replacer toutes les méthodes pour mettre en forme l'interface des actions, des améliorations sont a apportés pour optimiser notre projet de manière à avoir le moins de code possible. Nous voyons que quelques méthodes restantes sont encore à rédiger pour finir notre projet, mais globalement le plus gros a été fait.

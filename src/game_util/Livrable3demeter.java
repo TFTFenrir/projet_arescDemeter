@@ -32,11 +32,11 @@ public class Livrable3demeter {
                     /* Construction de la ferme */
 
             /* Ajout des ressources */
-            player1.addResource(Wood, 100);
-            player1.addResource(Ore, 100);
-            player1.addResource(Warrior, 100);
-            player1.addResource(Sheep, 100);
-            player1.addResource(Wheat, 100);
+            player1.addResource(Wood, 10);
+            player1.addResource(Ore, 10);
+            player1.addResource(Warrior, 10);
+            player1.addResource(Sheep, 10);
+            player1.addResource(Wheat, 10);
             player1.showRessources();
 
             /* Placement pour la ferme */
