@@ -1,6 +1,7 @@
 package game_util.actions;
 import game_util.building.*;
 import game_util.Player;
+import game_util.Position;
 import game_util.Board;
 
 import game_util.building.Farm;
@@ -15,12 +16,12 @@ public class BuildFarmAction implements Actions {
     }
 
     @Override
-    public boolean execute(Player player) {
+    public void execute(Player player, Position pos) {
         if (isPossible(player)) {
-            Board.buildFarm(player);
-            return true;
+            board.buildFarm(player, pos);
+            return;
         }
-        return false;
+        return;
     }
 
     @Override
