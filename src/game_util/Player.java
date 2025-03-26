@@ -176,13 +176,10 @@ public class Player{
      * Show all the resources that the player possesses
      */
     public void showRessources() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("--->").append(this.name).append(": [ ");
+        System.out.println("Le joueur " + this.name + " possède les ressources suivantes : ");
         for (Map.Entry<Resource, Integer> entry : this.allResources.entrySet()) {
-            sb.append(entry.getKey().getName()).append("(").append(entry.getValue()).append(") ");
+            System.out.println(entry.getKey().getName() + " : " + entry.getValue());
         }
-        sb.append("](").append(this.getWarriorCount()).append(" warriors)");
-        System.out.println(sb.toString());
     }
 
     /**

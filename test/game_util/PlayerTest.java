@@ -3,6 +3,10 @@ package game_util;
 import game_util.building.*;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+
 import game_util.resource.Resource;
 
 public class PlayerTest {
@@ -101,23 +105,28 @@ public class PlayerTest {
     /**
      * test a corriger
      */
+
+     @Test
+    public void testDisplayBuildingWithoutBuilding() {
+        ByteArrayOutputStream outContent = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(outContent));
+        tile.displayBuilding();
+        assertEquals("--", outContent.toString().trim());
+    }
+
     @Test
     public void testShowRessources() {
+        ByteArrayOutputStream outContent = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(outContent));
         Player player1 = new Player("Player1");
-        Resource ore = new Resource("Ore");
-        Resource sheep = new Resource("Sheep");
-        Resource wheat = new Resource("Wheat");
+        Resource silver = new Resource("Silver");
         Resource wood = new Resource("Wood");
-        Resource warrior = new Resource("Warrior");
-
-        player1.addResource(ore, 10);
-        player1.addResource(sheep, 7);
-        player1.addResource(wheat, 10);
-        player1.addResource(wood, 6);
-        player1.addResource(warrior, 30);
-
-        String expectedOutput = "--->Player1: [ Ore(10) Sheep(7) Wheat(10) Wood(6) ](30 warriors)";
-        assertEquals(expectedOutput, player1.showRessources());
+        player1.addResource(silver, 10);
+        player1.addResource(wood, 5);
+        player1.showRessources();
+        assertEquals("Le joueur Player1 possède les ressources suivantes : \r\n" + //
+                        "Silver : 10\r\n" + //
+                        "Wood : 5", outContent.toString().trim());
     }
 
     @Test

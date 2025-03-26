@@ -423,6 +423,11 @@ public class Board{
         return islands;
     }
 
+    /**
+     * get the islands of the board that belong to a specific player
+     * @param player the player whose islands we want to get
+     * @return the islands of the board that belong to a specific player
+     */
     public List<List<Position>> getIslandsByOwner(Player player){
         List<List<Position>> islands = new ArrayList<>();
         boolean[][] visited = new boolean[this.size][this.size];
@@ -454,6 +459,11 @@ public class Board{
         return islands;
     }
     
+    /**
+     * get the number of buildings of a player
+     * @param player the player whose buildings we want to get
+     * @return the number of buildings of a player
+     */
     public int countOfWarriorInCampOrInArmyByPlayer(Player player){
         int count = 0;
         for (int i = 0; i < this.size; i++){
