@@ -145,6 +145,7 @@ public class Demeter extends Game {
             this.players[i].harvest();
         }
     }
+
        
 
     /**
@@ -171,9 +172,9 @@ public class Demeter extends Game {
         int score = 0;
         score += player.getAllBuildings().keySet().stream().filter(building -> building instanceof Farm).count();
         score += player.getAllBuildings().keySet().stream().filter(building -> building instanceof Exploitation).count() * 2;
-        if (this.board.getIslandsByOwner(player).size() == 1) {
+        if (this.board.getIslandsByOwner(player).size() == 2) {
             score += 2;
-        } else if (this.board.getIslandsByOwner(player).size() > 1) {
+        } else if (this.board.getIslandsByOwner(player).size() > 2) {
             score += 4;
         }
         player.addScore(score);
@@ -188,6 +189,7 @@ public class Demeter extends Game {
         if (winner != null) {
             announceWinner(winner);
         }
+    }
         
 
     /* Announces the winner of the game and ends the game */
@@ -196,4 +198,15 @@ public class Demeter extends Game {
         System.exit(0);
     }
 
+    /**
+     * Start the game
+     */
+    public void startGame() {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the number of players : ");
+        int nbPlayers = sc.nextInt();
+        this.nbPlayers = nbPlayers;
+        this.players = namePlayers();
+        sc.close();
+    }
 }
