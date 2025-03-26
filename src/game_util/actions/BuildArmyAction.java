@@ -19,7 +19,7 @@ public class BuildArmyAction implements Actions {
      * @param player the player who wants to build the army
      * @return boolean if the army can be built
      */
-    public boolean isPossible(Board board, Player player, Position pos) {
+    public boolean canBeExecute(Board board, Player player, Position pos) {
         Map<Resource, Integer> resources = player.getAllResources();
         boolean hasEnoughtWarrior = false;
         boolean hasEnoughtWheat = false;
@@ -52,9 +52,9 @@ public class BuildArmyAction implements Actions {
      * @param pos the position of the army
      * @return true if the army is built, else false
      */
-    public void build(Board board, Player player, Position pos) {
+    public void execute(Board board, Player player, Position pos) {
         Army army = new Army();
-        if (isPossible(board, player, pos)) {
+        if (canBeExecute(board, player, pos)) {
             player.removeResource(new Wood(), Army.nbMinToBuildArmyWood);
             player.removeResource(new Wheat(), Army.nbMinToBuildArmyWheat);
             player.removeResource(new Sheep(), Army.nbMinToBuildArmySheep);
@@ -70,8 +70,8 @@ public class BuildArmyAction implements Actions {
     /**
      * Display the action
      */
-    public void display() {
-        System.out.println("4. Construire une armée (1 guerrier, 1 bois, 1 mouton, 1 blé)");
+    public String toString() {
+        return ("4. Construire une armée (1 guerrier, 1 bois, 1 mouton, 1 blé)");
     }
 
 }

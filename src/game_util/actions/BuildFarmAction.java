@@ -1,12 +1,11 @@
 package game_util.actions;
 
-import java.util.Map;
-
 import game_util.*;
 import game_util.building.*;
-import game_util.resource.*;
-
 import static game_util.building.Farm.*;
+import game_util.resource.*;
+import game_util.tile.aquatique.Sea;
+import java.util.Map;
 
 /**
  * action to build a farm
@@ -20,7 +19,7 @@ public class BuildFarmAction implements Actions {
      * @param player the player who wants to build the farm
      * @return boolean if the farm can be built
      */
-    public boolean isPossible(Board board, Position pos, Player player) {
+    public boolean canBeExecute(Board board, Player player, Position pos) {
         Map<Resource, Integer> resources = player.getAllResources();
         boolean hasEnoughtOre = false;
         boolean hasEnoughtWood = false;
@@ -41,18 +40,27 @@ public class BuildFarmAction implements Actions {
 
     /**
      * build a farm
-     * @param board the board of the game
-     * @param player the player who wants to do the action
-     * @param pos the position where the action will be done
+     * @param player the player who want to build the farm
+     * @param pos the position of the farm
      */
-    public void build(Board board, Player player, Position pos) {
-        board.buildFarm(player, pos);
+    public void execute(Board board, Player player, Position pos) {
+        Farm farm = new Farm();
+        if (canBeExecute(board, player, pos)) {
+            player.removeResource(new Ore() , 1);
+            player.removeResource(new Ore(), 1);
+            board.setTileOwner(pos, player);
+            board.setTileBuilding(pos, farm);
+            player.addBuilding(farm, 1);
+            System.out.println(player.getName() + " a construit une ferme à la position " + pos);
+        } else {
+            System.out.println("Impossible de construire une ferme à la position " + pos);
+        }
     }
 
     /**
      * display the action
      */
-    public void display() {
-        System.out.println("1. Construire une ferme (1 bois, 1 minerai)");
+    public String toString() {
+        return ("1. Construire une ferme (1 bois, 1 minerai)");
     }
 }

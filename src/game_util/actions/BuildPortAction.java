@@ -2,6 +2,8 @@ package game_util.actions;
 
 import game_util.*;
 import game_util.building.Port;
+import game_util.resource.Sheep;
+import game_util.resource.Wood;
 
 /**
  * action to build a port
@@ -15,9 +17,9 @@ public class BuildPortAction implements Actions {
      * @param pos the position where the action will be done
      * @return true if the action is possible, false otherwise
      */
-    public boolean isPossible(Board board, Player player, Position pos) {
+    public boolean canBeExecute(Board board, Player player, Position pos) {
         Port port = new Port();
-        return port.canBuild(board, player, pos);
+        return port.canBuildPortOnIsland(board, player) && port.canBuildPortWithResources(player) && port.isAquaticTileNextTo(board, pos) && port.canBuildAt(board, pos);
     }
 
     /**
@@ -26,15 +28,25 @@ public class BuildPortAction implements Actions {
      * @param player the player who wants to do the action
      * @param pos the position where the action will be done
      */
-    public void build(Board board, Player player, Position pos) {
-        board.buildPort(player, pos);
+    public void execute(Board board, Player player, Position pos) {
+        Port port = new Port();
+        if (canBeExecute(board, player, pos)) {
+            player.removeResource(new Sheep(), 1);
+            player.removeResource(new Wood(), 2);
+            board.setTileOwner(pos, player);
+            board.setTileBuilding(pos, port);
+            player.addBuilding(port, 1);
+            System.out.println(player.getName() + " a construit un port à la position " + pos);
+        } else {
+            System.out.println("Impossible de construire un port à la position " + pos);
+        }
     }
 
     /**
      * display the action
      */
-    public void display() {
-        System.out.println("2. Construire un port (1 bois, 2 moutons)");
+    public String toString() {
+        return ("2. Construire un port (1 bois, 2 moutons)");
     }
 }
 

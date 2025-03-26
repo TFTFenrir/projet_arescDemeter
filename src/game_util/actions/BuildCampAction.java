@@ -18,7 +18,7 @@ public class BuildCampAction implements Actions {
      * @param player the player who wants to build the camp
      * @return boolean if the camp can be built
      */
-    public boolean isPossible(Board board, Player player, Position pos) {
+    public boolean canBeExecute(Board board, Player player, Position pos) {
         Map<Resource, Integer> resources = player.getAllResources();
         Map<Building, Integer> batiments = player.getAllBuildings();
         boolean hasArmy = false;
@@ -51,9 +51,9 @@ public class BuildCampAction implements Actions {
      * @param player the player who wants to do the action
      * @param pos the position where the action will be done
      */
-    public void build(Board board, Player player, Position pos) {
+    public void execute(Board board, Player player, Position pos) {
         Camp camp = new Camp();
-        if (isPossible(board, player, pos)) {
+        if (canBeExecute(board, player, pos)) {
             player.removeResource(new Wood(), Camp.nbMinToBuildCampWood);
             player.removeResource(new Ore(), Camp.nbMinToBuildCampOre);
             board.setTileBuilding(pos, camp);
@@ -68,7 +68,7 @@ public class BuildCampAction implements Actions {
     /**
      * display the action
      */
-    public void display() {
-        System.out.println("5. Construire un camp (2 bois, 3 minerais)");
+    public String toString() {
+        return ("5. Construire un camp (2 bois, 3 minerais)");
     }
 }
