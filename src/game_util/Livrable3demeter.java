@@ -64,7 +64,8 @@ public class Livrable3demeter {
             System.out.println("Echange de ressources avec port");
             System.out.println("Ou construire le port");
             board.buildPort(player1, pos2);
-            player1.exchangeRessourcesWithPort(board,"Wood","Sheep");
+            player1.showRessources();
+            player1.exchangeRessourcesWithPort("Wood","Sheep");
             player1.showRessources();
 
 
