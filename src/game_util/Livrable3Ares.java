@@ -44,20 +44,31 @@ public class Livrable3Ares {
             /* Ajout de warrior dans l'armée */
             player1.showRessources();
             System.out.println("Achat d'un guerrier");
-            player1.addWarrior();
-            
+            // Mettre 5 warriors dans l'armée
 
+            // Transformer l'armée en camp
+            board.upgradeArmy(player1,pos1);
+
+            
+            /* Acheter 5 warriors */
+
+
+            /* échange des ressources*/
+            System.out.println("Echange de ressources sans port");
+            System.out.println(player1.toString());
             player1.showRessources();
-            
+            player1.exchangeRessources("Wood","Sheep");
+            player1.showRessources();
 
-            /* Echange de ressources sans port */
-
-            
-            /* Achat d'un voleur */
+            // Achat d'une arme secrete -> J'ai fais la classe faut faire une fonction pour acheter une arme secrète
 
 
-            /* échange des ressources grâce à son port */
 
+            // Affichage des batiments
+            player1.showBuilding();
+
+            // Affichage des tuiles possédées
+            board.displayTilesByOwner(player1);
 
         } finally{
             sc.close();

@@ -298,21 +298,16 @@ public class Player{
     
         System.out.println("Échange effectué : 2 " + resourceToTradeObj.getName() + " contre 1 " + resourceToReceiveObj.getName());
     }
+    } 
 
     /*
      * Add a Warrior to the player
      **/
     public void addWarrior(){
         for (Map.Entry<Resource,Integer> entry : this.allResources.entrySet()){
-            if (entry.getKey() instanceof Warrior){
-                this.removeResource(entry.getKey(), 1);
-            }
+            if ()
         }
     }
-    
-    
-    
-
-
-    
 }
+
+
