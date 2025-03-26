@@ -341,9 +341,9 @@ public class Board{
 
     /**
      * build a Port at the given position
-     * @param player the player who want to build the army
-     * @param pos the position of the army
-     * @return true if the army is built, else false
+     * @param player the player who want to build the port
+     * @param pos the position of the port
+     * @return true if the port is built, else false
      */
     public boolean buildPort(Player player, Position pos){
         Port port = new Port();

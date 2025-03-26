@@ -1,10 +1,12 @@
 package game_util;
+import game_util.building.Army;
 import game_util.building.Building;
 import game_util.building.Port;
 import java.util.*;
 import game_util.resource.Ore;
 import game_util.resource.Resource;
 import game_util.resource.Sheep;
+import game_util.resource.Thief;
 import game_util.resource.Warrior;
 import game_util.resource.Wheat;
 import game_util.resource.Wood;
@@ -177,6 +179,18 @@ public class Player{
             System.out.println(entry.getKey().getName() + " : " + entry.getValue());
         }
     }
+
+    /**
+     * Show all the building that the player possesses
+     */
+    public void showBuilding() {
+        System.out.println("Le joueur " + this.name + " possède les batîments suivantes :");
+        for (Map.Entry<Building, Integer> entry : this.allBuildings.entrySet()) {
+            System.out.println(entry.getKey().toString() + " : " + entry.getValue());
+        }
+    }
+
+
     /**
      * Get the count of warriors the player possesses
      * @return the count of warriors
@@ -207,6 +221,8 @@ public class Player{
                 return new Wheat();
             case "Sheep":
                 return new Sheep();
+            case "Thief":
+                return new Thief();
             default:
                 return null;
         }
@@ -265,7 +281,6 @@ public class Player{
                 resourceToTradeObj = r;
                 break;
             }
-        }
         
         if (resourceToTradeObj == null || this.allResources.get(resourceToTradeObj) < 3 || "Warrior".equals(resourceToTrade)) {
             System.out.println("Échange impossible : Ressource invalide ou quantité insuffisante.");
@@ -282,6 +297,17 @@ public class Player{
         this.addResource(resourceToReceiveObj, 1);
     
         System.out.println("Échange effectué : 2 " + resourceToTradeObj.getName() + " contre 1 " + resourceToReceiveObj.getName());
+    }
+
+    /*
+     * Add a Warrior to the player
+     **/
+    public void addWarrior(){
+        for (Map.Entry<Resource,Integer> entry : this.allResources.entrySet()){
+            if (entry.getKey() instanceof Warrior){
+                this.removeResource(entry.getKey(), 1);
+            }
+        }
     }
     
     

@@ -60,6 +60,12 @@ public class Livrable3demeter {
             player1.exchangeRessources("Wood","Sheep");
             player1.showRessources();
             
+            /* Achat d'un voleur */
+            player1.showRessources();
+            Thief voleur = new Thief();
+            player1.addResource(voleur, 1);
+            player1.showBuilding();
+
             /* échange des ressources grâce à son port */
             System.out.println("Echange de ressources avec port");
             System.out.println("Ou construire le port");
@@ -67,6 +73,11 @@ public class Livrable3demeter {
             player1.showRessources();
             player1.exchangeRessourcesWithPort("Wood","Sheep");
             player1.showRessources();
+
+
+            player1.showBuilding();
+
+            board.displayTilesByOwner(player1);
 
 
         } finally{
