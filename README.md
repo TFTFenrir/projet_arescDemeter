@@ -386,9 +386,15 @@ Faire une méthode harvest dans player, check playTurn dans Ares, continuer les 
 
 ### Ce qui a été réalisé
 
+Fin de la redaction des différentes fonctions necessaires à la réalisation du fichier main pour les livrables, début de redaction des fichiers main pour les livrables et modifications apportés aux fonctions qu'implemente le main.
+
 ### Difficultés rencontrées
 
+Passer du gros switch case à une interface pour les actions, idéalement à temps pour le rendu du livrable 3
+
 ### Objectifs pour la semaine
+
+Finir les fichiers main pour le rendu du livrable 3 et continuer la réalisation du livrable 4
 
 ## Semaine 12
 
