@@ -26,7 +26,8 @@ public class Livrable3demeter {
             sc.nextLine();
             Board board = new Board(size);
             board.generateBoard();
-            board.displayBoard();
+            Position pos1 = board.getIslands().get(0).get(0);
+            Position pos2 = board.getIslands().get(0).get(1);
             System.out.println(player1.toString());
                     /* Construction de la ferme */
 
@@ -41,10 +42,6 @@ public class Livrable3demeter {
             /* Placement pour la ferme */
             System.out.println("Ou voulez-vous construire votre ferme ? (y,x)");
             System.out.println(player1.toString());
-            int x1 = sc.nextInt();
-            int y1 = sc.nextInt();
-            sc.nextLine();
-            Position pos1 = new Position(x1, y1);
             board.buildFarm(player1, pos1);   
             board.displayBoard();
 
@@ -53,22 +50,22 @@ public class Livrable3demeter {
             System.out.println("Quel ferme doit être améliorer en exploitation ? (y,x)");
             System.out.println(player1.toString());
             System.out.println(player1.getAllBuildings().toString());
-            int x4 = sc.nextInt();
-            int y4 = sc.nextInt();
-            sc.nextLine();
-            Position pos4 = new Position(x4, y4);
-            board.upgradeFarm(player1, pos4);
+            board.upgradeFarm(player1, pos1);
             board.displayBoard();
 
             /* Echange de ressources sans port */
             System.out.println("Echange de ressources sans port");
             System.out.println(player1.toString());
-            player1.exchangeRessources();
+            player1.showRessources();
+            player1.exchangeRessources("Wood","Sheep");
             player1.showRessources();
             
             /* échange des ressources grâce à son port */
-
-
+            System.out.println("Echange de ressources avec port");
+            System.out.println("Ou construire le port");
+            board.buildPort(player1, pos2);
+            player1.exchangeRessourcesWithPort(board,"Wood","Sheep");
+            player1.showRessources();
 
 
         } finally{

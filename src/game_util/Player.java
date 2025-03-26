@@ -229,118 +229,75 @@ public class Player{
                 return new Wheat();
             case "Sheep":
                 return new Sheep();
-            case "Warrior":
-                return new Warrior();
             default:
                 return null;
         }
     }
 
     /**
-     * exchange resources
-     * @param player the player who wants to trade
-     * if we want, we can do a method to exchange between two players
-     */;
-    public void exchangeRessources(){
-        List<String> lstResources = new ArrayList<>();
-        try (Scanner sc = new Scanner(System.in)) {
-            Map<Resource, Integer> resources = this.getAllResources();
-            
-            // Afficher les ressources que le joueur peut échanger
-            System.out.println("Ressources disponibles pour l'échange (quantité >= 3) :");
-            for (Map.Entry<Resource, Integer> entry : resources.entrySet()){
-                if (entry.getValue() >= 3 &&  entry.getKey().getName() != "Warrior"){
-                    System.out.println(entry.getKey().getName() + " : " + entry.getValue());
-                    lstResources.add(entry.getKey().getName());
-                }
+     * Exchange resources between a player and the game.
+     * @param resourceToTrade The name of the resource to trade (must have at least 3 units).
+     * @param resourceToReceive The name of the resource to receive.
+    */
+    public void exchangeRessources(String resourceToTrade, String resourceToReceive) {
+        Map<Resource, Integer> resources = this.getAllResources();
+        Resource newResource = createRessource(resourceToTrade);
+        if (newResource == null || !resources.containsKey(newResource) || resources.get(newResource) < 3 || "Warrior".equals(newResource.getName())) {
+            System.out.println("Échange impossible : Ressource invalide ou quantité insuffisante.");
+            return;
         }
 
-            // Demander au joueur quelle ressource il veut échanger
-            System.out.println("Entrez le nom de la ressource que vous voulez échanger (quantité >= 3) : ");
-            String resourceToTrade = sc.nextLine().trim();
-            Resource newResource = createRessource(resourceToTrade);
-            while (!lstResources.contains(resourceToTrade)) {
-                System.out.println("Ressource invalide.");
-                System.out.println("Veuillez entrer une ressource valide : ");
-                resourceToTrade = sc.nextLine().trim();
-                newResource = createRessource(resourceToTrade);
-            }
-
-            // Demander au joueur quelle ressource il veut recevoir
-            System.out.println("Entrez le nom de la ressource que vous voulez recevoir : ");
-            System.out.println("Options : Ore, Wood, Wheat, Sheep");
-            String resourceToReceive = sc.nextLine().trim();
-            Resource resource = createRessource(resourceToReceive);
-            while (resource == null) {
-                System.out.println("Ressource invalide.");
-                System.out.println("Veuillez entrer une ressource valide : ");
-                resourceToReceive = sc.nextLine().trim();
-                resource = createRessource(resourceToReceive);
-            }
-
-            // Effectuer l'échange
-            this.removeResource(newResource, 3);
-            this.addResource(resource, 1);
-
-            System.out.println("Échange effectué : 3 " + newResource.getName() + " contre 1 " + resource.getName());
+        Resource resource = createRessource(resourceToReceive);
+        if (resource == null) {
+            System.out.println("Échange impossible : Ressource à recevoir invalide.");
+            return;
         }
+        this.removeResource(newResource, 3);
+        this.addResource(resource, 1);
+
+        System.out.println("Échange effectué : 3 " + newResource.getName() + " contre 1 " + resource.getName());
     }
+
 
 
     /**
-     * exchange resources
-     * @param player the player who wants to trade
-     * if we want, we can do a method to exchange between two players
-     */;
-     public void exchangeRessourcesWithPort(Board board){
+     * Exchange resources with a port if the player has access to one.
+     * @param board The game board.
+     * @param resourceToTrade The name of the resource to trade (must have at least 2 units).
+     * @param resourceToReceive The name of the resource to receive.
+     */
+    public void exchangeRessourcesWithPort(Board board, String resourceToTrade, String resourceToReceive) {
         Port port = new Port();
-        if (port.hasPort(board, this)){
-            try (Scanner sc = new Scanner(System.in)) {
-                Map<Resource, Integer> resources = this.getAllResources();
-                List<String> lstResources = new ArrayList<>();
-                
-                // Afficher les ressources que le joueur peut échanger
-                System.out.println("Ressources disponibles pour l'échange (quantité >= 2) :");
-                for (Map.Entry<Resource, Integer> entry : resources.entrySet()){
-                    if (entry.getValue() >= 2){
-                        System.out.println(entry.getKey().getName() + " : " + entry.getValue());
-                        lstResources.add(entry.getKey().getName());
-                    }
-                }
-
-                // Demander au joueur quelle ressource il veut échanger
-                System.out.println("Entrez le nom de la ressource que vous voulez échanger (quantité >= 2) : ");
-                String resourceToTrade = sc.nextLine().trim();
-                Resource newResource = createRessource(resourceToTrade);
-                while (!lstResources.contains(resourceToTrade)) {
-                    System.out.println("Ressource invalide.");
-                    System.out.println("Veuillez entrer une ressource valide : ");
-                    resourceToTrade = sc.nextLine().trim();
-                    newResource = createRessource(resourceToTrade);
-                }
-
-                // Demander au joueur quelle ressource il veut recevoir
-                System.out.println("Entrez le nom de la ressource que vous voulez recevoir : ");
-                System.out.println("Options : Ore, Wood, Wheat, Sheep");
-                String resourceToReceive = sc.nextLine().trim();
-                Resource resource = createRessource(resourceToReceive);
-                while (resource == null) {
-                    System.out.println("Ressource invalide.");
-                    System.out.println("Veuillez entrer une ressource valide : ");
-                    resourceToReceive = sc.nextLine().trim();
-                    resource = createRessource(resourceToReceive);
-                }
-
-                // Effectuer l'échange
-                this.removeResource(resource, 2);
-                this.addResource(newResource, 1);
-
-                System.out.println("Échange effectué : 2 " + newResource.getName() + " contre 1 " + resource.getName());
-            }
-        } else {
-            System.out.println("Vous n'avez pas de port sur le plateau.");
+        if (!port.hasPort(board, this)) {
+            System.out.println("Échange impossible : Vous n'avez pas de port sur le plateau.");
+            return;
         }
+        Map<Resource, Integer> resources = this.getAllResources();
+
+        // Vérifier que la ressource à échanger est valide et en quantité suffisante
+        Resource newResource = createRessource(resourceToTrade);
+        for (Map.Entry<Resource, Integer> entry : this.allResources.entrySet()) {
+            if (entry.getKey().getName().equals(resourceToTrade)) {
+                if (entry.getValue() < 2){
+                System.out.println("Échange impossible : Ressource invalide ou quantité insuffisante.");
+                return;
+                }
+            }
+        }
+        // Vérifier que la ressource à recevoir est valide
+        Resource resource = createRessource(resourceToReceive);
+        if (resource == null) {
+            System.out.println("Échange impossible : Ressource à recevoir invalide.");
+            return;
+        }
+
+        // Effectuer l'échange
+        this.removeResource(newResource, 2);
+        this.addResource(resource, 1);
+
+        System.out.println("Échange effectué : 2 " + newResource.getName() + " contre 1 " + resource.getName());
     }
+
     
     
 }
