@@ -27,7 +27,7 @@ public class Livrable3ares {
             Board board = new Board(size);
             board.generateBoard();
             Position pos1 = board.getIslands().get(0).get(0);
-            Position pos2 = board.getIslands().get(0).get(1);
+            //Position pos2 = board.getIslands().get(0).get(1);
 
             /* Ajout des ressources */
             player1.addResource(Wood, 10);
@@ -66,7 +66,8 @@ public class Livrable3ares {
             player1.showRessources();
 
             // Achat d'une arme secrete -> J'ai fais la classe faut faire une fonction pour acheter une arme secrète
-
+            player1.buySecretWeapon();
+            player1.showRessources();
 
 
             // Affichage des batiments
