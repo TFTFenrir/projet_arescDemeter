@@ -309,8 +309,38 @@ public class Demeter extends Game {
 
     /**
      * Calculate the score of the player
+     * One farm = 1 point
+     * One exploitation = 2 points
+     * If the player is on two different islands, he wins 2 points
+     * If the player is on more than two different islands, he wins 2 more points
      */
-    public void calculateScore() {
-        //TODO
+    public void calculateScore(Player player) {
+        int score = 0;
+        score += player.getAllBuildings().keySet().stream().filter(building -> building instanceof Farm).count();
+        score += player.getAllBuildings().keySet().stream().filter(building -> building instanceof Exploitation).count() * 2;
+        if (this.board.getIslandsByOwner(player).size() == 1) {
+            score += 2;
+        } else if (this.board.getIslandsByOwner(player).size() > 1) {
+            score += 4;
+        }
+        player.addScore(score);
     }
+
+    /**
+     * Checks if one player has enough points to win the game
+     * If one player has 12 points, launches a function to announce the winner
+     */
+    public void checkWinner() {
+        Player winner = isWinner();
+        if (winner != null) {
+            announceWinner(winner);
+        }
+    }
+
+    /* Announces the winner of the game and ends the game */
+    public void announceWinner(Player winner) {
+        System.out.println("Le joueur " + winner.getName() + " a gagné la partie !");
+        System.exit(0);
+    }
+
 }
