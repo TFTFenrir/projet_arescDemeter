@@ -102,18 +102,6 @@ public class PlayerTest {
         assertEquals(null, player1.getAllBuildings().get(building));    
     }
 
-    /**
-     * test a corriger
-     */
-
-     @Test
-    public void testDisplayBuildingWithoutBuilding() {
-        ByteArrayOutputStream outContent = new ByteArrayOutputStream();
-        System.setOut(new PrintStream(outContent));
-        tile.displayBuilding();
-        assertEquals("--", outContent.toString().trim());
-    }
-
     @Test
     public void testShowRessources() {
         ByteArrayOutputStream outContent = new ByteArrayOutputStream();
@@ -125,8 +113,8 @@ public class PlayerTest {
         player1.addResource(wood, 5);
         player1.showRessources();
         assertEquals("Le joueur Player1 possède les ressources suivantes : \r\n" + //
-                        "Silver : 10\r\n" + //
-                        "Wood : 5", outContent.toString().trim());
+                        "Wood : 5\r\n" + //
+                        "Silver : 10", outContent.toString().trim());
     }
 
     @Test

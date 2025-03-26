@@ -113,7 +113,7 @@ public abstract class Game {
     /**
      * calculate the score of the player
      */
-    public abstract void calculateScore();
+    public abstract void calculateScore(Player player);
 
     /**
      * say if a player is the winner

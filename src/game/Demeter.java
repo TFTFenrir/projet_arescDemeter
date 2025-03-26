@@ -144,67 +144,9 @@ public class Demeter extends Game {
         for (int i = 0; i < this.nbPlayers; i++){
             this.players[i].harvest();
         }
-        // Afficher le joueur qui va jouer
-        System.out.println("C'est au tour de " + player.getName() + " de jouer");
-        try (java.util.Scanner scanner = new java.util.Scanner(System.in)) {
-            boolean endTurn = false;
-            while (!endTurn) {
-                System.out.println("Choisissez une action :");
-                System.out.println("1. Construire une ferme (1 bois, 1 minerai)");
-                System.out.println("2. Construire un port (1 bois, 2 moutons)");
-                System.out.println("3. Remplacer une ferme par une exploitation (2 bois, 1 blé, 1 mouton)");
-                System.out.println("4. Échanger des ressources via un port (gratuit)");
-                System.out.println("5. Échanger 3 ressources identiques contre une autre (gratuit)");
-                System.out.println("6. Acheter un voleur (1 minerai, 1 bois, 1 blé)");
-                System.out.println("7. Jouer le voleur (gratuit)");
-                System.out.println("8. Terminer le tour");
-
-                int choice = scanner.nextInt();
-                scanner.nextLine();
-
-                switch (choice) {
-                    case 1:
-                        System.out.println("Entrez la position pour construire une ferme (x y) :");
-                        int x = scanner.nextInt();
-                        int y = scanner.nextInt();
-                        scanner.nextLine();
-                        buildFarm(player, new Position(x, y));
-                        break;
-                    case 2:
-                        System.out.println("Entrez la position pour construire un port (x y) :");
-                        x = scanner.nextInt();
-                        y = scanner.nextInt();
-                        scanner.nextLine();
-                        this.board.buildPort(player, new Position(x, y));
-                        break;
-                    case 3:
-                        System.out.println("Entrez la position de la ferme à remplacer par une exploitation (x y) :");
-                        x = scanner.nextInt();
-                        y = scanner.nextInt();
-                        scanner.nextLine();
-                        break;
-                    case 4:
-                        System.out.println("Échange de ressources via un port.");
-                        break;
-                    case 5:
-                        System.out.println("Échange de 3 ressources identiques contre une autre.");
-                        break;
-                    case 6:
-                        buyThief(player);
-                        break;
-                    case 7:
-                        useThief(player);
-                        break;
-                    case 8:
-                        endTurn = true;
-                        break;
-                    default:
-                        System.out.println("Choix invalide. Veuillez réessayer.");
-                }
-            }
-        }
     }
 
+<<<<<<< HEAD
     /**
      * choose which action the player wants to do
      * @param player the player who will choose the action
@@ -293,6 +235,9 @@ public class Demeter extends Game {
             }
         }
     }
+=======
+       
+>>>>>>> 69b9939924ded15cc1afe291d5d5e5b0032aa195
 
     /**
      * Define how a player can become the winner of the game
@@ -309,8 +254,50 @@ public class Demeter extends Game {
 
     /**
      * Calculate the score of the player
+     * One farm = 1 point
+     * One exploitation = 2 points
+     * If the player is on two different islands, he wins 2 points
+     * If the player is on more than two different islands, he wins 2 more points
      */
-    public void calculateScore() {
-        //TODO
+    public void calculateScore(Player player) {
+        int score = 0;
+        score += player.getAllBuildings().keySet().stream().filter(building -> building instanceof Farm).count();
+        score += player.getAllBuildings().keySet().stream().filter(building -> building instanceof Exploitation).count() * 2;
+        if (this.board.getIslandsByOwner(player).size() == 2) {
+            score += 2;
+        } else if (this.board.getIslandsByOwner(player).size() > 2) {
+            score += 4;
+        }
+        player.addScore(score);
+    }
+
+    /**
+     * Checks if one player has enough points to win the game
+     * If one player has 12 points, launches a function to announce the winner
+     */
+    public void checkWinner() {
+        Player winner = isWinner();
+        if (winner != null) {
+            announceWinner(winner);
+        }
+    }
+        
+
+    /* Announces the winner of the game and ends the game */
+    public void announceWinner(Player winner) {
+        System.out.println("Le joueur " + winner.getName() + " a gagné la partie !");
+        System.exit(0);
+    }
+
+    /**
+     * Start the game
+     */
+    public void startGame() {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the number of players : ");
+        int nbPlayers = sc.nextInt();
+        this.nbPlayers = nbPlayers;
+        this.players = namePlayers();
+        sc.close();
     }
 }
