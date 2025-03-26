@@ -20,7 +20,7 @@ public abstract class Game {
      */
     protected Board board;
     protected int nbPlayers;
-    protected Player[] players;
+    protected List<Player> players;
 
     /**
      * constructor of some game
@@ -28,7 +28,7 @@ public abstract class Game {
     public Game(int size, int nbPlayers){
         this.board = new Board(size);
         this.nbPlayers = nbPlayers;
-        this.players = new Player[nbPlayers];
+        this.players = new ArrayList<>(nbPlayers);
     }
 
     /**
@@ -51,7 +51,7 @@ public abstract class Game {
      * give us the players of the game
      * @return the players of the game
      */
-    public Player[] getPlayers(){
+    public List<Player> getPlayers(){
         return this.players;
     }
 
@@ -69,7 +69,8 @@ public abstract class Game {
         Scanner sc = new Scanner(System.in);
         for (int i = 0; i < this.nbPlayers; i++){
             System.out.println("Enter the name of the player " + i + " : ");
-            this.players[i] = new Player(sc.nextLine());
+            Player player = new Player(sc.nextLine());
+            this.players.add(player);
         }
         sc.close();
     }
@@ -245,5 +246,5 @@ public abstract class Game {
      * @return the player who is the winner
      */
     public abstract Player isWinner();
-    
+
 }
