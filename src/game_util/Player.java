@@ -1,16 +1,8 @@
 package game_util;
 
 import game_util.building.Building;
-import game_util.building.Port;
 import java.util.*;
-import game_util.resource.Ore;
 import game_util.resource.Resource;
-import game_util.resource.SecretWeapon;
-import game_util.resource.Sheep;
-import game_util.resource.Thief;
-import game_util.resource.Warrior;
-import game_util.resource.Wheat;
-import game_util.resource.Wood;
 
 /**
  * Class to represent a player in the game
@@ -20,10 +12,10 @@ public class Player{
     /**
      * attribute of the class Player
      */
-    protected String name;
-    protected int score;
-    protected Map<Resource, Integer> allResources;
-    protected Map<Building, Integer> allBuildings;
+    private String name;
+    private int score;
+    private Map<Resource, Integer> allResources;
+    private Map<Building, Integer> allBuildings;
 
     /**
      * Constructor of the class Player
@@ -106,15 +98,9 @@ public class Player{
      * @param quantity the quantity of the resource
      */
     public void addResource(Resource resource, int quantity){
-        boolean ajout = false;
-        for (Map.Entry<Resource, Integer> entry : this.allResources.entrySet()){
-            if (entry.getKey().getName().equals(resource.getName())){
-                entry.setValue(entry.getValue() + quantity);
-                ajout = true;
-                break;
-            }
-        }
-        if (!(ajout)){
+        if (this.allResources.containsKey(resource)){
+            this.allResources.put(resource, this.allResources.get(resource) + quantity);
+        } else {
             this.allResources.put(resource, quantity);
         }
     }
@@ -125,28 +111,25 @@ public class Player{
      * @param quantity the quantity of the resource
      */
     public void removeResource(Resource resource, int quantity){
-        for (Map.Entry<Resource, Integer> entry : this.allResources.entrySet()){
-            if (entry.getKey().getName().equals(resource.getName())){
-                entry.setValue(entry.getValue() - quantity);
+        if (this.allResources.containsKey(resource)){
+            int newQuantity = this.allResources.get(resource) - quantity;
+            if (newQuantity > 0) {
+                this.allResources.put(resource, newQuantity);
+            } else {
+                this.allResources.remove(resource);
             }
         }
     }
-    
+
     /**
      * Add a building to the player
      * @param building the building to add
      * @param quantity the quantity of the building
      */
     public void addBuilding(Building building, int quantity){
-        boolean ajout = false;
-        for (Map.Entry<Building, Integer> entry : this.allBuildings.entrySet()){
-            if (entry.getKey().getName() == building.getName()){
-                entry.setValue(entry.getValue() + quantity);
-                ajout = true;
-                break;
-            }
-        }
-        if (!(ajout)){
+        if (this.allBuildings.containsKey(building)){
+            this.allBuildings.put(building, this.allBuildings.get(building) + quantity);
+        } else {
             this.allBuildings.put(building, quantity);
         }
     }
@@ -157,9 +140,12 @@ public class Player{
      * @param quantity the quantity of the building
      */
     public void removeBuilding(Building building, int quantity){
-        for (Map.Entry<Building, Integer> entry : this.allBuildings.entrySet()){
-            if (entry.getKey().getName() == building.getName()){
-                entry.setValue(entry.getValue() - quantity);
+        if (this.allBuildings.containsKey(building)){
+            int newQuantity = this.allBuildings.get(building) - quantity;
+            if (newQuantity > 0) {
+                this.allBuildings.put(building, newQuantity);
+            } else {
+                this.allBuildings.remove(building);
             }
         }
     }
@@ -179,8 +165,7 @@ public class Player{
 
     // /**
     //  * harvest the ressources during a turn
-    //  * @param board : the board where you need to harvest
-    //  **/
+    //  */
     // public void harvest(){
     //     for (Map.Entry<Building, Integer> entry : this.allBuildings.entrySet()){
     //         entry.getKey().harvest(this);
@@ -191,27 +176,20 @@ public class Player{
      * Show all the resources that the player possesses
      */
     public void showRessources() {
-        System.out.println("Le joueur " + this.name + " possède les ressources suivantes :");
+        StringBuilder sb = new StringBuilder();
+        sb.append("--->").append(this.name).append(": [ ");
         for (Map.Entry<Resource, Integer> entry : this.allResources.entrySet()) {
-            System.out.println(entry.getKey().getName() + " : " + entry.getValue());
+            sb.append(entry.getKey().getName()).append("(").append(entry.getValue()).append(") ");
         }
-    }
-
-    /**
-     * Show all the building that the player possesses
-     */
-    public void showBuilding() {
-        System.out.println("Le joueur " + this.name + " possède les batîments suivantes :");
-        for (Map.Entry<Building, Integer> entry : this.allBuildings.entrySet()) {
-            System.out.println(entry.getKey().toString() + " : " + entry.getValue());
-        }
+        sb.append("](").append(this.getWarriorCount()).append(" warriors)");
+        System.out.println(sb.toString());
     }
 
     /**
      * Get the count of warriors the player possesses
      * @return the count of warriors
      */
-    public int getWarriorCount() {
+    private int getWarriorCount() {
         int warriorCount = 0;
         for (Map.Entry<Resource, Integer> entry : this.allResources.entrySet()) {
             if (entry.getKey().getName().equalsIgnoreCase("Warrior")) {
@@ -222,120 +200,6 @@ public class Player{
         return warriorCount;
     }
 
-    /**
-     * create a resource based on the name of the resource
-     * @param name the name of the resource
-     * @return the resource created
-     * change for the hashmap of the player with all the ressources created at the beginning
-     */
-    public Resource createResource(String name){
-        switch (name){
-            case "Ore":
-                return new Ore();
-            case "Wood":
-                return new Wood();
-            case "Wheat":
-                return new Wheat();
-            case "Sheep":
-                return new Sheep();
-            case "Thief":
-                return new Thief();
-            default:
-                return null;
-        }
-    }
     
-    /**
-     * Exchange resources between a player and the game.
-     * @param resourceToTrade The name of the resource to trade (must have at least 3 units).
-     * @param resourceToReceive The name of the resource to receive.
-    */
-    public void exchangeRessources(String resourceToTrade, String resourceToReceive) {
-        Resource resourceToTradeObj = null;
-        for (Resource r : this.allResources.keySet()) {
-            if (r.getName().equals(resourceToTrade)) {
-                resourceToTradeObj = r;
-                break;
-            }
-        }
-        
-        if (resourceToTradeObj == null || this.allResources.get(resourceToTradeObj) < 3 || "Warrior".equals(resourceToTrade)) {
-            System.out.println("Échange impossible : Ressource invalide ou quantité insuffisante.");
-            return;
-        }
     
-        Resource resourceToReceiveObj = createResource(resourceToReceive);
-        if (resourceToReceiveObj == null) {
-            System.out.println("Échange impossible : Ressource à recevoir invalide.");
-            return;
-        }
-    
-        this.removeResource(resourceToTradeObj, 3);
-        this.addResource(resourceToReceiveObj, 1);
-    
-        System.out.println("Échange effectué : 3 " + resourceToTradeObj.getName() + " contre 1 " + resourceToReceiveObj.getName());
-    }
-
-    /**
-    * Exchange resources with a port if the player has access to one.
-    *  @param board The game board.
-    * @param resourceToTrade The name of the resource to trade (must have at least 2 units).
-    * @param resourceToReceive The name of the resource to receive.
-    */
-    public void exchangeRessourcesWithPort(String resourceToTrade, String resourceToReceive) {
-        Resource resourceToTradeObj = null;
-        boolean PortFound = false;
-        for (Building b : this.allBuildings.keySet()) {
-            if (b instanceof Port) {
-                PortFound = true;
-            }
-        }
-        if (!PortFound){
-            System.out.println("Vous ne possédez pas de port");
-            return;
-        }
-        for (Resource r : this.allResources.keySet()) {
-            if (r.getName().equals(resourceToTrade)) {
-                resourceToTradeObj = r;
-                break;
-            }
-        
-        if (resourceToTradeObj == null || this.allResources.get(resourceToTradeObj) < 3 || "Warrior".equals(resourceToTrade)) {
-            System.out.println("Échange impossible : Ressource invalide ou quantité insuffisante.");
-            return;
-        }
-    
-        Resource resourceToReceiveObj = createResource(resourceToReceive);
-        if (resourceToReceiveObj == null) {
-            System.out.println("Échange impossible : Ressource à recevoir invalide.");
-            return;
-        }
-    
-        this.removeResource(resourceToTradeObj, 2);
-        this.addResource(resourceToReceiveObj, 1);
-    
-        System.out.println("Échange effectué : 2 " + resourceToTradeObj.getName() + " contre 1 " + resourceToReceiveObj.getName());
-    }
-    } 
-
-    /**
-     * Add a Warrior to the player
-     */
-    public void add5Warrior(){
-        this.addResource(new Warrior(), 5);
-        this.removeResource(new Ore(), 2);
-        this.removeResource(new Sheep(), 2);
-        this.removeResource(new Wheat(), 1);
-    }
-
-    /**
-     * buy a secret weapon
-     */
-    public void buySecretWeapon(){
-        this.removeResource(new Wheat(), 1);
-        this.removeResource(new Wood(), 1);
-        this.addResource(new SecretWeapon(), 1);
-    }
 }
-
-
