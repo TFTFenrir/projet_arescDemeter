@@ -1,15 +1,14 @@
 package game;
 
+import game_util.Player;
 import game_util.Position;
 import game_util.building.Exploitation;
 import game_util.building.Farm;
-import game_util.building.Port;
 import game_util.resource.Ore;
 import game_util.resource.Resource;
 import game_util.resource.Thief;
-import game_util.resource.Wood;
 import game_util.resource.Wheat;
-import game_util.Player;
+import game_util.resource.Wood;
 import java.util.Map;
 import java.util.Scanner;
 
@@ -141,7 +140,7 @@ public class Demeter extends Game {
     public void playATurn(Player player, int n) {
         System.out.println("###   Tour " + n + "   ###");
         for (int i = 0; i < this.nbPlayers; i++){
-            this.players[i].harvest();
+            //this.players[i].harvest();
         }
     }
 
@@ -205,7 +204,7 @@ public class Demeter extends Game {
         System.out.println("Enter the number of players : ");
         int nbPlayers = sc.nextInt();
         this.nbPlayers = nbPlayers;
-        this.players = namePlayers();
+        //this.players = namePlayers();
         sc.close();
     }
 }

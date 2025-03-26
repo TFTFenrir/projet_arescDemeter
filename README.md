@@ -303,8 +303,8 @@ Pour voir le placement des méthodes merci de voir l'UML ci joint (cf Livrable 3
 
 # Compilation des fichiers main pour les livrable Livrable3ares et Livrable3demeter
 
-```javac -sourcepath src src/game_util/Livrable3demeter.java -d classes```
-```javac -sourcepath src src/game_util/Livrable3ares.java -d classes```
+```javac -sourcepath src src/game_util/Livrabledemeter.java -d classes```
+```javac -sourcepath src src/game_util/Livrableares.java -d classes```
 
 # Compilation des tests
 
@@ -322,8 +322,8 @@ Pour voir le placement des méthodes merci de voir l'UML ci joint (cf Livrable 3
 
 # Création des jar exécutables
 
-```jar cvfe Livrable3ares.jar game_util.Livrable3ares -C classes .```
-```jar cvfe Livrable3demeter.jar game_util.Livrable3demeter -C classes .```
+```jar cvfe Livrable3ares.jar game_util.Livrableares -C classes .```
+```jar cvfe Livrable3demeter.jar game_util.Livrabledemeter -C classes .```
 
 # Exécution des fichier jar
 

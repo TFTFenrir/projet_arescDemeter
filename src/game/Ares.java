@@ -1,8 +1,7 @@
 package game;
 
-import java.util.*;
-
 import game_util.*;
+import java.util.*;
 
 /**
  * class to represent the Ares game
@@ -31,7 +30,7 @@ public class Ares extends Game {
         // afficher les resultats ainsi que le joueur suivant
         System.out.println("###   Tour " + n + "   ###");
         for (int i = 0; i < this.nbPlayers; i ++){
-            this.players[i].harvest(); // En gros, faut faire une méthode harvest dans player pour recolter les ressources des batiments et faire une dans batiments pour prendre en compte les multiplicateurs
+            // En gros, faut faire une méthode harvest dans player pour recolter les ressources des batiments et faire une dans batiments pour prendre en compte les multiplicateurs
         }
 
     }  
