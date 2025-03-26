@@ -56,7 +56,7 @@ public class ArmyTest {
     @Test
     public void testAddWarrior() {
         assertEquals(1, army.getNbWarrior());
-        army.addWarrior();
+        army.addWarrior(1);
         assertEquals(2, army.getNbWarrior());
     }
 
@@ -64,7 +64,7 @@ public class ArmyTest {
     public void testVerifyNbWarrior() {
         assertTrue(army.verifyNbWarrior());
         for (int i = 0; i < 5; i++) {
-            army.addWarrior();
+            army.addWarrior(1);
         }
         assertFalse(army.verifyNbWarrior());
     }

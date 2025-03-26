@@ -40,8 +40,8 @@ public class Army extends Building{
     /**
      * add a warrior to the army
      */
-    public void addWarrior(){
-        this.nbWarrior++;
+    public void addWarrior(int nbWarrior){
+        this.nbWarrior += nbWarrior;
     }
 
     /**

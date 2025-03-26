@@ -30,11 +30,11 @@ public class Livrable3ares {
             Position pos2 = board.getIslands().get(0).get(1);
 
             /* Ajout des ressources */
-            player1.addResource(Wood, 100);
-            player1.addResource(Ore, 100);
-            player1.addResource(Warrior, 100);
-            player1.addResource(Sheep, 100);
-            player1.addResource(Wheat, 100);
+            player1.addResource(Wood, 10);
+            player1.addResource(Ore, 10);
+            player1.addResource(Warrior, 10);
+            player1.addResource(Sheep, 10);
+            player1.addResource(Wheat, 10);
 
             /* Placement d'une armée */
             player1.showRessources();
@@ -45,12 +45,17 @@ public class Livrable3ares {
             player1.showRessources();
             System.out.println("Achat d'un guerrier");
             // Mettre 5 warriors dans l'armée
-
+            ((Army) board.getTile(pos1).getBuilding()).addWarrior(5);
             // Transformer l'armée en camp
             board.upgradeArmy(player1,pos1);
 
             
             /* Acheter 5 warriors */
+            player1.showRessources();
+            System.out.println("Achat de 5 guerriers");
+            player1.add5Warrior();
+            
+
 
 
             /* échange des ressources*/

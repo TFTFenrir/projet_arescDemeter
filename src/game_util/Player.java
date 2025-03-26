@@ -1,19 +1,22 @@
 package game_util;
-import game_util.building.Army;
+
 import game_util.building.Building;
 import game_util.building.Port;
 import java.util.*;
 import game_util.resource.Ore;
 import game_util.resource.Resource;
+import game_util.resource.SecretWeapon;
 import game_util.resource.Sheep;
 import game_util.resource.Thief;
 import game_util.resource.Warrior;
 import game_util.resource.Wheat;
 import game_util.resource.Wood;
+
 /**
  * Class to represent a player in the game
  */
 public class Player{
+
     /**
      * attribute of the class Player
      */
@@ -21,6 +24,7 @@ public class Player{
     protected int score;
     protected Map<Resource, Integer> allResources;
     protected Map<Building, Integer> allBuildings;
+
     /**
      * Constructor of the class Player
      * @param name the name of the player
@@ -31,6 +35,7 @@ public class Player{
         this.allResources = new HashMap<Resource, Integer>();
         this.allBuildings = new HashMap<Building, Integer>();
     }
+
     /**
      * Give us the name of the player
      * @return the name of the player
@@ -38,6 +43,7 @@ public class Player{
     public String getName(){
         return this.name;
     }
+
     /**
      * Give us the score of the player
      * @return the score of the player
@@ -45,6 +51,7 @@ public class Player{
     public int getScore(){
         return this.score;
     }
+
     /**
      * Give us the resources of the player
      * @return the resources of the plyer
@@ -52,6 +59,7 @@ public class Player{
     public Map<Resource, Integer> getAllResources(){
         return this.allResources;
     }
+
     /**
      * Give us the buildings of the player
      * @return  the buildings of the player
@@ -67,6 +75,7 @@ public class Player{
     public int countOfResource(){
         return this.getAllResources().size();
     }
+
     /**
      * Add a score to the player
      * @param score the score to add
@@ -74,6 +83,7 @@ public class Player{
     public void addScore(int score){
         this.score += score;
     }
+
     /**
      * Give us the count of building of the player
      * @return the count of building of the player
@@ -81,6 +91,7 @@ public class Player{
     public int countOfBuilding(){
         return this.allBuildings.size();
     }
+
     /**
      * Show the player and his resources
      * @return presentation of the player
@@ -88,6 +99,7 @@ public class Player{
     public String toString(){
         return "Le joueur " + this.name + " possède " + this.countOfResource() + " ressources et " + this.countOfBuilding() + " buildings.";
     }
+
     /** 
      * Add a resource to the player
      * @param resource the resource to add
@@ -106,6 +118,7 @@ public class Player{
             this.allResources.put(resource, quantity);
         }
     }
+
     /**
      * Remove a resource to the player
      * @param resource the resource to remove
@@ -137,6 +150,7 @@ public class Player{
             this.allBuildings.put(building, quantity);
         }
     }
+
     /**
      * Remove a building to the player
      * @param building the building to remove
@@ -149,6 +163,7 @@ public class Player{
             }
         }
     }
+
     /**
      * say if the player can trade his resources
      * @return true if the player can trade, else false
@@ -161,6 +176,7 @@ public class Player{
         }
         return false; // Return false if none of the player's resources can be trade
     }
+
     // /**
     //  * harvest the ressources during a turn
     //  * @param board : the board where you need to harvest
@@ -170,6 +186,7 @@ public class Player{
     //         entry.getKey().harvest(this);
     //     }
     // }
+
     /**
      * Show all the resources that the player possesses
      */
@@ -190,12 +207,11 @@ public class Player{
         }
     }
 
-
     /**
      * Get the count of warriors the player possesses
      * @return the count of warriors
      */
-    private int getWarriorCount() {
+    public int getWarriorCount() {
         int warriorCount = 0;
         for (Map.Entry<Resource, Integer> entry : this.allResources.entrySet()) {
             if (entry.getKey().getName().equalsIgnoreCase("Warrior")) {
@@ -205,6 +221,7 @@ public class Player{
         }
         return warriorCount;
     }
+
     /**
      * create a resource based on the name of the resource
      * @param name the name of the resource
@@ -227,6 +244,7 @@ public class Player{
                 return null;
         }
     }
+    
     /**
      * Exchange resources between a player and the game.
      * @param resourceToTrade The name of the resource to trade (must have at least 3 units).
@@ -300,13 +318,23 @@ public class Player{
     }
     } 
 
-    /*
+    /**
      * Add a Warrior to the player
-     **/
-    public void addWarrior(){
-        for (Map.Entry<Resource,Integer> entry : this.allResources.entrySet()){
-            // TODO
-        }
+     */
+    public void add5Warrior(){
+        this.addResource(new Warrior(), 5);
+        this.removeResource(new Ore(), 2);
+        this.removeResource(new Sheep(), 2);
+        this.removeResource(new Wheat(), 1);
+    }
+
+    /**
+     * buy a secret weapon
+     */
+    public void buySecretWeapon(){
+        this.removeResource(new Wheat(), 1);
+        this.removeResource(new Wood(), 1);
+        this.addResource(new SecretWeapon(), 1);
     }
 }
 
