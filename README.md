@@ -299,6 +299,12 @@ Pour voir le placement des méthodes merci de voir l'UML ci joint (cf Livrable 3
 
 ```javac -sourcepath src src/game_util/*.java -d classes```
 ```javac -sourcepath src src/game/*.java -d classes```
+(comme précisé plus haut, nous avons commencé le livrable 4, c'est à dire le projet finalisé, il est normal que tout les fichiers ne compilent pas)
+
+# Compilation des fichiers main pour les livrable Livrable3ares et Livrable3demeter
+
+```javac -sourcepath src src/game_util/Livrable3demeter.java -d classes```
+```javac -sourcepath src src/game_util/Livrable3ares.java -d classes```
 
 # Compilation des tests
 
