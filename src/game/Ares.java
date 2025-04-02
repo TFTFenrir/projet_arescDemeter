@@ -155,7 +155,7 @@ public class Ares extends Game {
      * Method to check if a position is in range of a warrior
      */
     public boolean isInRangeOfWarrior(Player player, Position pos_warrior, Position pos_ennemie) {
-        int range = (int) (this.board.getSize() * 0.2);
+        int range = (int) (this.board.getSize() * 0.2); //If you want to change the range of the warrior, change this value
         int distance = (int) Math.sqrt(Math.pow(pos_warrior.getX() - pos_ennemie.getX(), 2) + Math.pow(pos_warrior.getY() - pos_ennemie.getY(), 2));
         if (distance <= range) {
             return true;
@@ -168,7 +168,7 @@ public class Ares extends Game {
      * Method to check if a position is in range of an army
      */
     public boolean isInRangeOfArmy(Player player, Position pos_army, Position pos_ennemie) {
-        int range = (int) (this.board.getSize() * 0.4);
+        int range = (int) (this.board.getSize() * 0.4); //If you want to change the range of the army, change this value
         int distance = (int) Math.sqrt(Math.pow(pos_army.getX() - pos_ennemie.getX(), 2) + Math.pow(pos_army.getY() - pos_ennemie.getY(), 2));
         if (distance <= range) {
             return true;
@@ -194,15 +194,12 @@ public class Ares extends Game {
     }
 
     /**
-     * Method to count the number of dices to throw in the army/camp at the position pos
-     * The number of dices to throw depends on the number of warriors in the camp/army
-     * If the player has between 1 and 3 warriors, he throws 1 dice
-     * If the player has between 4 and 6 warriors, he throws 2 dices
-     * If the player has more than 6 warriors, he throws 3 dices
-     * @param player the player who wants to attack
-     * @param pos the position of the player
-     * @return the number of dices to throw
-     */
+    * Method to know the number of dices to throw
+    * @param player the player who wants to attack
+    * @param pos the position of the player
+    * @param board the board of the game
+    * @return the number of dices to throw
+    */
     public int numberofDicesThrows(Player player, Position pos, Board board){
         int nbWarriors = 0;
         if (board.getTile(pos).getBuilding() instanceof Camp){
@@ -218,13 +215,11 @@ public class Ares extends Game {
     }
 
     /**
-     * Method to throw a number of dices depending on the number of dices to throw
-     * If the player has a secret weapon, he can throw 1 more dice
-     * The number of dices to throw depends on the result of the numberofDicesThrows method
-     * The result is the sum of the dices
-     * @param player the player who wants to attac
-     * @return the result of the dices
-     */
+    * Method to throw the dices
+    * @param player the player who wants to attack
+    * @param pos the position of the player
+    * @return the result of the dices
+    */
     public int throwDices(Player player, Position pos){
         int nbDices = numberofDicesThrows(player, pos, this.board);
         if (player.getAllResources().containsKey(new SecretWeapon())){
@@ -237,5 +232,98 @@ public class Ares extends Game {
         return result;
     }
 
+    /**
+     * Method to compare the dices of the player and the enemy
+     * The player wins if his result is higher than the enemy's result
+     * @param player the player who wants to attack
+     * @param pos_joueur the position of the player
+     * @param pos_ennemie the position of the enemy
+     * @return true if the player wins, false otherwise
+     */
+    public boolean compareDices(Player player, Position pos_joueur, Position pos_ennemie){
+        int result_player = throwDices(player, pos_joueur);
+        int result_enemy = throwDices(this.board.getTile(pos_ennemie).getOwner(), pos_ennemie);
+        if (result_player > result_enemy){
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    /**
+     * Method to apply the result of the attack
+     * @param player the player who wants to attack
+     * @param pos_joueur the position of the player
+     * @param pos_ennemie the position of the enemy
+     * The method removes one warrior from the camp or the army of the enemy if the player wins
+     * The method removes one warrior from the camp or the army of the player if the player loses
+     */
+    public void applyResultAttack(Player player, Position pos_joueur, Position pos_ennemie){
+        if (compareDices(player, pos_joueur, pos_ennemie)){
+            if (this.board.getTile(pos_ennemie).getBuilding() instanceof Camp){
+                Camp camp = (Camp) this.board.getTile(pos_ennemie).getBuilding();
+                camp.removeWarrior(1);
+                if (camp.getNbWarrior() == 0){
+                    this.board.getTile(pos_ennemie).setBuilding(null);
+                }
+            } else if (this.board.getTile(pos_ennemie).getBuilding() instanceof Army){
+                Army army = (Army) this.board.getTile(pos_ennemie).getBuilding();
+                army.removeWarrior(1);
+                if (army.getNbWarrior() == 0){
+                    this.board.getTile(pos_ennemie).setBuilding(null);
+                }
+            }
+        } else {
+            if (this.board.getTile(pos_joueur).getBuilding() instanceof Camp){
+                Camp camp = (Camp) this.board.getTile(pos_joueur).getBuilding();
+                camp.removeWarrior(1);
+            } else if (this.board.getTile(pos_joueur).getBuilding() instanceof Army){
+                Army army = (Army) this.board.getTile(pos_joueur).getBuilding();
+                army.removeWarrior(1);
+            }
+        }
+    }
+
+    /**
+     * Method to attack an enemy
+     * @param player the player who wants to attack
+     * @param pos_joueur the position of the player
+     * @param pos_ennemie the position of the enemy
+     * The method checks if the player can attack the enemy
+     * If the player can attack the enemy, the method applies the result of the attack
+     * If the player can't attack the enemy, the method displays a message
+     * @return true if the player can attack the enemy, false otherwise
+     * @throws Exception if the player can't attack the enemy
+     * @throws IllegalArgumentException if the player is null
+     * @throws NullPointerException if the position of the player or the enemy is null
+     * @throws ClassCastException if the building of the player or the enemy is not a camp or an army
+     * @throws ArrayIndexOutOfBoundsException if the position of the player or the enemy is out of bounds
+     * @throws ArithmeticException if the player or the enemy has no warrior
+     */
+    public boolean attack(Player player, Position pos_joueur, Position pos_ennemie) throws Exception{
+        if (player == null){
+            throw new IllegalArgumentException("Player can't be null");
+        }
+        if (pos_joueur == null || pos_ennemie == null){
+            throw new NullPointerException("Position can't be null");
+        }
+        if (this.board.getTile(pos_joueur).getBuilding() == null || this.board.getTile(pos_ennemie).getBuilding() == null){
+            throw new ClassCastException("Building can't be null");
+        }
+        if (this.board.getTile(pos_joueur).getBuilding() instanceof Camp || this.board.getTile(pos_joueur).getBuilding() instanceof Army){
+            if (this.board.getTile(pos_ennemie).getBuilding() instanceof Camp || this.board.getTile(pos_ennemie).getBuilding() instanceof Army){
+                if (canAttack(player, pos_joueur, pos_ennemie)){
+                    applyResultAttack(player, pos_joueur, pos_ennemie);
+                    return true;
+                } else {
+                    System.out.println("You can't attack this enemy");
+                    return false;
+                }
+            } else {
+                throw new ClassCastException("Building of the enemy can't be null");
+            }
+        } else {
+            throw new ClassCastException("Building of the player can't be null");
+        }
 
 }
