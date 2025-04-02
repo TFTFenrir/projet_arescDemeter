@@ -23,7 +23,6 @@ public class BuildFarmAction implements Actions {
         Map<Resource, Integer> resources = player.getAllResources();
         boolean hasEnoughtOre = false;
         boolean hasEnoughtWood = false;
-
         for (Map.Entry<Resource, Integer> entry : resources.entrySet()) {
             if (entry.getKey() instanceof Ore) {
                 hasEnoughtOre = entry.getValue() >= nbMinOreToBuildFarm;
@@ -32,9 +31,7 @@ public class BuildFarmAction implements Actions {
                 hasEnoughtWood = entry.getValue() >= nbMinWoodToBuildFarm;
             }
         }
-
         boolean canBuildAtPosition = (!(board.getTile(pos) instanceof Sea) && board.getTile(pos).getOwner() == null);
-
         return hasEnoughtOre && hasEnoughtWood && canBuildAtPosition;
     }
 

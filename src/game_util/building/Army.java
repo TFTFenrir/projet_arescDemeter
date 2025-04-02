@@ -61,6 +61,13 @@ public class Army extends Building{
     }
 
     /**
+     * Methode that return if a warrior can be added
+    */
+    public boolean notMaxWarrior(){
+        return this.nbWarrior < 5;
+    }
+
+    /**
      * verify if an army can be build with the resources of a player during the game
      * @param player the player who wants to build the army
      * @return boolean if the army can be build

@@ -23,7 +23,6 @@ public class Ares extends Game {
 
 
     public void playATurn(Player player, int n){
-        // Afficher le tour 
         // Recolter les resources de chaque joueurs et les afficher
         // Afficher le joueur qui va jouer
         // Afficher les actions possibles

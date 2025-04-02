@@ -280,7 +280,7 @@ public class Board{
         Farm farm = new Farm();
         Resource wood = new Wood();
         Resource ore = new Ore();
-        if (/**farm.canBuild(player)*/ true && farm.canBuildAt(this, pos)) {
+        if (farm.canBuild(player) && farm.canBuildAt(this, pos)) {
             player.removeResource(wood, 1);
             player.removeResource(ore, 1);
             this.setTileOwner(pos, player);
