@@ -20,6 +20,7 @@ public class Ares extends Game {
     protected Player[] players;
     protected String objective;
 
+
     /** 
      * The constructor of the Ares game
      */
@@ -41,6 +42,7 @@ public class Ares extends Game {
         }
 
     }  
+  
     
     /**
      * method to choose the objective of the game
@@ -60,6 +62,7 @@ public class Ares extends Game {
         int alea = (int) (Math.random() * objectives.size());
         return objectives.get(alea);
     }
+
 
     /**
      * method to calculate the score of a player
@@ -81,6 +84,7 @@ public class Ares extends Game {
         }
         player.addScore(score);
     }
+
 
     /**
      * method to know if a player is the winner
@@ -113,9 +117,11 @@ public class Ares extends Game {
         return winner;
     }
 
+
     public void startGame(){
         //TODO
     }
+
 
     /**
      * method to check if a player can buy a secret weapon
@@ -136,6 +142,7 @@ public class Ares extends Game {
         return hasEnoughtOre && hasEnoughtWood;
     }
 
+
     /**
      * If the player can buy a secret weapon, he buys it
      * @param player
@@ -151,6 +158,7 @@ public class Ares extends Game {
         }
     }
 
+
     /**
      * Method to check if a position is in range of a warrior
      */
@@ -164,6 +172,7 @@ public class Ares extends Game {
         }
     }
 
+
     /**
      * Method to check if a position is in range of an army
      */
@@ -176,6 +185,7 @@ public class Ares extends Game {
             return false;
         }
     }
+
 
     /**
      * Method to check if a player can attack an enemy
@@ -192,6 +202,7 @@ public class Ares extends Game {
         }
         return false;   
     }
+
 
     /**
     * Method to know the number of dices to throw
@@ -214,6 +225,7 @@ public class Ares extends Game {
         return 0;
     }
 
+
     /**
     * Method to throw the dices
     * @param player the player who wants to attack
@@ -232,6 +244,7 @@ public class Ares extends Game {
         return result;
     }
 
+
     /**
      * Method to compare the dices of the player and the enemy
      * The player wins if his result is higher than the enemy's result
@@ -249,6 +262,7 @@ public class Ares extends Game {
             return false;
         }
     }
+
 
     /**
      * Method to apply the result of the attack
@@ -284,6 +298,7 @@ public class Ares extends Game {
         }
     }
 
+    
     /**
      * Method to attack an enemy
      * @param player the player who wants to attack
@@ -325,5 +340,6 @@ public class Ares extends Game {
         } else {
             throw new ClassCastException("Building of the player can't be null");
         }
+    }
 
 }
