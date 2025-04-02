@@ -8,14 +8,15 @@ import game_util.Position;
 public class TradeWithPortAction implements Actions {
 
     /**
-     * check if the player can put a warrior in the camp/army at a position given
+     * check if the player can Trade with with port
      * @param board the board of the game
      * @param player the player who wants to do the action
      * @param pos the position where the action will be done
      * @return true if the action is possible, false otherwise
      */
     public boolean canBeExecute(Board board, Player player, Position pos) {
-        return (((Army)board.getTile(pos).getBuilding()).notMaxWarrior() || player.getWarriorCount() > 0);
+        
+        return ;
     }
 
     /**
