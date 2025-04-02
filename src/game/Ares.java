@@ -221,20 +221,21 @@ public class Ares extends Game {
      * Method to throw a number of dices depending on the number of dices to throw
      * If the player has a secret weapon, he can throw 1 more dice
      * The number of dices to throw depends on the result of the numberofDicesThrows method
+     * The result is the sum of the dices
      * @param player the player who wants to attac
      * @return the result of the dices
      */
-    public int[] throwDices(Player player, Position pos){
+    public int throwDices(Player player, Position pos){
         int nbDices = numberofDicesThrows(player, pos, this.board);
         if (player.getAllResources().containsKey(new SecretWeapon())){
             nbDices += 1;
-            player.removeResource(new SecretWeapon(), 1);
         }
-        int[] dices = new int[nbDices];
+        int result = 0;
         for (int i = 0; i < nbDices; i++){
-            dices[i] = (int) (Math.random() * 6) + 1;
+            result += (int) (Math.random() * 6) + 1;
         }
-        return dices;
+        return result;
     }
+
 
 }
