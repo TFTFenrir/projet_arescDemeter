@@ -1,0 +1,88 @@
+package game_util.actions;
+
+import java.util.Map;
+
+import game_util.Board;
+import game_util.Player;
+import game_util.Position;
+import game_util.building.Port;
+import game_util.resource.Ore;
+import game_util.resource.Resource;
+import game_util.resource.Sheep;
+import game_util.resource.Thief;
+import game_util.resource.Wheat;
+import game_util.resource.Wood;
+
+public class PlayThiefAction implements Actions{
+
+    /**
+     * check if the action is possible
+     * @param board the board of the game
+     * @param player the player who wants to do the action
+     * @param pos the position where the action will be done
+     * @return true if the action is possible, false otherwise
+     */
+    public boolean canBeExecute(Board board, Player player, Position pos) {
+        return true;
+    }
+
+    /**
+     * build a port
+     * @param board the board of the game
+     * @param player the player who wants to do the action
+     * @param pos the position where the action will be done
+     */
+    public void execute(Board board, Player player, Position pos) {
+        Resource resource = null;
+        String resourceToSteal = null;
+        try (java.util.Scanner scanner = new java.util.Scanner(System.in)) {
+            System.out.println("Quelle ressource voulez-vous voler ? (Options: Ore, Wood, Wheat)");
+            resourceToSteal = scanner.nextLine().trim();
+
+            switch (resourceToSteal.toLowerCase()) {
+                case "ore":
+                    resource = new Ore();
+                    break;
+                case "wood":
+                    resource = new Wood();
+                    break;
+                case "wheat":
+                    resource = new Wheat();
+                    break;
+                default:
+                    System.out.println("Ressource invalide.");
+                    return;
+            }
+        }
+        int stolenCount = 0;
+        if (player != null && resource != null) {
+            for (Player otherPlayer : board.players) {
+                if (!otherPlayer.equals(player)) {
+                    Map<Resource, Integer> resources = otherPlayer.getAllResources();
+                    boolean hasEnoughResource = false;
+                    for (Map.Entry<Resource, Integer> entry : resources.entrySet()) {
+                        if (resource.getClass().isInstance(entry.getKey())) {
+                            hasEnoughResource = entry.getValue() >= 1;
+                            break;
+                        }
+                    }
+                    if (hasEnoughResource) {
+                        otherPlayer.removeResource(resource, 1);
+                        stolenCount++;
+                    }
+                }
+            }
+            player.addResource(resource, stolenCount);
+            player.removeResource(new Thief(), 1);
+            System.out.println("Vous avez volé " + stolenCount + " " + resourceToSteal + "(s).");
+        }
+    }
+
+    /**
+     * display the action
+     */
+    public String toString() {
+        return ("Jouer un voleur");
+    }
+    
+}
