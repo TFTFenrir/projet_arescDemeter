@@ -13,16 +13,16 @@ import game_util.resource.Wheat;
 import game_util.resource.Wood;
 
 public class BuyThiefAction implements Actions{
-
-    /**
-     * attributes of the class
-     */
     
 
     /**
+     * check if the action is possible
+     * @param board the board
+     * @param player the player
+     * @param pos the position
      */
     public boolean canBeExecute(Board board, Player player, Position pos) {
-        if (this.nbThiefs > 0){
+        if (board.nbThiefs > 0){
             Map<Resource, Integer> resources = player.getAllResources();
             boolean hasEnoughtOre = false;
             boolean hasEnoughtWood = false;
