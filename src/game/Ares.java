@@ -1,6 +1,11 @@
 package game;
 
 import game_util.*;
+import game_util.resource.Resource;
+import game_util.resource.SecretWeapon;
+import game_util.resource.Ore;
+import game_util.resource.Wood;
+
 import java.util.*;
 
 /**
@@ -110,7 +115,28 @@ public class Ares extends Game {
         //TODO
     }
 
-    
-    
+    public boolean canBuySecretWeapon(Player player) {
+        Map<Resource, Integer> resources = player.getAllResources();
+        boolean hasEnoughtOre = false;
+        boolean hasEnoughtWood = false;
+        for (Map.Entry<Resource, Integer> entry : resources.entrySet()) {
+            if (entry.getKey() instanceof Ore) {
+                hasEnoughtOre = entry.getValue() >= 1;
+            } else if (entry.getKey() instanceof Wood) {
+                hasEnoughtWood = entry.getValue() >= 1;
+            }
+        }
+        return hasEnoughtOre && hasEnoughtWood;
+    }
 
+    public void buySecretWeapon(Player player){
+        if (canBuySecretWeapon(player)){
+            player.removeResource(new Ore(), 1);
+            player.removeResource(new Wood(), 1);
+            player.addResource(new SecretWeapon(), 1);
+            System.out.println("You bought a secret weapon");
+        } else {
+            System.out.println("You can't buy a secret weapon");
+        }
+    }
 }
