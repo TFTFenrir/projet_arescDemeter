@@ -79,6 +79,8 @@ public class Demeter extends Game {
             player.removeResource(new Wood(),1);
             player.removeResource(new Wheat(),1);
             player.addResource(new Thief(), 1);
+            this.nbThiefs--;
+            System.out.println("Le joueur " + player.getName() + " a acheté un voleur. Il en reste " + this.nbThiefs + " voleurs.");
         }
     }
 
@@ -201,7 +203,7 @@ public class Demeter extends Game {
      */
     public void startGame() {
         Scanner sc = new Scanner(System.in);
-        System.out.println("Enter the number of players : ");
+        System.out.println("Entrez le nombre de joueurs : ");
         int nbPlayers = sc.nextInt();
         this.nbPlayers = nbPlayers;
         //this.players = namePlayers();

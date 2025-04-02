@@ -151,9 +151,10 @@ public class Ares extends Game {
             player.removeResource(new Ore(), 1);
             player.removeResource(new Wood(), 1);
             player.addResource(new SecretWeapon(), 1);
-            System.out.println("You bought a secret weapon");
-        } else {
-            System.out.println("You can't buy a secret weapon");
+            System.out.println(player.getName() + " a acheté une arme secrète.");
+        }
+        else {
+            System.out.println(player.getName() + " essaye d'acheter une arme secrète. Cependant, il n'a pas assez de ressources");
         }
     }
 
@@ -316,13 +317,13 @@ public class Ares extends Game {
      */
     public boolean attack(Player player, Position pos_joueur, Position pos_ennemie) throws Exception{
         if (player == null){
-            throw new IllegalArgumentException("Player can't be null");
+            throw new IllegalArgumentException("Le joueur n'est pas valide");
         }
         if (pos_joueur == null || pos_ennemie == null){
-            throw new NullPointerException("Position can't be null");
+            throw new NullPointerException("Cette position n'est pas valide");
         }
         if (this.board.getTile(pos_joueur).getBuilding() == null || this.board.getTile(pos_ennemie).getBuilding() == null){
-            throw new ClassCastException("Building can't be null");
+            throw new ClassCastException("Ce building est invalide");
         }
         if (this.board.getTile(pos_joueur).getBuilding() instanceof Camp || this.board.getTile(pos_joueur).getBuilding() instanceof Army){
             if (this.board.getTile(pos_ennemie).getBuilding() instanceof Camp || this.board.getTile(pos_ennemie).getBuilding() instanceof Army){
@@ -330,14 +331,14 @@ public class Ares extends Game {
                     applyResultAttack(player, pos_joueur, pos_ennemie);
                     return true;
                 } else {
-                    System.out.println("You can't attack this enemy");
+                    System.out.println("Vous ne pouvez pas attaquer l'ennemi");
                     return false;
                 }
             } else {
-                throw new ClassCastException("Building of the enemy can't be null");
+                throw new ClassCastException("Le building de l'ennemi est invalide");
             }
         } else {
-            throw new ClassCastException("Building of the player can't be null");
+            throw new ClassCastException("Le building du joueur n'est pas valide");
         }
     }
 
