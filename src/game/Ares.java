@@ -5,6 +5,8 @@ import game_util.resource.Resource;
 import game_util.resource.SecretWeapon;
 import game_util.resource.Ore;
 import game_util.resource.Wood;
+import game_util.building.Camp;
+import game_util.building.Army;
 
 import java.util.*;
 
@@ -173,6 +175,66 @@ public class Ares extends Game {
         } else {
             return false;
         }
+    }
+
+    /**
+     * Method to check if a player can attack an enemy
+     * @param player the player who wants to attack
+     * @param pos_joueur the position of the player
+     * @param pos_ennemie the position of the enemy
+     * @return true if the player can attack the enemy, false otherwise
+     * */
+    public boolean canAttack(Player player, Position pos_joueur, Position pos_ennemie){
+        if (this.board.getTile(pos_joueur).getBuilding() instanceof Camp){
+            return isInRangeOfWarrior(player, pos_joueur, pos_ennemie);
+        } else if (this.board.getTile(pos_joueur).getBuilding() instanceof Army){
+            return isInRangeOfArmy(player, pos_joueur, pos_ennemie);
+        }
+        return false;   
+    }
+
+    /**
+     * Method to count the number of dices to throw in the army/camp at the position pos
+     * The number of dices to throw depends on the number of warriors in the camp/army
+     * If the player has between 1 and 3 warriors, he throws 1 dice
+     * If the player has between 4 and 6 warriors, he throws 2 dices
+     * If the player has more than 6 warriors, he throws 3 dices
+     * @param player the player who wants to attack
+     * @param pos the position of the player
+     * @return the number of dices to throw
+     */
+    public int numberofDicesThrows(Player player, Position pos, Board board){
+        int nbWarriors = 0;
+        if (board.getTile(pos).getBuilding() instanceof Camp){
+            Camp camp = (Camp) board.getTile(pos).getBuilding();
+            nbWarriors = camp.getNbWarrior();
+            return nbWarriors;
+        } else if (board.getTile(pos).getBuilding() instanceof Army){
+            Army army = (Army) board.getTile(pos).getBuilding();
+            nbWarriors = army.getNbWarrior();
+            return nbWarriors;
+        }
+        return 0;
+    }
+
+    /**
+     * Method to throw a number of dices depending on the number of dices to throw
+     * If the player has a secret weapon, he can throw 1 more dice
+     * The number of dices to throw depends on the result of the numberofDicesThrows method
+     * @param player the player who wants to attac
+     * @return the result of the dices
+     */
+    public int[] throwDices(Player player, Position pos){
+        int nbDices = numberofDicesThrows(player, pos, this.board);
+        if (player.getAllResources().containsKey(new SecretWeapon())){
+            nbDices += 1;
+            player.removeResource(new SecretWeapon(), 1);
+        }
+        int[] dices = new int[nbDices];
+        for (int i = 0; i < nbDices; i++){
+            dices[i] = (int) (Math.random() * 6) + 1;
+        }
+        return dices;
     }
 
 }
