@@ -115,6 +115,11 @@ public class Ares extends Game {
         //TODO
     }
 
+    /**
+     * method to check if a player can buy a secret weapon
+     * @param player
+     * @return true if the player can buy a secret weapon, false otherwise
+     */
     public boolean canBuySecretWeapon(Player player) {
         Map<Resource, Integer> resources = player.getAllResources();
         boolean hasEnoughtOre = false;
@@ -129,6 +134,10 @@ public class Ares extends Game {
         return hasEnoughtOre && hasEnoughtWood;
     }
 
+    /**
+     * If the player can buy a secret weapon, he buys it
+     * @param player
+     */
     public void buySecretWeapon(Player player){
         if (canBuySecretWeapon(player)){
             player.removeResource(new Ore(), 1);
@@ -139,4 +148,31 @@ public class Ares extends Game {
             System.out.println("You can't buy a secret weapon");
         }
     }
+
+    /**
+     * Method to check if a position is in range of a warrior
+     */
+    public boolean isInRangeOfWarrior(Player player, Position pos_warrior, Position pos_ennemie) {
+        int range = (int) (this.board.getSize() * 0.2);
+        int distance = (int) Math.sqrt(Math.pow(pos_warrior.getX() - pos_ennemie.getX(), 2) + Math.pow(pos_warrior.getY() - pos_ennemie.getY(), 2));
+        if (distance <= range) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    /**
+     * Method to check if a position is in range of an army
+     */
+    public boolean isInRangeOfArmy(Player player, Position pos_army, Position pos_ennemie) {
+        int range = (int) (this.board.getSize() * 0.4);
+        int distance = (int) Math.sqrt(Math.pow(pos_army.getX() - pos_ennemie.getX(), 2) + Math.pow(pos_army.getY() - pos_ennemie.getY(), 2));
+        if (distance <= range) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
 }
