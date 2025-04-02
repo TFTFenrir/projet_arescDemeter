@@ -45,6 +45,20 @@ public class Army extends Building{
     }
 
     /**
+     * remove a warrior from the army
+     */
+    public void removeWarrior(int nbWarrior){
+        this.nbWarrior -= nbWarrior;
+    }
+
+    /**
+     * set the number of warrior in the army
+     */
+    public void setNbWarrior(int nbWarrior){
+        this.nbWarrior = nbWarrior;
+    }
+
+    /**
      * verify if the number of warrior in the army is greater than 5
      * @return boolean if the number of warrior is greater than 5
      */
