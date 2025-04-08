@@ -19,31 +19,31 @@ public class BuildArmyAction implements Actions {
      * @param player the player who wants to build the army
      * @return boolean if the army can be built
      */
-    public boolean canBeExecute(Board board, Player player, Position pos) {
+    public boolean canBeExecuted(Board board, Player player, Position pos) {
         Map<Resource, Integer> resources = player.getAllResources();
-        boolean hasEnoughtWarrior = false;
-        boolean hasEnoughtWheat = false;
-        boolean hasEnoughtWood = false;
-        boolean hasEnoughtSheep = false;
+        boolean hasEnoughWarrior = false;
+        boolean hasEnoughWheat = false;
+        boolean hasEnoughWood = false;
+        boolean hasEnoughSheep = false;
 
         for (Map.Entry<Resource, Integer> entry : resources.entrySet()) {
             if (entry.getKey() instanceof Warrior) {
-                hasEnoughtWarrior = entry.getValue() >= nbMinToBuildArmyWarrior;
+                hasEnoughWarrior = entry.getValue() >= nbMinToBuildArmyWarrior;
             }
             if (entry.getKey() instanceof Wheat) {
-                hasEnoughtWheat = entry.getValue() >= nbMinToBuildArmyWheat;
+                hasEnoughWheat = entry.getValue() >= nbMinToBuildArmyWheat;
             }
             if (entry.getKey() instanceof Wood) {
-                hasEnoughtWood = entry.getValue() >= nbMinToBuildArmyWood;
+                hasEnoughWood = entry.getValue() >= nbMinToBuildArmyWood;
             }
             if (entry.getKey() instanceof Sheep) {
-                hasEnoughtSheep = entry.getValue() >= nbMinToBuildArmySheep;
+                hasEnoughSheep = entry.getValue() >= nbMinToBuildArmySheep;
             }
         }
 
         boolean canBuildAtPosition = (board.getTile(pos) instanceof Terrestrial) && board.getTile(pos).getOwner() == null;
 
-        return hasEnoughtWarrior && hasEnoughtWheat && hasEnoughtWood && hasEnoughtSheep && canBuildAtPosition;
+        return hasEnoughWarrior && hasEnoughWheat && hasEnoughWood && hasEnoughSheep && canBuildAtPosition;
     }
 
     /**
@@ -54,7 +54,7 @@ public class BuildArmyAction implements Actions {
      */
     public void execute(Board board, Player player, Position pos) {
         Army army = new Army();
-        if (canBeExecute(board, player, pos)) {
+        if (canBeExecuted(board, player, pos)) {
             player.removeResource(new Wood(), Army.nbMinToBuildArmyWood);
             player.removeResource(new Wheat(), Army.nbMinToBuildArmyWheat);
             player.removeResource(new Sheep(), Army.nbMinToBuildArmySheep);

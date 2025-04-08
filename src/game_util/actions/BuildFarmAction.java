@@ -19,20 +19,20 @@ public class BuildFarmAction implements Actions {
      * @param player the player who wants to build the farm
      * @return boolean if the farm can be built
      */
-    public boolean canBeExecute(Board board, Player player, Position pos) {
+    public boolean canBeExecuted(Board board, Player player, Position pos) {
         Map<Resource, Integer> resources = player.getAllResources();
-        boolean hasEnoughtOre = false;
-        boolean hasEnoughtWood = false;
+        boolean hasEnoughOre = false;
+        boolean hasEnoughWood = false;
         for (Map.Entry<Resource, Integer> entry : resources.entrySet()) {
             if (entry.getKey() instanceof Ore) {
-                hasEnoughtOre = entry.getValue() >= nbMinOreToBuildFarm;
+                hasEnoughOre = entry.getValue() >= nbMinOreToBuildFarm;
             }
             if (entry.getKey() instanceof Wood) {
-                hasEnoughtWood = entry.getValue() >= nbMinWoodToBuildFarm;
+                hasEnoughWood = entry.getValue() >= nbMinWoodToBuildFarm;
             }
         }
         boolean canBuildAtPosition = (!(board.getTile(pos) instanceof Sea) && board.getTile(pos).getOwner() == null);
-        return hasEnoughtOre && hasEnoughtWood && canBuildAtPosition;
+        return hasEnoughOre && hasEnoughWood && canBuildAtPosition;
     }
 
     /**
@@ -42,7 +42,7 @@ public class BuildFarmAction implements Actions {
      */
     public void execute(Board board, Player player, Position pos) {
         Farm farm = new Farm();
-        if (canBeExecute(board, player, pos)) {
+        if (canBeExecuted(board, player, pos)) {
             player.removeResource(new Ore() , 1);
             player.removeResource(new Ore(), 1);
             board.setTileOwner(pos, player);

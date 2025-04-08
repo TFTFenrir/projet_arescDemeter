@@ -116,17 +116,17 @@ public class Port extends Building{
      */
     public boolean canBuildPortWithResources(Player player){
         Map<Resource, Integer> resources = player.getAllResources();
-        boolean hasEnoughtWood = false;
-        boolean hasEnoughtSheep = false ;
+        boolean hasEnoughWood = false;
+        boolean hasEnoughSheep = false ;
         for (Map.Entry<Resource, Integer> entry : resources.entrySet()){
             if (entry.getKey() instanceof Wood){
-                hasEnoughtWood = entry.getValue() >= nbMinWoodToBuildPort;
+                hasEnoughWood = entry.getValue() >= nbMinWoodToBuildPort;
             }
             if (entry.getKey() instanceof Sheep){
-                hasEnoughtSheep = entry.getValue() >= nbMinSheepToBuildPort;
+                hasEnoughSheep = entry.getValue() >= nbMinSheepToBuildPort;
             }
         }
-        return hasEnoughtWood && hasEnoughtSheep;
+        return hasEnoughWood && hasEnoughSheep;
     }
 
     /**

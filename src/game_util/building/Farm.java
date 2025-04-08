@@ -47,17 +47,17 @@ public class Farm extends Building {
      */
     public boolean canBuild(Player player) {
         Map<Resource, Integer> resources = player.getAllResources();
-        boolean hasEnoughtOre = false;
-        boolean hasEnoughtWood = false;
+        boolean hasEnoughOre = false;
+        boolean hasEnoughWood = false;
         for (Map.Entry<Resource, Integer> entry : resources.entrySet()){
             if (entry.getKey() instanceof Ore){
-                hasEnoughtOre = entry.getValue() >= nbMinOreToBuildFarm;
+                hasEnoughOre = entry.getValue() >= nbMinOreToBuildFarm;
             }
             if (entry.getKey() instanceof Wood){
-                hasEnoughtWood = entry.getValue() >= nbMinWoodToBuildFarm;
+                hasEnoughWood = entry.getValue() >= nbMinWoodToBuildFarm;
             }
         }
-        return hasEnoughtOre && hasEnoughtWood;
+        return hasEnoughOre && hasEnoughWood;
     }
 
     }

@@ -81,8 +81,8 @@ public class Camp extends Building{
         Map<Resource, Integer> resources = player.getAllResources();
         Map<Building,Integer> batiments = player.getAllBuildings();
         boolean hasArmy = false;
-        boolean hasEnoughtOre = false;
-        boolean hasEnoughtWood = false;
+        boolean hasEnoughOre = false;
+        boolean hasEnoughWood = false;
         for (Map.Entry<Building, Integer> entry : batiments.entrySet()){
             if (entry.getKey() instanceof Army){
                 hasArmy = true;
@@ -90,13 +90,13 @@ public class Camp extends Building{
         }
         for (Map.Entry<Resource, Integer> entry : resources.entrySet()){
             if (entry.getKey() instanceof Wood){
-                hasEnoughtWood = entry.getValue() >= nbMinToBuildCampWood;
+                hasEnoughWood = entry.getValue() >= nbMinToBuildCampWood;
             }
             if (entry.getKey() instanceof Ore){
-                hasEnoughtOre = entry.getValue() >= nbMinToBuildCampOre;
+                hasEnoughOre = entry.getValue() >= nbMinToBuildCampOre;
             }
         }
-        return hasEnoughtOre && hasEnoughtWood && hasArmy;
+        return hasEnoughOre && hasEnoughWood && hasArmy;
     }
 
     

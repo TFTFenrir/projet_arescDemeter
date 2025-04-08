@@ -24,7 +24,7 @@ public class BuySecretWeapon implements Actions {
      * @param pos the position where the action will be done
      * @return true if the action is possible, false otherwise
      */
-    public boolean canBeExecute(Board board, Player player, Position pos) {
+    public boolean canBeExecuted(Board board, Player player, Position pos) {
         Map<Resource, Integer> resources = player.getAllResources();
         boolean hasEnoughOre = resources.getOrDefault(new Ore(), 0) >= REQUIRED_ORE;
         boolean hasEnoughWood = resources.getOrDefault(new Wood(), 0) >= REQUIRED_WOOD;
@@ -39,7 +39,7 @@ public class BuySecretWeapon implements Actions {
      * @param pos the position where the action will be done
      */
     public void execute(Board board, Player player, Position pos) {
-        if (canBeExecute(board, player, pos)) {
+        if (canBeExecuted(board, player, pos)) {
             player.removeResource(new Ore(), REQUIRED_ORE);
             player.removeResource(new Wood(), REQUIRED_WOOD);
             player.removeResource(new Wheat(), REQUIRED_WHEAT);

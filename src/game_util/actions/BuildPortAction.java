@@ -17,7 +17,7 @@ public class BuildPortAction implements Actions {
      * @param pos the position where the action will be done
      * @return true if the action is possible, false otherwise
      */
-    public boolean canBeExecute(Board board, Player player, Position pos) {
+    public boolean canBeExecuted(Board board, Player player, Position pos) {
         Port port = new Port();
         return port.canBuildPortOnIsland(board, player) && port.canBuildPortWithResources(player) && port.isAquaticTileNextTo(board, pos) && port.canBuildAt(board, pos);
     }
@@ -30,7 +30,7 @@ public class BuildPortAction implements Actions {
      */
     public void execute(Board board, Player player, Position pos) {
         Port port = new Port();
-        if (canBeExecute(board, player, pos)) {
+        if (canBeExecuted(board, player, pos)) {
             player.removeResource(new Sheep(), 1);
             player.removeResource(new Wood(), 2);
             board.setTileOwner(pos, player);

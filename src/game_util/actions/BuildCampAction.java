@@ -18,12 +18,12 @@ public class BuildCampAction implements Actions {
      * @param player the player who wants to build the camp
      * @return boolean if the camp can be built
      */
-    public boolean canBeExecute(Board board, Player player, Position pos) {
+    public boolean canBeExecuted(Board board, Player player, Position pos) {
         Map<Resource, Integer> resources = player.getAllResources();
         Map<Building, Integer> batiments = player.getAllBuildings();
         boolean hasArmy = false;
-        boolean hasEnoughtOre = false;
-        boolean hasEnoughtWood = false;
+        boolean hasEnoughOre = false;
+        boolean hasEnoughWood = false;
 
         for (Map.Entry<Building, Integer> entry : batiments.entrySet()) {
             if (entry.getKey() instanceof Army) {
@@ -33,16 +33,16 @@ public class BuildCampAction implements Actions {
 
         for (Map.Entry<Resource, Integer> entry : resources.entrySet()) {
             if (entry.getKey() instanceof Wood) {
-                hasEnoughtWood = entry.getValue() >= nbMinToBuildCampWood;
+                hasEnoughWood = entry.getValue() >= nbMinToBuildCampWood;
             }
             if (entry.getKey() instanceof Ore) {
-                hasEnoughtOre = entry.getValue() >= nbMinToBuildCampOre;
+                hasEnoughOre = entry.getValue() >= nbMinToBuildCampOre;
             }
         }
 
         boolean canBuildAtPosition = board.getTile(pos).getBuilding() instanceof Army && board.getTile(pos).getOwner().getName().equals(player.getName());
 
-        return hasEnoughtOre && hasEnoughtWood && hasArmy && canBuildAtPosition;
+        return hasEnoughOre && hasEnoughWood && hasArmy && canBuildAtPosition;
     }
 
     /**
@@ -53,7 +53,7 @@ public class BuildCampAction implements Actions {
      */
     public void execute(Board board, Player player, Position pos) {
         Camp camp = new Camp();
-        if (canBeExecute(board, player, pos)) {
+        if (canBeExecuted(board, player, pos)) {
             player.removeResource(new Wood(), Camp.nbMinToBuildCampWood);
             player.removeResource(new Ore(), Camp.nbMinToBuildCampOre);
             board.setTileBuilding(pos, camp);

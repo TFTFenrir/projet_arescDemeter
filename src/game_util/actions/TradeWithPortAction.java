@@ -14,7 +14,7 @@ public class TradeWithPortAction implements Actions {
      * @param pos the position where the action will be done
      * @return true if the action is possible, false otherwise
      */
-    public boolean canBeExecute(Board board, Player player, Position pos) {
+    public boolean canBeExecuted(Board board, Player player, Position pos) {
         
         return ;
     }
@@ -26,7 +26,7 @@ public class TradeWithPortAction implements Actions {
      * @return true if the army is built, else false
      */   
     public void execute(Board board, Player player, Position pos) {
-        if (canBeExecute(board, player, pos)) {
+        if (canBeExecuted(board, player, pos)) {
             ((Army)board.getTile(pos).getBuilding()).addWarrior(1);
             player.removeResource(new Warrior(),1);     
             System.out.println( "Le soldat a bien été ajouter");

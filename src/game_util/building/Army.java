@@ -88,25 +88,25 @@ public class Army extends Building{
      */
     public boolean canBuild(Player player){
         Map<Resource, Integer> resources = player.getAllResources();
-        boolean hasEnoughtwarrior = false;;
-        boolean hasEnoughtWeat = false;
-        boolean hasEnoughtWood = false;
-        boolean hasEnoughtSheep = false;
+        boolean hasEnoughwarrior = false;;
+        boolean hasEnoughWeat = false;
+        boolean hasEnoughWood = false;
+        boolean hasEnoughSheep = false;
         for (Map.Entry<Resource, Integer> entry : resources.entrySet()){
             if (entry.getKey() instanceof Warrior){
-                hasEnoughtwarrior = entry.getValue() >= nbMinToBuildArmyWarrior;
+                hasEnoughwarrior = entry.getValue() >= nbMinToBuildArmyWarrior;
             }
             if (entry.getKey() instanceof Wheat){
-                hasEnoughtWeat = entry.getValue() >= nbMinToBuildArmyWheat;
+                hasEnoughWeat = entry.getValue() >= nbMinToBuildArmyWheat;
             }
             if (entry.getKey() instanceof Wood){
-                hasEnoughtWood = entry.getValue() >= nbMinToBuildArmyWood;
+                hasEnoughWood = entry.getValue() >= nbMinToBuildArmyWood;
             }
             if (entry.getKey() instanceof Sheep){
-                hasEnoughtSheep = entry.getValue() >= nbMinToBuildArmySheep;
+                hasEnoughSheep = entry.getValue() >= nbMinToBuildArmySheep;
             }
         }
-        return hasEnoughtwarrior && hasEnoughtWeat && hasEnoughtWood && hasEnoughtSheep;
+        return hasEnoughwarrior && hasEnoughWeat && hasEnoughWood && hasEnoughSheep;
     }
 
     /**
