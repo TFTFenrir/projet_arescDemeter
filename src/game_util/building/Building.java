@@ -57,13 +57,6 @@ public abstract class Building {
     }
 
     /**
-     * Give the resources to te given player
-     * @param player : the player 
-     */
-
-
-
-    /**
      * Return if th building can build in a position
      * @param pos the position 
      * @return boolean
