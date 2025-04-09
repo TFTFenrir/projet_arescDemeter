@@ -5,6 +5,9 @@ import game_util.Board;
 import game_util.Player;
 import game_util.Position;
 
+/**
+ * class to represent the action of trade resources with a port
+ */
 public class TradeWithPortAction implements Actions {
 
     /**

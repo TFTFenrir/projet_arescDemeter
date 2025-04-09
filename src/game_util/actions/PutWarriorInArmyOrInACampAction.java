@@ -5,6 +5,9 @@ import game_util.Board;
 import game_util.Player;
 import game_util.Position;
 
+/**
+ * class to represent the action of putting a warrior in an army or in a camp
+ */
 public class PutWarriorInArmyOrInACampAction implements Actions {
 
     /**

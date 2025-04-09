@@ -50,21 +50,21 @@ public class Demeter extends Game {
     public boolean canBuyThief(Player player) {
         if (this.nbThiefs > 0){
             Map<Resource, Integer> resources = player.getAllResources();
-            boolean hasEnoughOre = false;
-            boolean hasEnoughWood = false;
-            boolean hasEnoughWheat = false;
+            boolean hasEnoughtOre = false;
+            boolean hasEnoughtWood = false;
+            boolean hasEnoughtWheat = false;
             for (Map.Entry<Resource, Integer> entry : resources.entrySet()){
                 if (entry.getKey() instanceof Ore){
-                    hasEnoughOre = entry.getValue() >= 1;
+                    hasEnoughtOre = entry.getValue() >= 1;
                 }
                 if (entry.getKey() instanceof Wood){
-                    hasEnoughWood = entry.getValue() >= 1;
+                    hasEnoughtWood = entry.getValue() >= 1;
                 }
                 if (entry.getKey() instanceof Wheat){
-                    hasEnoughWheat = entry.getValue() >= 1;
+                    hasEnoughtWheat = entry.getValue() >= 1;
                 }
             }
-            return hasEnoughOre && hasEnoughWood && hasEnoughWheat;
+            return hasEnoughtOre && hasEnoughtWood && hasEnoughtWheat;
         }
         return false;
     }
