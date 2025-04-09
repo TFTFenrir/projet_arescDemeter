@@ -526,3 +526,17 @@ Pas de difficultés rencontrés spécialement lors de cette séance.
 ### Objectifs pour finaliser le projet
 
 Mettre en place l'interface, finir la redaction des jeux, en particulier le déroulement, créé une version interactive qui est déjà presque terminée, et une version avec des choix random. Bien veiller à respecter ce qui est attendu pour le rendu.
+
+## Semaine 13
+
+### Ce qui a été réalisé
+
+Méthode harvest dans Player
+
+### Difficultés rencontrées
+
+Pas de difficultés rencontrés spécialement lors de cette séance.
+
+### Objectifs pour finaliser le projet
+
+Mettre en place l'interface, finir la redaction des jeux, en particulier le déroulement, créé une version interactive qui est déjà presque terminée, et une version avec des choix random. Bien veiller à respecter ce qui est attendu pour le rendu.

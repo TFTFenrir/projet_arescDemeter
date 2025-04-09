@@ -1,6 +1,12 @@
  package game_util.building;
 
+import java.util.Map;
+
 import game_util.*;
+import game_util.resource.Ore;
+import game_util.resource.Resource;
+import game_util.resource.Wheat;
+import game_util.resource.Wood;
 
 /**
  * class to represent a tile in the game
@@ -56,13 +62,10 @@ public abstract class Building {
         return this.name;
     }
 
-    /**
-     * Give the resources to te given player
-     * @param player : the player 
-     */
+<<<<<<< HEAD
 
-
-
+=======
+>>>>>>> a3717996c940a3d81e31cc374c80dfbf9c84086a
     /**
      * Return if th building can build in a position
      * @param pos the position 
