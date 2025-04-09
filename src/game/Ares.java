@@ -1,13 +1,14 @@
-package game;
+8package game;
 
 import game_util.*;
+import game_util.actions.Actions;
+import game_util.actions.BuildArmyAction;
 import game_util.resource.Resource;
 import game_util.resource.SecretWeapon;
 import game_util.resource.Ore;
 import game_util.resource.Wood;
 import game_util.building.Camp;
 import game_util.building.Army;
-
 import java.util.*;
 
 /**
@@ -19,6 +20,7 @@ public class Ares extends Game {
     protected int nbPlayers;
     protected Player[] players;
     protected String objective;
+    protected Actions[][] actions ; // Mettre le nombre d'action possibles
 
 
     /** 
@@ -29,19 +31,31 @@ public class Ares extends Game {
         this.objective = chooseObjective();
     }
 
-
+    /**
+     * method to play a turn
+     * @param player the player who plays
+     * @param n the number of the turn
+     * The method displays the player who plays and the actions possible
+     */
     public void playATurn(Player player, int n){
-        // Recolter les resources de chaque joueurs et les afficher
+        // Recolter les resources de du joueurs et les afficher
+        player.harvest(board);
         // Afficher le joueur qui va jouer
-        // Afficher les actions possibles
-        // afficher les resultats ainsi que le joueur suivant
         System.out.println("###   Tour " + n + "   ###");
-        for (int i = 0; i < this.nbPlayers; i ++){
-            // En gros, faut faire une méthode harvest dans player pour recolter les ressources des batiments et faire une dans batiments pour prendre en compte les multiplicateurs
-        }
+        player.toString();
+        // Afficher les actions possibles
+        System.out.println("Actions possibles :");
+    }
+    
+    /**
+     * method to display the actions possible for a player
+     * @param player the player who plays
+     */
+    public void diplayActions(Player player){
+        for (int i = 0; i < this.actions.length; i++){
 
-    }  
-  
+        }
+    } 
     
     /**
      * method to choose the objective of the game

@@ -1,7 +1,6 @@
 package game_util;
 
-import game_util.building.Building;
-import game_util.building.Port;
+import game_util.building.*;
 import java.util.*;
 import game_util.resource.Ore;
 import game_util.resource.Resource;
@@ -11,6 +10,7 @@ import game_util.resource.Thief;
 import game_util.resource.Warrior;
 import game_util.resource.Wheat;
 import game_util.resource.Wood;
+import game_util.tile.Tile;
 
 /**
  * Class to represent a player in the game
@@ -177,15 +177,17 @@ public class Player{
         return false; // Return false if none of the player's resources can be trade
     }
 
-    // /**
-    //  * harvest the ressources during a turn
-    //  * @param board : the board where you need to harvest
-    //  **/
-    // public void harvest(){
-    //     for (Map.Entry<Building, Integer> entry : this.allBuildings.entrySet()){
-    //         entry.getKey().harvest(this);
-    //     }
-    // }
+    /**
+     * harvest the resources of the player
+     * @param board the board of the game
+     */
+    public void harvest(Board board){
+        List<Position> positions = board.getTilesByOwner(this);
+        for (Position pos : positions){
+            Tile tile = board.getTile(pos);
+            this.addResource(tile.getResource(), tile.getBuilding().getMultiplicatorResource());
+        }
+    } 
 
     /**
      * Show all the resources that the player possesses
