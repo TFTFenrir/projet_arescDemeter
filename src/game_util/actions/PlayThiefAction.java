@@ -13,6 +13,9 @@ import game_util.resource.Thief;
 import game_util.resource.Wheat;
 import game_util.resource.Wood;
 
+/**
+ * action to play a thief
+ */
 public class PlayThiefAction implements Actions{
 
     /**

@@ -111,25 +111,6 @@ public class Port extends Building{
     }
 
     /**
-     * verify if a player can build a port with his resources
-     * @return true if the port can be build, else false
-     */
-    public boolean canBuildPortWithResources(Player player){
-        Map<Resource, Integer> resources = player.getAllResources();
-        boolean hasEnoughWood = false;
-        boolean hasEnoughSheep = false ;
-        for (Map.Entry<Resource, Integer> entry : resources.entrySet()){
-            if (entry.getKey() instanceof Wood){
-                hasEnoughWood = entry.getValue() >= nbMinWoodToBuildPort;
-            }
-            if (entry.getKey() instanceof Sheep){
-                hasEnoughSheep = entry.getValue() >= nbMinSheepToBuildPort;
-            }
-        }
-        return hasEnoughWood && hasEnoughSheep;
-    }
-
-    /**
      * Verify if there is an aquatic tile next to the position where the player wants to build the port
      * The function must check all 8 tiles around the position
      * @param board the board of the game
@@ -162,24 +143,22 @@ public class Port extends Building{
     }
 
     /**
-     * Verify if a player can build a port
-     * @param board the board of the game
-     * @param player the player who wants to build the port
-     * @param pos the position where the player wants to build the port
-     * @return true if the player can build a port, else false
+     * verify if a player can build a port with his resources
+     * @return true if the port can be build, else false
      */
-    public boolean canBuild(Board board, Player player, Position pos){
-        return canBuildPortOnIsland(board, player) && canBuildPortWithResources(player) && isAquaticTileNextTo(board, pos) && canBuildAt(board, pos);
-    }
-
-    /**
-     * verify if the player can build a port
-     * @param player the player who wants to build the port
-     * @return true if the player can build the port, else false
-     */
-    @Override
-    public boolean canBuild(Player player) {
-        throw new UnsupportedOperationException("Arguments are missing");
+    public boolean canBuild(Player player){
+        Map<Resource, Integer> resources = player.getAllResources();
+        boolean hasEnoughWood = false;
+        boolean hasEnoughSheep = false ;
+        for (Map.Entry<Resource, Integer> entry : resources.entrySet()){
+            if (entry.getKey() instanceof Wood){
+                hasEnoughWood = entry.getValue() >= nbMinWoodToBuildPort;
+            }
+            if (entry.getKey() instanceof Sheep){
+                hasEnoughSheep = entry.getValue() >= nbMinSheepToBuildPort;
+            }
+        }
+        return hasEnoughWood && hasEnoughSheep;
     }
 
 }

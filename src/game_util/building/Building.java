@@ -62,7 +62,10 @@ public abstract class Building {
         return this.name;
     }
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> a3717996c940a3d81e31cc374c80dfbf9c84086a
     /**
      * Return if th building can build in a position
      * @param pos the position 

@@ -12,6 +12,9 @@ import game_util.resource.Thief;
 import game_util.resource.Wheat;
 import game_util.resource.Wood;
 
+/**
+ * Action to buy a thief
+ */
 public class BuyThiefAction implements Actions{
     
 
