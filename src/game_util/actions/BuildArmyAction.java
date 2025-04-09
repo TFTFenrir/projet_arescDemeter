@@ -13,13 +13,12 @@ import java.util.*;
 public class BuildArmyAction implements Actions {
 
     /**
-     * verify if an army can be built with the resources of a player and at the specified position
+     * check if the player can build an army
      * @param board the board of the game
-     * @param pos the position where the player wants to build the army
-     * @param player the player who wants to build the army
-     * @return boolean if the army can be built
+     * @param player the player who wants to do the action
+     * @return true if the action is possible, false otherwise
      */
-    public boolean canBeExecuted(Board board, Player player, Position pos) {
+    public boolean canBeExecuted(Board board, Player player) {
         Map<Resource, Integer> resources = player.getAllResources();
         boolean hasEnoughWarrior = false;
         boolean hasEnoughWheat = false;
@@ -40,10 +39,18 @@ public class BuildArmyAction implements Actions {
                 hasEnoughSheep = entry.getValue() >= nbMinToBuildArmySheep;
             }
         }
+        return hasEnoughWarrior && hasEnoughWheat && hasEnoughWood && hasEnoughSheep;
+    }
 
-        boolean canBuildAtPosition = (board.getTile(pos) instanceof Terrestrial) && board.getTile(pos).getOwner() == null;
-
-        return hasEnoughWarrior && hasEnoughWheat && hasEnoughWood && hasEnoughSheep && canBuildAtPosition;
+    /**
+     * verify if an army can be built with the resources of a player and at the specified position
+     * @param board the board of the game
+     * @param pos the position where the player wants to build the army
+     * @param player the player who wants to build the army
+     * @return boolean if the army can be built
+     */
+    public boolean canBeExecutedAt(Board board, Player player, Position pos) {
+        return (board.getTile(pos) instanceof Terrestrial) && board.getTile(pos).getOwner() == null;
     }
 
     /**

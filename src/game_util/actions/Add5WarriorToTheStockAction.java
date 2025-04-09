@@ -5,7 +5,15 @@ package game_util.actions;
  */
 public class Add5WarriorToTheStockAction implements Actions {
 
-    //TODO
+    /**
+     * check if the player can add 5 warriors to the stock
+     * @param board the board of the game
+     * @param player the player who wants to do the action
+     * @return true if the action is possible, false otherwise
+     */
+    public boolean canBeExecuted(Board board, Player player) {
+        //TODO
+    }
     
     /**
      * check if the action is possible
@@ -15,7 +23,7 @@ public class Add5WarriorToTheStockAction implements Actions {
      * @return true if the action is possible, false otherwise
      */
     public boolean canBeExecuted(Board board, Player player, Position pos) {
-        return true;
+        //TODO
     }
 
     /**
