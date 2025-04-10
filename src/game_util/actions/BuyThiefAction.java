@@ -16,15 +16,21 @@ import game_util.resource.Wood;
  * Action to buy a thief
  */
 public class BuyThiefAction implements Actions{
-    
 
     /**
-     * check if the action is possible
-     * @param board the board
-     * @param player the player
-     * @param pos the position
+     * attributes of the class
      */
-    public boolean canBeExecuted(Board board, Player player, Position pos) {
+    protected Board board;
+    private static final int nbMinOreToBuyThief = 1;
+    private static final int nbMinWoodToBuyThief = 1;
+    private static final int nbMinWheatToBuyThief = 1;
+    
+    /**
+     * check if the player have the resources to do the action
+     * @param player the player who wants to do the action
+     * @return true if the action is possible, false otherwise
+     */
+    public boolean canBeExecuted(Player player) {
         if (board.nbThiefs > 0){
             Map<Resource, Integer> resources = player.getAllResources();
             boolean hasEnoughOre = false;
@@ -32,20 +38,31 @@ public class BuyThiefAction implements Actions{
             boolean hasEnoughWheat = false;
             for (Map.Entry<Resource, Integer> entry : resources.entrySet()){
                 if (entry.getKey() instanceof Ore){
-                    hasEnoughOre = entry.getValue() >= 1;
+                    hasEnoughOre = entry.getValue() >= nbMinOreToBuyThief;
                 }
                 if (entry.getKey() instanceof Wood){
-                    hasEnoughWood = entry.getValue() >= 1;
+                    hasEnoughWood = entry.getValue() >= nbMinWoodToBuyThief;
                 }
                 if (entry.getKey() instanceof Wheat){
-                    hasEnoughWheat = entry.getValue() >= 1;
+                    hasEnoughWheat = entry.getValue() >= nbMinWheatToBuyThief;
                 }
             }
             return hasEnoughOre && hasEnoughWood && hasEnoughWheat;
         }
         return false;
     }
-    
+
+    /**
+     * check if the action is possible
+     * @param board the board of the game
+     * @param pos the position where the action will be done
+     * @param player the player who wants to do the action
+     * @return true in all case, because the action don't need a position to be done
+     */
+    public boolean canBeExecutedAt(Board board, Position pos, Player player) {
+        return true;
+    }
+
     /**
      * buy a secret weapon
      * @param board the board of the game
@@ -54,9 +71,9 @@ public class BuyThiefAction implements Actions{
      */
     public void execute(Board board, Player player, Position pos) {
         if (canBuyThief(player)){
-            player.removeResource(new Ore(),1);
-            player.removeResource(new Wood(),1);
-            player.removeResource(new Wheat(),1);
+            player.removeResource(new Ore(), nbMinOreToBuyThief);
+            player.removeResource(new Wood(), nbMinWoodToBuyThief);
+            player.removeResource(new Wheat(), nbMinWheatToBuyThief);
             player.addResource(new Thief(), 1);
         }
     }
