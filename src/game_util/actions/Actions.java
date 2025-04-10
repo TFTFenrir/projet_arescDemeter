@@ -14,7 +14,7 @@ public interface Actions {
      * @param player the player who wants to do the action
      * @return true if the action is possible, false otherwise
      */
-    public boolean canBeExecuted(Board board, Player player);
+    public boolean canBeExecuted(Player player);
 
     /**
      * check if the player can do the action at a position given
@@ -23,7 +23,7 @@ public interface Actions {
      * @param pos the position where the action will be done
      * @return true if the action is possible, false otherwise
      */
-    public boolean canBeExecutedAt(Board board, Player player, Position pos);
+    public boolean canBeExecutedAt(Board board, Position pos);
     
     /**
      * do the action, what is build something on the board
