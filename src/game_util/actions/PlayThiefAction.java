@@ -20,12 +20,22 @@ public class PlayThiefAction implements Actions{
 
     /**
      * check if the action is possible
-     * @param board the board of the game
      * @param player the player who wants to do the action
-     * @param pos the position where the action will be done
-     * @return true if the action is possible, false otherwise
+     * @return true in all case, because we already have the thief so we can
+     * play the thief
      */
-    public boolean canBeExecuted(Board board, Player player, Position pos) {
+    public boolean canBeExecuted(Player player) {
+        return true;
+    }
+
+    /**
+     * check if the action is possible
+     * @param board the board of the game
+     * @param pos the position where the action will be done
+     * @param player the player who wants to do the action
+     * @return true in all case, because the action don't need a position to be done
+     */
+    public boolean canBeExecutedAt(Board board, Position pos, Player player) {
         return true;
     }
 
