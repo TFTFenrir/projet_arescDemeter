@@ -48,7 +48,7 @@ public class BuildArmyAction implements Actions {
      * @param player the player who wants to build the army
      * @return boolean if the army can be built
      */
-    public boolean canBeExecutedAt(Board board, Position pos) {
+    public boolean canBeExecutedAt(Board board, Position pos, Player player) {
         return (board.getTile(pos) instanceof Terrestrial) && board.getTile(pos).getOwner() == null;
     }
 

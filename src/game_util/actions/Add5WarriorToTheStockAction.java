@@ -53,9 +53,10 @@ public class Add5WarriorToTheStockAction implements Actions {
      * check if the action is possible
      * @param board the board of the game
      * @param pos the position where the action will be done
+     * @param player the player who wants to do the action
      * @return true in all case, because the action don't need a position to be done
      */
-    public boolean canBeExecutedAt(Board board, Position pos) {
+    public boolean canBeExecutedAt(Board board, Position pos, Player player) {
         return true;
     }
 

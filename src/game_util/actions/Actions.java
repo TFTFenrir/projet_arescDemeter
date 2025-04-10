@@ -7,10 +7,8 @@ import game_util.*;
  */
 public interface Actions {
 
-    
     /**
      * check if the player have the resources to do the action
-     * @param board the board of the game
      * @param player the player who wants to do the action
      * @return true if the action is possible, false otherwise
      */
@@ -19,11 +17,10 @@ public interface Actions {
     /**
      * check if the player can do the action at a position given
      * @param board the board of the game
-     * @param player the player who wants to do the action
      * @param pos the position where the action will be done
      * @return true if the action is possible, false otherwise
      */
-    public boolean canBeExecutedAt(Board board, Position pos);
+    public boolean canBeExecutedAt(Board board, Position pos, Player player);
     
     /**
      * do the action, what is build something on the board
@@ -35,6 +32,7 @@ public interface Actions {
 
     /**
      * display the action
+     * @return the action
      */
     public String toString();
 }

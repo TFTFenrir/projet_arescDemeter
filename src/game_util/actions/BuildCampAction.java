@@ -12,13 +12,11 @@ import java.util.Map;
 public class BuildCampAction implements Actions {
 
     /**
-     * verify if the player can build a camp at a specific position
-     * @param board the board of the game
-     * @param pos the position where the player wants to build the camp
+     * verify if the player can build a camp with his resources
      * @param player the player who wants to build the camp
-     * @return boolean if the camp can be built
+     * @return boolean if the camp can be built with the resources of the player
      */
-    public boolean canBeExecuted(Board board, Player player, Position pos) {
+    public boolean canBeExecuted(Player player) {
         Map<Resource, Integer> resources = player.getAllResources();
         Map<Building, Integer> batiments = player.getAllBuildings();
         boolean hasArmy = false;
@@ -33,16 +31,24 @@ public class BuildCampAction implements Actions {
 
         for (Map.Entry<Resource, Integer> entry : resources.entrySet()) {
             if (entry.getKey() instanceof Wood) {
-                hasEnoughWood = entry.getValue() >= nbMinToBuildCampWood;
+                hasEnoughWood = entry.getValue() >= Camp.nbMinToBuildCampWood;
             }
             if (entry.getKey() instanceof Ore) {
-                hasEnoughOre = entry.getValue() >= nbMinToBuildCampOre;
+                hasEnoughOre = entry.getValue() >= Camp.nbMinToBuildCampOre;
             }
         }
 
-        boolean canBuildAtPosition = board.getTile(pos).getBuilding() instanceof Army && board.getTile(pos).getOwner().getName().equals(player.getName());
+        return hasEnoughOre && hasEnoughWood && hasArmy;
+    }
 
-        return hasEnoughOre && hasEnoughWood && hasArmy && canBuildAtPosition;
+    /**
+     * check if the player can do the action at a position given
+     * @param board the board of the game
+     * @param pos the position where the action will be done
+     * @return true if the action is possible, false otherwise
+     */
+    public boolean canBeExecutedAt(Board board, Position pos, Player player) {
+        return board.getTile(pos).getBuilding() instanceof Army && board.getTile(pos).getOwner().getName().equals(player.getName());
     }
 
     /**
@@ -53,10 +59,12 @@ public class BuildCampAction implements Actions {
      */
     public void execute(Board board, Player player, Position pos) {
         Camp camp = new Camp();
-        if (canBeExecuted(board, player, pos)) {
+        if (canBeExecuted(player) && canBeExecutedAt(board, pos, player)) {
             player.removeResource(new Wood(), Camp.nbMinToBuildCampWood);
             player.removeResource(new Ore(), Camp.nbMinToBuildCampOre);
             board.setTileBuilding(pos, camp);
+            player.addBuilding(camp, 1);
+            player.removeBuilding(army, 1);
             System.out.println(player.getName() + " a amélioré son armée en camp à la position " + pos);
         } else {
             System.out.println("Impossible d'améliorer l'armée en camp à la position " + pos);
