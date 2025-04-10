@@ -16,7 +16,7 @@ public class TradeWithoutPortAction implements Actions {
      * @return true if the action is possible, false otherwise
      */
     public boolean canBeExecuted(Player player) {
-        return player.canPlayerTrade();
+        return player.canPlayerTradeWithoutPort();
     }
 
     /**
@@ -38,14 +38,16 @@ public class TradeWithoutPortAction implements Actions {
      */
     public void execute(Board board, Player player, Position pos) {
         // A vérifier
-        try (Scanner scanner = new Scanner(System.in)) {
-            System.out.println("Entrez le nom de la ressource que vous voulez échanger (quantité >= 3) : ");
-            String resourceToTrade = scanner.nextLine().trim();
-
-            System.out.println("Entrez le nom de la ressource que vous voulez recevoir : ");
-            String resourceToReceive = scanner.nextLine().trim();
-
-            player.exchangeRessources(resourceToTrade, resourceToReceive);
+        if (canBeExecuted(player) && canBeExecutedAt(board, pos, player)) {  
+            try (Scanner scanner = new Scanner(System.in)) {
+                System.out.println("Entrez le nom de la ressource que vous voulez échanger (quantité >= 3) : ");
+                String resourceToTrade = scanner.nextLine().trim();
+                
+                System.out.println("Entrez le nom de la ressource que vous voulez recevoir : ");
+                String resourceToReceive = scanner.nextLine().trim();
+                
+                player.exchangeRessources(resourceToTrade, resourceToReceive);
+            }
         }
     }
 

@@ -1,6 +1,9 @@
 package game_util.actions;
 import game_util.building.*;
 import game_util.resource.Warrior;
+
+import java.util.Scanner;
+
 import game_util.Board;
 import game_util.Player;
 import game_util.Position;
@@ -11,15 +14,23 @@ import game_util.Position;
 public class TradeWithPortAction implements Actions {
 
     /**
-     * check if the player can Trade with with port
-     * @param board the board of the game
+     * check if the action is possible
      * @param player the player who wants to do the action
-     * @param pos the position where the action will be done
      * @return true if the action is possible, false otherwise
      */
-    public boolean canBeExecuted(Board board, Player player, Position pos) {
-        
-        return ;
+    public boolean canBeExecuted(Player player) {
+        return player.canPlayerTradeWithPort();
+    }
+
+    /**
+     * check if the action is possible
+     * @param board the board of the game
+     * @param pos the position where the action will be done
+     * @param player the player who wants to do the action
+     * @return true in all case, because the action don't need a position to be done
+     */
+    public boolean canBeExecutedAt(Board board, Position pos, Player player) {
+        return true;
     }
 
     /**
@@ -29,12 +40,17 @@ public class TradeWithPortAction implements Actions {
      * @return true if the army is built, else false
      */   
     public void execute(Board board, Player player, Position pos) {
-        if (canBeExecuted(board, player, pos)) {
-            ((Army)board.getTile(pos).getBuilding()).addWarrior(1);
-            player.removeResource(new Warrior(),1);     
-            System.out.println( "Le soldat a bien été ajouter");
-        } else {
-            System.out.println("Impossible de mettre un guerrier dans une armée ou dans un camp à la position " + pos);
+        // A vérifier
+        if (canBeExecuted(player) && canBeExecutedAt(board, pos, player)) {  
+            try (Scanner scanner = new Scanner(System.in)) {
+                System.out.println("Entrez le nom de la ressource que vous voulez échanger (quantité >= 3) : ");
+                String resourceToTrade = scanner.nextLine().trim();
+                
+                System.out.println("Entrez le nom de la ressource que vous voulez recevoir : ");
+                String resourceToReceive = scanner.nextLine().trim();
+                
+                player.exchangeRessources(resourceToTrade, resourceToReceive);
+            }
         }
     }
 
@@ -42,7 +58,7 @@ public class TradeWithPortAction implements Actions {
      * display the action
      */
     public String toString() {
-        return ("3. Mettre un guerrier dans une armée ou dans un camp");
+        return ("Échanger avec un port");
     }
 
 }
