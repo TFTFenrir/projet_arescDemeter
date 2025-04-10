@@ -19,7 +19,7 @@ public class BuildFarmAction implements Actions {
      * @param player the player who wants to build the farm
      * @return boolean if the farm can be built
      */
-    public boolean canBeExecuted(Board board, Player player, Position pos) {
+    public boolean canBeExecuted(Player player) {
         Map<Resource, Integer> resources = player.getAllResources();
         boolean hasEnoughOre = false;
         boolean hasEnoughWood = false;
@@ -31,8 +31,18 @@ public class BuildFarmAction implements Actions {
                 hasEnoughWood = entry.getValue() >= nbMinWoodToBuildFarm;
             }
         }
-        boolean canBuildAtPosition = (!(board.getTile(pos) instanceof Sea) && board.getTile(pos).getOwner() == null);
-        return hasEnoughOre && hasEnoughWood && canBuildAtPosition;
+        return hasEnoughOre && hasEnoughWood;
+    }
+
+    /**
+     * check if the player can do the action at a position given
+     * @param board the board of the game
+     * @param pos the position where the action will be done
+     * @param player the player who wants to do the action
+     * @return true if the action is possible, false otherwise
+     */
+    public boolean canBeExecutedAt(Board board, Position pos, Player player) {
+        return (!(board.getTile(pos) instanceof Sea) && board.getTile(pos).getOwner() == null);
     }
 
     /**
@@ -42,7 +52,7 @@ public class BuildFarmAction implements Actions {
      */
     public void execute(Board board, Player player, Position pos) {
         Farm farm = new Farm();
-        if (canBeExecuted(board, player, pos)) {
+        if (canBeExecuted(player) && canBeExecutedAt(board, pos, player)) {
             player.removeResource(new Ore() , 1);
             player.removeResource(new Ore(), 1);
             board.setTileOwner(pos, player);
@@ -58,6 +68,6 @@ public class BuildFarmAction implements Actions {
      * display the action
      */
     public String toString() {
-        return ("1. Construire une ferme (1 bois, 1 minerai)");
+        return ("Construire une ferme (1 bois, 1 minerai)");
     }
 }
