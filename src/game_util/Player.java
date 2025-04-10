@@ -20,6 +20,7 @@ public class Player{
     /**
      * attribute of the class Player
      */
+    private int nbMinRessourcesToTradeWithoutAPort = 3;
     protected String name;
     protected int score;
     protected Map<Resource, Integer> allResources;
@@ -170,7 +171,7 @@ public class Player{
      */
     public boolean canPlayerTrade(){
         for (Map.Entry<Resource, Integer> entry : this.allResources.entrySet()){
-            if (entry.getValue() > 3 ){
+            if (entry.getValue() > nbMinRessourcesToTradeWithoutAPort){
                 return true; // Return True if one of the resources can be trade
             }
         }

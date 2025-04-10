@@ -37,6 +37,7 @@ public class PutWarriorInArmyOrInACampAction implements Actions {
 
     /**
      * Add a warrior
+     * @param board the board of the game
      * @param player the player who want to build the army
      * @param pos the position of the army
      * @return true if the army is built, else false
