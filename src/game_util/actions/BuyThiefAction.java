@@ -70,7 +70,7 @@ public class BuyThiefAction implements Actions{
      * @param pos the position where the action will be done
      */
     public void execute(Board board, Player player, Position pos) {
-        if (canBuyThief(player)){
+        if (canBeExecuted(player) && canBeExecutedAt(board, pos, player)) {
             player.removeResource(new Ore(), nbMinOreToBuyThief);
             player.removeResource(new Wood(), nbMinWoodToBuyThief);
             player.removeResource(new Wheat(), nbMinWheatToBuyThief);

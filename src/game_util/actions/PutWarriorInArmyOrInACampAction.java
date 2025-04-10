@@ -11,14 +11,28 @@ import game_util.Position;
 public class PutWarriorInArmyOrInACampAction implements Actions {
 
     /**
+     * attributes of the class
+     */
+    private static final int nbMinWarriorToHaveForAdding = 1;
+
+    /**
      * check if the player can put a warrior in the camp/army at a position given
-     * @param board the board of the game
      * @param player the player who wants to do the action
-     * @param pos the position where the action will be done
      * @return true if the action is possible, false otherwise
      */
-    public boolean canBeExecuted(Board board, Player player, Position pos) {
-        return (((Army)board.getTile(pos).getBuilding()).notMaxWarrior() || player.getWarriorCount() > 0);
+    public boolean canBeExecuted(Player player) {
+        return player.getWarriorCount() >= nbMinWarriorToHaveForAdding;
+    }
+
+    /**
+     * check if the action is possible
+     * @param board the board of the game
+     * @param pos the position where the action will be done
+     * @param player the player who wants to do the action
+     * @return true in all case, because the action don't need a position to be done
+     */
+    public boolean canBeExecutedAt(Board board, Position pos, Player player) {
+        return ((Army)board.getTile(pos).getBuilding()).notMaxWarrior();
     }
 
     /**
@@ -28,7 +42,7 @@ public class PutWarriorInArmyOrInACampAction implements Actions {
      * @return true if the army is built, else false
      */   
     public void execute(Board board, Player player, Position pos) {
-        if (canBeExecuted(board, player, pos)) {
+        if (canBeExecuted(player) && canBeExecutedAt(board, pos, player)) {
             ((Army)board.getTile(pos).getBuilding()).addWarrior(1);
             player.removeResource(new Warrior(),1);     
             System.out.println( "Le soldat a bien été ajouter");
@@ -41,7 +55,7 @@ public class PutWarriorInArmyOrInACampAction implements Actions {
      * display the action
      */
     public String toString() {
-        return ("7. Mettre un guerrier dans une armée ou dans un camp");
+        return ("Mettre un guerrier dans une armée ou dans un camp");
     }
 
 }

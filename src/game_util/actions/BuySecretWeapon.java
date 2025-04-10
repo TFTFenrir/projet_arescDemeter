@@ -48,7 +48,7 @@ public class BuySecretWeapon implements Actions {
      * @param pos the position where the action will be done
      */
     public void execute(Board board, Player player, Position pos) {
-        if (canBeExecuted(board, player, pos)) {
+        if (canBeExecuted(player) && canBeExecutedAt(board, pos, player)) {
             player.removeResource(new Ore(), nbMinOreToBuySecretWeapon);
             player.removeResource(new Wood(), nbMinWoodToBuySecretWeapon);
             player.removeResource(new Wheat(), nbMinWheatToBuySecretWeapon);
