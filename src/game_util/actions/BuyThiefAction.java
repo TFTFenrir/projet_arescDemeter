@@ -45,7 +45,7 @@ public class BuyThiefAction implements Actions{
         }
         return false;
     }
-
+    
     /**
      * buy a secret weapon
      * @param board the board of the game
@@ -65,7 +65,7 @@ public class BuyThiefAction implements Actions{
      * display the action
      */
     public String toString() {
-        return "Acheter un voleur (1 ore, 1 bois, 1  wheat)";
+        return ("Acheter un voleur (1 ore, 1 bois, 1  wheat)");
     }
     
 }

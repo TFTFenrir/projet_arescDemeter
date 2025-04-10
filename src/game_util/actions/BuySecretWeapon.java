@@ -13,23 +13,32 @@ public class BuySecretWeapon implements Actions {
     /**
      * attributes of the class
      */
-    private static final int REQUIRED_ORE = 5;
-    private static final int REQUIRED_WOOD = 3;
-    private static final int REQUIRED_WHEAT = 2;
+    private static final int nbMinOreToBuySecretWeapon = 5;
+    private static final int nbMinWoodToBuySecretWeapon = 3;
+    private static final int nbMinWheatToBuySecretWeapon = 2;
+
+    /**
+     * check if the action is possible
+     * @param player the player who wants to do the action
+     * @return true if the action is possible, false otherwise
+     */
+    public boolean canBeExecuted(Player player) {
+        Map<Resource, Integer> resources = player.getAllResources();
+        boolean hasEnoughOre = resources.getOrDefault(new Ore(), 0) >= nbMinOreToBuySecretWeapon;
+        boolean hasEnoughWood = resources.getOrDefault(new Wood(), 0) >= nbMinWoodToBuySecretWeapon;
+        boolean hasEnoughWheat = resources.getOrDefault(new Wheat(), 0) >= nbMinWheatToBuySecretWeapon;
+        return hasEnoughOre && hasEnoughWood && hasEnoughWheat;
+    }
 
     /**
      * check if the action is possible
      * @param board the board of the game
-     * @param player the player who wants to do the action
      * @param pos the position where the action will be done
-     * @return true if the action is possible, false otherwise
+     * @param player the player who wants to do the action
+     * @return true in all case, because the action don't need a position to be done
      */
-    public boolean canBeExecuted(Board board, Player player, Position pos) {
-        Map<Resource, Integer> resources = player.getAllResources();
-        boolean hasEnoughOre = resources.getOrDefault(new Ore(), 0) >= REQUIRED_ORE;
-        boolean hasEnoughWood = resources.getOrDefault(new Wood(), 0) >= REQUIRED_WOOD;
-        boolean hasEnoughWheat = resources.getOrDefault(new Wheat(), 0) >= REQUIRED_WHEAT;
-        return hasEnoughOre && hasEnoughWood && hasEnoughWheat;
+    public boolean canBeExecutedAt(Board board, Position pos, Player player) {
+        return true;
     }
 
     /**
@@ -40,9 +49,9 @@ public class BuySecretWeapon implements Actions {
      */
     public void execute(Board board, Player player, Position pos) {
         if (canBeExecuted(board, player, pos)) {
-            player.removeResource(new Ore(), REQUIRED_ORE);
-            player.removeResource(new Wood(), REQUIRED_WOOD);
-            player.removeResource(new Wheat(), REQUIRED_WHEAT);
+            player.removeResource(new Ore(), nbMinOreToBuySecretWeapon);
+            player.removeResource(new Wood(), nbMinWoodToBuySecretWeapon);
+            player.removeResource(new Wheat(), nbMinWheatToBuySecretWeapon);
             player.addResource(new SecretWeapon(), 1);
             System.out.println(player.getName() + " a acheté une arme secrète !");
         } else {
@@ -54,6 +63,6 @@ public class BuySecretWeapon implements Actions {
      * display the action
      */
     public String toString() {
-        return "Acheter une arme secrète (5 minerais, 3 bois, 2 blé)";
+        return ("Acheter une arme secrète (5 minerais, 3 bois, 2 blé)");
     }
 }
