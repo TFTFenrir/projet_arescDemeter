@@ -12,14 +12,28 @@ public class BuildPortAction implements Actions {
 
     /**
      * check if the action is possible
-     * @param board the board of the game
      * @param player the player who wants to do the action
-     * @param pos the position where the action will be done
      * @return true if the action is possible, false otherwise
      */
-    public boolean canBeExecuted(Board board, Player player, Position pos) {
+    public boolean canBeExecuted(Player player) {
         Port port = new Port();
-        return port.canBuildPortOnIsland(board, player) && port.canBuildPortWithResources(player) && port.isAquaticTileNextTo(board, pos) && port.canBuildAt(board, pos);
+        return port.canBuild(player);
+    }
+
+    /**
+     * check if the player can do the action at a position given
+     * @param board the board of the game
+     * @param pos the position where the action will be done
+     * @param player the player who wants to do the action
+     * @return true if the action is possible, false otherwise
+     */
+    public boolean canBeExecutedAt(Board board, Position pos, Player player) {
+        Port port = new Port();
+        return port.canBuildAt(board, pos) 
+            && port.isAquaticTileNextTo(board, pos) 
+            && port.canBuildPortOnIsland(board, player)
+            // vérifier si la méthode hasPort n'est pas obsolète
+            // étant donner que le player a une liste de batiment
     }
 
     /**
@@ -30,7 +44,7 @@ public class BuildPortAction implements Actions {
      */
     public void execute(Board board, Player player, Position pos) {
         Port port = new Port();
-        if (canBeExecuted(board, player, pos)) {
+        if (canBeExecuted(player) && canBeExecutedAt(board, pos, player)) {
             player.removeResource(new Sheep(), 1);
             player.removeResource(new Wood(), 2);
             board.setTileOwner(pos, player);
@@ -46,7 +60,7 @@ public class BuildPortAction implements Actions {
      * display the action
      */
     public String toString() {
-        return ("2. Construire un port (1 bois, 2 moutons)");
+        return ("Construire un port (1 bois, 2 moutons)");
     }
 }
 
