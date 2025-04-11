@@ -4,12 +4,12 @@ import java.util.Map;
 
 import game_util.Board;
 import game_util.Player;
+import game_util.Position;
 import game_util.resource.Ore;
 import game_util.resource.Resource;
 import game_util.resource.Sheep;
 import game_util.resource.Warrior;
 import game_util.resource.Wheat;
-import game_util.resource.Wood;
 
 /**
  * class to represent the action of adding 5 warriors to the stock

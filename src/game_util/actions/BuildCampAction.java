@@ -2,7 +2,6 @@ package game_util.actions;
 
 import game_util.*;
 import game_util.building.*;
-import static game_util.building.Camp.*;
 import game_util.resource.*;
 import java.util.Map;
 
@@ -60,6 +59,7 @@ public class BuildCampAction implements Actions {
      */
     public void execute(Board board, Player player, Position pos) {
         Camp camp = new Camp();
+        Army army = new Army();
         if (canBeExecuted(player) && canBeExecutedAt(board, pos, player)) {
             player.removeResource(new Wood(), Camp.nbMinToBuildCampWood);
             player.removeResource(new Ore(), Camp.nbMinToBuildCampOre);

@@ -2,12 +2,12 @@ package game_util.actions;
 
 import java.util.Map;
 
+import game.Demeter;
 import game_util.Board;
 import game_util.Player;
 import game_util.Position;
 import game_util.resource.Ore;
 import game_util.resource.Resource;
-import game_util.resource.SecretWeapon;
 import game_util.resource.Thief;
 import game_util.resource.Wheat;
 import game_util.resource.Wood;
@@ -31,7 +31,7 @@ public class BuyThiefAction implements Actions{
      * @return true if the action is possible, false otherwise
      */
     public boolean canBeExecuted(Player player) {
-        if (board.nbThiefs > 0){
+        if (board.getNbThief > 0){
             Map<Resource, Integer> resources = player.getAllResources();
             boolean hasEnoughOre = false;
             boolean hasEnoughWood = false;

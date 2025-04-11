@@ -2,7 +2,6 @@ package game_util.actions;
 
 import game_util.*;
 import game_util.building.*;
-import static game_util.building.Army.*;
 import game_util.resource.*;
 import game_util.tile.terrestre.Terrestrial;
 import java.util.*;
@@ -19,10 +18,10 @@ public class BuildArmyAction implements Actions {
      */
     public boolean canBeExecuted(Player player) {
         Map<Resource, Integer> resources = player.getAllResources();
-        boolean hasEnoughOre = false;
         boolean hasEnoughWheat = false;
         boolean hasEnoughWood = false;
         boolean hasEnoughSheep = false;
+        boolean hasEnoughWarrior = false;
 
         for (Map.Entry<Resource, Integer> entry : resources.entrySet()) {
             if (entry.getKey() instanceof Warrior) {
@@ -60,7 +59,7 @@ public class BuildArmyAction implements Actions {
      */
     public void execute(Board board, Player player, Position pos) {
         Army army = new Army();
-        if (canBeExecuted(player) && canBeExecutedAt(board, pos)) {
+        if (canBeExecuted(player) && canBeExecutedAt(board, pos, player)) {
             // Remove the resources from the player
             player.removeResource(new Wood(), Army.nbMinToBuildArmyWood);
             player.removeResource(new Wheat(), Army.nbMinToBuildArmyWheat);

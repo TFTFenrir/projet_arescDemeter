@@ -1,12 +1,6 @@
- package game_util.building;
-
-import java.util.Map;
+package game_util.building;
 
 import game_util.*;
-import game_util.resource.Ore;
-import game_util.resource.Resource;
-import game_util.resource.Wheat;
-import game_util.resource.Wood;
 
 /**
  * class to represent a tile in the game

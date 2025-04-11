@@ -34,6 +34,15 @@ public class Demeter extends Game {
     }
 
     /**
+     * give us the number of thief
+     * @return the number of thief  
+     */
+    public int getNbThief(){
+        return this.nbThiefs;
+    }
+
+
+    /**
      * Build a farm on the board
      * @param player the player who wants to build the farm
      * @param pos the position where the player wants to build the farm

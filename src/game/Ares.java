@@ -1,8 +1,7 @@
-8package game;
+package game;
 
 import game_util.*;
 import game_util.actions.Actions;
-import game_util.actions.BuildArmyAction;
 import game_util.resource.Resource;
 import game_util.resource.SecretWeapon;
 import game_util.resource.Ore;

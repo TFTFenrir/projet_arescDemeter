@@ -1,6 +1,4 @@
 package game_util.actions;
-import game_util.building.*;
-import game_util.resource.Warrior;
 
 import java.util.Scanner;
 

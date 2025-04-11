@@ -2,6 +2,7 @@ package game_util.actions;
 
 import game_util.Board;
 import game_util.Player;
+import game_util.Position;
 
 /**
  * class to represent the action of attacking a neighbor
@@ -14,8 +15,8 @@ public class AttackANeighborAction implements Actions {
      * @return true if the action is possible, false otherwise
      */
     public boolean canBeExecuted(Player player) {
-        // Check if the action is possible
         //TODO
+        
     } 
 
     /**
@@ -23,10 +24,9 @@ public class AttackANeighborAction implements Actions {
      * @param board the board of the game
      * @param pos the position where the action will be done
      * @param player the player who wants to do the action
-     * @return true if the action is possible, false otherwise
+     * @return true in all case because the action don't need a position to be executed
      */
     public boolean canBeExecutedAt(Board board, Position pos, Player player) {
-        // Check if the action is possible at a given position
         //TODO
     }
     
@@ -37,7 +37,6 @@ public class AttackANeighborAction implements Actions {
      * @param pos the position where the action will be done
      */
     public void execute(Board board, Player player, Position pos) {
-        // Execute the action
         //TODO
     }
 
