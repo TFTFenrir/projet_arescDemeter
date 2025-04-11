@@ -8,7 +8,7 @@ import game_util.resource.*;
 /**
  * action buy a secret weapon
  */
-public class BuySecretWeapon implements Actions {
+public class BuySecretWeaponAction implements Actions {
 
     /**
      * attributes of the class

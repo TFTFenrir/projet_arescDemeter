@@ -15,11 +15,22 @@ import java.util.*;
  */
 public class Ares extends Game {
 
+    /**
+     * attribute of the class
+     */
     protected Board board;
     protected int nbPlayers;
     protected Player[] players;
     protected String objective;
-    protected Actions[][] actions ; // Mettre le nombre d'action possibles
+    protected Actions[][] actions; // Mettre le nombre d'action possibles
+    // BuildArmyAction
+    // BuildCampAction
+    // BuildPortAction
+    // PutWarriorInArmyOrInACampAction
+    // Add5WarriorsInArmyOrInACampAction
+    // AttackANeighborAction
+    // BuySecretWeaponAction
+    // TradeWithoutPortAction
 
 
     /** 
