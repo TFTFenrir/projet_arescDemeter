@@ -480,4 +480,26 @@ public class Board{
         return count;
     }
 
+        /**
+     * get the list of neighbors of a tile at a specific position
+     * @param pos the position of the tile
+     * @return the list of neighbors of a tile at a specific position
+     */
+    public List<Position> getNeighborsWithinRange(Position pos, int range) {
+        List<Position> neighbors = new ArrayList<>();
+        for (int i = -range; i <= range; i++) {
+            for (int j = -range; j <= range; j++) {
+                if (i == 0 && j == 0) {
+                    continue;
+                }
+                Position neighbor = new Position(pos.getX() + i, pos.getY() + j);
+                if (this.isValidPositionOfTile(neighbor)) {
+                    neighbors.add(neighbor);
+                }
+            }
+        }
+        return neighbors;
+    }
+
+
 }

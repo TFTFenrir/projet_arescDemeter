@@ -235,16 +235,22 @@ public class Ares extends Game {
     * @param board the board of the game
     * @return the number of dices to throw
     */
-    public int numberofDicesThrows(Player player, Position pos, Board board){
+    public int numberofDicesThrows(Player player, Position pos, Board board) {
         int nbWarriors = 0;
-        if (board.getTile(pos).getBuilding() instanceof Camp){
+        if (board.getTile(pos).getBuilding() instanceof Camp) {
             Camp camp = (Camp) board.getTile(pos).getBuilding();
             nbWarriors = camp.getNbWarrior();
-            return nbWarriors;
-        } else if (board.getTile(pos).getBuilding() instanceof Army){
+        } else if (board.getTile(pos).getBuilding() instanceof Army) {
             Army army = (Army) board.getTile(pos).getBuilding();
             nbWarriors = army.getNbWarrior();
-            return nbWarriors;
+        }
+
+        if (nbWarriors >= 1 && nbWarriors <= 3) {
+            return 1;
+        } else if (nbWarriors >= 4 && nbWarriors <= 7) {
+            return 2;
+        } else if (nbWarriors > 7) {
+            return 3;
         }
         return 0;
     }
