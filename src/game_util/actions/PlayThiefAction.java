@@ -5,10 +5,8 @@ import java.util.Map;
 import game_util.Board;
 import game_util.Player;
 import game_util.Position;
-import game_util.building.Port;
 import game_util.resource.Ore;
 import game_util.resource.Resource;
-import game_util.resource.Sheep;
 import game_util.resource.Thief;
 import game_util.resource.Wheat;
 import game_util.resource.Wood;
@@ -69,7 +67,7 @@ public class PlayThiefAction implements Actions{
         }
         int stolenCount = 0;
         if (player != null && resource != null) {
-            for (Player otherPlayer : board.players) {
+            for (Player otherPlayer : board.getPlayers()) {
                 if (!otherPlayer.equals(player)) {
                     Map<Resource, Integer> resources = otherPlayer.getAllResources();
                     boolean hasEnoughResource = false;

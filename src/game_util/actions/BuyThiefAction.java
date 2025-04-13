@@ -31,7 +31,7 @@ public class BuyThiefAction implements Actions{
      * @return true if the action is possible, false otherwise
      */
     public boolean canBeExecuted(Player player) {
-        if (board.getNbThief > 0){
+        if (this.getNbThiefs > 0){
             Map<Resource, Integer> resources = player.getAllResources();
             boolean hasEnoughOre = false;
             boolean hasEnoughWood = false;

@@ -37,7 +37,7 @@ public class Demeter extends Game {
      * give us the number of thief
      * @return the number of thief  
      */
-    public int getNbThief(){
+    public int getNbThiefs(){
         return this.nbThiefs;
     }
 

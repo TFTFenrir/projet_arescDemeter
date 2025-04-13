@@ -501,5 +501,21 @@ public class Board{
         return neighbors;
     }
 
+    /**
+     * Get the list of players in the game
+     * @return the list of players in the game
+     */
+    public List<Player> getPlayers() {
+        Set<Player> players = new HashSet<>();
+        for (int i = 0; i < this.size; i++) {
+            for (int j = 0; j < this.size; j++) {
+                Player owner = this.board[i][j].getOwner();
+                if (owner != null) {
+                    players.add(owner);
+                }
+            }
+        }
+        return new ArrayList<>(players);
+    }
 
 }

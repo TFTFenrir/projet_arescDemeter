@@ -29,6 +29,7 @@ public class AresMain {
             int nbPlayers = sc.nextInt();
             sc.nextLine();
             Ares game = new Ares(size, nbPlayers);
+            Board board = new Board(size);
             //Position pos2 = board.getIslands().get(0).get(1);
 
             /* Ajout des ressources */
