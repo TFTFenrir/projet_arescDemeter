@@ -5,9 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import game_util.*;
 import game_util.resource.*;
-
 import java.io.*;
-import javax.security.auth.login.CredentialException;
 
 public class Add5WarriorToTheStockActionTest {
 
