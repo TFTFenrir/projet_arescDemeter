@@ -61,7 +61,7 @@ public class AttackANeighborAction implements Actions {
      * @param pos the position where the action will be done
      */
     public void execute(Board board, Player player, Position pos) {
-        if (canBeExecutedAt(board, pos, player)) {
+        if (canBeExecuted(player) && canBeExecutedAt(board, pos, player)) {
             Army attackingArmy = (Army) board.getTile(pos).getBuilding();
             int attackingWarriors = attackingArmy.getNbWarrior();
 

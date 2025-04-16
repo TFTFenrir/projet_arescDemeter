@@ -66,7 +66,7 @@ public class Add5WarriorToTheStockAction implements Actions {
      * @param pos the position where the action will be done
      */
     public void execute(Board board, Player player, Position pos) {
-        if (canBeExecuted(player)) {
+        if (canBeExecuted(player) && canBeExecutedAt(board, pos, player)) {
             player.removeResource(new Ore(), nbMinToAdd5WarriorOre);
             player.removeResource(new Wheat(), nbMinToAdd5WarriorWheat);
             player.removeResource(new Sheep(), nbMinToAdd5WarriorSheep);

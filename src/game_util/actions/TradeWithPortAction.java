@@ -1,10 +1,12 @@
 package game_util.actions;
 
+import java.util.Map;
 import java.util.Scanner;
 
 import game_util.Board;
 import game_util.Player;
 import game_util.Position;
+import game_util.resource.Resource;
 
 /**
  * class to represent the action of trade resources with a port
@@ -12,13 +14,18 @@ import game_util.Position;
 public class TradeWithPortAction implements Actions {
 
     /**
+     * attributes of the class
+     */
+    private int nbMinRessourcesToTradeWithAPort = 2;
+
+    /**
      * check if the action is possible
      * @param player the player who wants to do the action
      * @return true if the action is possible, false otherwise
      */
     public boolean canBeExecuted(Player player) {
-        for (Map.Entry<Resource, Integer> entry : player.allResources.entrySet()){
-            if (entry.getValue() > nbMinRessourcesToTradeWithoutAPort){
+        for (Map.Entry<Resource, Integer> entry : player.getAllResources().entrySet()){
+            if (entry.getValue() > nbMinRessourcesToTradeWithAPort){
                 return true; // Return True if one of the resources can be trade
             }
         }
