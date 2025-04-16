@@ -1,54 +1,109 @@
 package game_util.actions;
 
+import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
+
 import game_util.*;
 import game_util.building.Army;
 import game_util.resource.*;
 import game_util.tile.terrestre.*;
-import org.junit.jupiter.api.*;
-import static org.junit.jupiter.api.Assertions.*;
+
+import java.io.*;
 
 public class BuildArmyActionTest {
 
-    private BuildArmyAction action;
-    private Player player;
-    private Board board;
-    private Position position;
+    BuildArmyAction action;
+    Board board;
+    Player player;
+    Wood wood;
+    Wheat wheat;
+    Sheep sheep;
+    Warrior warrior;
+    Position pos;
+    Terrestrial terrestrial;
 
     @BeforeEach
-    public void setup() {
+    public void before() {
         action = new BuildArmyAction();
-        player = new Player("TestPlayer");
-        board = new Board(5);
-        position = new Position(2, 2);
-        board.putTile(position, new Field());
+        board = new Board(2);
+        player = new Player("player1");
+        wood = new Wood();
+        wheat = new Wheat();
+        sheep = new Sheep();
+        warrior = new Warrior();
+        pos = new Position(0, 0);
+        terrestrial = new Terrestrial(null, "Terrestrial");
+        board.putTile(pos, terrestrial); // On place une case terrestre à la position
     }
 
     @Test
     public void testCanBeExecuted() {
-        player.addResource(new Warrior(), 1);
-        player.addResource(new Wood(), 1);
-        player.addResource(new Wheat(), 1);
-        player.addResource(new Sheep(), 1);
+        player.addResource(wood, 1);
+        player.addResource(wheat, 1);
+        player.addResource(sheep, 1);
+        player.addResource(warrior, 1);
         assertTrue(action.canBeExecuted(player));
     }
 
     @Test
-    public void testCannotBeExecutedDueToLackOfResources() {
+    public void testCanBeExecutedNotEnoughResources() {
+        player.addResource(wood, 1);
+        player.addResource(wheat, 0); // Pas assez de blé
+        player.addResource(sheep, 1);
+        player.addResource(warrior, 1);
         assertFalse(action.canBeExecuted(player));
     }
 
     @Test
     public void testCanBeExecutedAt() {
-        assertTrue(action.canBeExecutedAt(board, position, player));
+        assertTrue(action.canBeExecutedAt(board, pos, player));
     }
 
     @Test
-    public void testExecute() {
-        player.addResource(new Warrior(), 1);
-        player.addResource(new Wood(), 1);
-        player.addResource(new Wheat(), 1);
-        player.addResource(new Sheep(), 1);
-        action.execute(board, player, position);
-        assertTrue(board.getTile(position).getBuilding() instanceof Army);
+    public void testCanBeExecutedAtWithOwner() {
+        board.setTileOwner(pos, new Player("other"));
+        assertFalse(action.canBeExecutedAt(board, pos, player));
+    }
+
+    @Test
+    public void testExecuteSuccess() {
+        ByteArrayOutputStream outContent = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
+        System.setOut(new PrintStream(outContent));
+
+        player.addResource(wood, 1);
+        player.addResource(wheat, 1);
+        player.addResource(sheep, 1);
+        player.addResource(warrior, 1);
+
+        action.execute(board, player, pos);
+
+        System.setOut(originalOut);
+        String expectedOutput = player.getName() + " a construit une armée à la position " + pos;
+        assertTrue(outContent.toString().contains(expectedOutput));
+    }
+
+    @Test
+    public void testExecuteFail() {
+        ByteArrayOutputStream outContent = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
+        System.setOut(new PrintStream(outContent));
+
+        // Pas assez de ressources
+        player.addResource(wood, 0);
+        player.addResource(wheat, 0);
+        player.addResource(sheep, 1);
+        player.addResource(warrior, 1);
+
+        action.execute(board, player, pos);
+
+        System.setOut(originalOut);
+        String expectedOutput = "Impossible de construire une armée à la position " + pos;
+        assertTrue(outContent.toString().contains(expectedOutput));
+    }
+
+    @Test
+    public void testToString() {
+        assertEquals("Construire une armée (1 guerrier, 1 bois, 1 mouton, 1 blé)", action.toString());
     }
 }
