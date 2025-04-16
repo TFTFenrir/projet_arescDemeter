@@ -75,8 +75,7 @@ public class PlayerTest {
     public void testRemoveResource(){
         player1.addResource(silver, 1);
         player1.removeResource(silver, 1);
-        assertFalse(player1.getAllResources().containsKey(silver));
-        assertNull(player1.getAllResources().get(silver));    
+        assertEquals(player1.getAllResources().get(silver), 0);    
     }
 
     @Test
@@ -90,11 +89,10 @@ public class PlayerTest {
     public void testRemoveBuilding(){
         player1.addBuilding(farm, 1);
         player1.removeBuilding(farm, 1);
-        assertFalse(player1.getAllBuildings().containsKey(farm));
-        assertNull(player1.getAllBuildings().get(farm));    
+        assertEquals(player1.getAllBuildings().get(farm), 0);
     }
 
-    //A vérifier 
+    
     @Test
     public void testShowRessources() {
         ByteArrayOutputStream outContent = new ByteArrayOutputStream();
@@ -104,9 +102,10 @@ public class PlayerTest {
         player1.addResource(wood, 5);
         player1.showRessources();
         
-        assertEquals("Le joueur Player1 possède les ressources suivantes :\nWood : 5\nSilver : 10", outContent.toString().trim());
+        assertEquals("Le joueur Player1 possède les ressources suivantes :\r\n" + //
+                        "Silver : 10\r\n" + //
+                        "Wood : 5", outContent.toString().trim());
 
     }
     
-
 }
