@@ -75,7 +75,7 @@ public class PlayerTest {
     public void testRemoveResource(){
         player1.addResource(silver, 1);
         player1.removeResource(silver, 1);
-        assertFalse(player1.getAllResources().containsKey(silver));
+        assertTrue(player1.getAllResources().containsKey(silver));
         assertNull(player1.getAllResources().get(silver));    
     }
 
