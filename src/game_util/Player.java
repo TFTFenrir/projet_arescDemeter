@@ -173,7 +173,7 @@ public class Player{
      */
     public boolean canPlayerTradeWithPort(){
         for (Map.Entry<Resource, Integer> entry : this.allResources.entrySet()){
-            if (entry.getValue() > nbMinRessourcesToTradeWithoutAPort){
+            if (entry.getValue() > nbMinRessourcesToTradeWithAPort){
                 return true; // Return True if one of the resources can be trade
             }
         }
@@ -186,7 +186,7 @@ public class Player{
      */
     public boolean canPlayerTradeWithoutPort(){
         for (Map.Entry<Resource, Integer> entry : this.allResources.entrySet()){
-            if (entry.getValue() > nbMinRessourcesToTradeWithAPort){
+            if (entry.getValue() > nbMinRessourcesToTradeWithoutAPort){
                 return true; // Return True if one of the resources can be trade
             }
         }
