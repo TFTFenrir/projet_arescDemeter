@@ -10,6 +10,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class BuildPortActionTest {
 
+    //TODO
+
     @Test
     public void testCanBeExecuted() {
         BuildPortAction action = new BuildPortAction();
@@ -47,8 +49,8 @@ public class BuildPortActionTest {
         Position position4 = new Position(3, 2);
 
         board.putTile(position, new Field());
-        board.putTile(position2, new Field());
-        board.putTile(position3, new Field());
+        board.putTile(position2, new Sea());
+        board.putTile(position3, new Sea());
         board.putTile(position4, new Sea());
 
         assertTrue(action.canBeExecutedAt(board, position, player));
@@ -65,11 +67,12 @@ public class BuildPortActionTest {
         Position position4 = new Position(3, 2);
 
         board.putTile(position, new Field());
-        board.putTile(position2, new Field());
-        board.putTile(position3, new Field());
+        board.putTile(position2, new Sea());
+        board.putTile(position3, new Sea());
         board.putTile(position4, new Sea());
-        player.addResource(new Wood(), 1);
-        player.addResource(new Sheep(), 2);
+
+        player.addResource(new Wood(), Port.nbMinWoodToBuildPort);
+        player.addResource(new Sheep(), Port.nbMinSheepToBuildPort);
         action.execute(board, player, position);
 
         assertTrue(board.getTile(position).getBuilding() instanceof Port);
