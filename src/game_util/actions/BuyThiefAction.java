@@ -52,7 +52,29 @@ public class BuyThiefAction implements Actions{
         return false;
     }
 
-    /**
+    public boolean canBeExecuted(Player player, int nbThiefs){
+        if (nbThiefs > 0){
+            Map<Resource, Integer> resources = player.getAllResources();
+            boolean hasEnoughOre = false;
+            boolean hasEnoughWood = false;
+            boolean hasEnoughWheat = false;
+            for (Map.Entry<Resource, Integer> entry : resources.entrySet()){
+                if (entry.getKey() instanceof Ore){
+                    hasEnoughOre = entry.getValue() >= nbMinOreToBuyThief;
+                }
+                if (entry.getKey() instanceof Wood){
+                    hasEnoughWood = entry.getValue() >= nbMinWoodToBuyThief;
+                }
+                if (entry.getKey() instanceof Wheat){
+                    hasEnoughWheat = entry.getValue() >= nbMinWheatToBuyThief;
+                }
+            }
+            return hasEnoughOre && hasEnoughWood && hasEnoughWheat;
+        }
+        return false;
+    }     
+
+     /**
      * check if the action is possible
      * @param board the board of the game
      * @param pos the position where the action will be done

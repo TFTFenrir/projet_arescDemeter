@@ -17,7 +17,12 @@ public class TradeWithPortAction implements Actions {
      * @return true if the action is possible, false otherwise
      */
     public boolean canBeExecuted(Player player) {
-        return player.canPlayerTradeWithPort();
+        for (Map.Entry<Resource, Integer> entry : player.allResources.entrySet()){
+            if (entry.getValue() > nbMinRessourcesToTradeWithoutAPort){
+                return true; // Return True if one of the resources can be trade
+            }
+        }
+        return false; // Return false if none of the player's resources can be trade
     }
 
     /**
@@ -38,7 +43,6 @@ public class TradeWithPortAction implements Actions {
      * @return true if the army is built, else false
      */   
     public void execute(Board board, Player player, Position pos) {
-        // A vérifier
         if (canBeExecuted(player) && canBeExecutedAt(board, pos, player)) {  
             try (Scanner scanner = new Scanner(System.in)) {
                 System.out.println("Entrez le nom de la ressource que vous voulez échanger (quantité >= 3) : ");
@@ -49,6 +53,9 @@ public class TradeWithPortAction implements Actions {
                 
                 player.exchangeRessources(resourceToTrade, resourceToReceive);
             }
+        }
+        else {
+            System.out.println("Action impossible");
         }
     }
 
