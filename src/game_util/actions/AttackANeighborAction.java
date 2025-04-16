@@ -26,7 +26,7 @@ public class AttackANeighborAction implements Actions {
      * @param board the board of the game
      * @param pos the position where the action will be done
      * @param player the player who wants to do the action
-     * @return true in all case because the action don't need a position to be executed
+     * @return true if the player can do the action, false otherwise
      */
     public boolean canBeExecutedAt(Board board, Position pos, Player player) {
         if (board.getTile(pos) == null) {
