@@ -1,7 +1,5 @@
 package game_util.actions;
 
-import java.util.Map;
-
 import game_util.Board;
 import game_util.Player;
 import game_util.Position;
@@ -10,6 +8,7 @@ import game_util.resource.Resource;
 import game_util.resource.Sheep;
 import game_util.resource.Warrior;
 import game_util.resource.Wheat;
+import java.util.Map;
 
 /**
  * class to represent the action of adding 5 warriors to the stock
@@ -74,7 +73,7 @@ public class Add5WarriorToTheStockAction implements Actions {
             player.addResource(new Warrior(), 5);
             System.out.println(player.getName() + " a ajouté 5 guerriers au stock !");
         } else {
-            System.out.println("Impossible d'ajouter 5 guerriers au stock : ressources insuffisantes.");
+            System.out.println(player.getName() + " n'a pas assez de ressources pour ajouter 5 guerriers au stock !");
         }
     }
 
