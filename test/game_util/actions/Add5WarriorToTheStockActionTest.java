@@ -66,18 +66,21 @@ public class Add5WarriorToTheStockActionTest {
         player.addResource(wheat, 1);
         player.addResource(sheep, 2);
 
+        assertEquals(2, player.getAllResources().getOrDefault(ore, 0));
+        assertEquals(1, player.getAllResources().getOrDefault(wheat, 0));
+        assertEquals(2, player.getAllResources().getOrDefault(sheep, 0));
+
         ByteArrayOutputStream outContent = new ByteArrayOutputStream();
         PrintStream originalOut = System.out;
         System.setOut(new PrintStream(outContent));
 
         action.execute(board, player, pos);
 
-        
         System.setOut(originalOut);
         String output = outContent.toString().trim();
 
         assertTrue(output.contains("player1 a ajouté 5 guerriers au stock !"));
-        assertEquals(5, player.getAllResources().get(warrior));
+        assertEquals(5, player.getWarriorCount());
     }
 
     @Test
@@ -96,7 +99,7 @@ public class Add5WarriorToTheStockActionTest {
         String output = outContent.toString().trim();
 
         assertTrue(output.contains("player1 n'a pas assez de ressources pour ajouter 5 guerriers au stock !"));
-        assertEquals(0, player.getResourceQuantity(warrior));
+        assertEquals(0, player.getWarriorCount());
     }
 
     @Test

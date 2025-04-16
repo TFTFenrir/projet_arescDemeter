@@ -4,7 +4,6 @@ import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 import game_util.*;
-import game_util.building.Army;
 import game_util.resource.*;
 import game_util.tile.terrestre.*;
 
