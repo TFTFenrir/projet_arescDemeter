@@ -134,6 +134,20 @@ public class Player{
         }
         
     }
+
+    /**
+     * Get the quantity of a resource
+     * @param resource the resource to get the quantity
+     * @return the quantity of the resource
+     */
+    public int getQuantityOfResource(Resource resource){
+        for (Map.Entry<Resource, Integer> entry : this.allResources.entrySet()){
+            if (entry.getKey().getName().equals(resource.getName())){
+                return entry.getValue();
+            }
+        }
+        return 0;
+    } 
     
     /**
      * Add a building to the player
