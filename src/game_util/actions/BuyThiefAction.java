@@ -30,28 +30,6 @@ public class BuyThiefAction implements Actions{
      * @param player the player who wants to do the action
      * @return true if the action is possible, false otherwise
      */
-    public boolean canBeExecuted(Player player) {
-        if (this.getNbThiefs > 0){
-            Map<Resource, Integer> resources = player.getAllResources();
-            boolean hasEnoughOre = false;
-            boolean hasEnoughWood = false;
-            boolean hasEnoughWheat = false;
-            for (Map.Entry<Resource, Integer> entry : resources.entrySet()){
-                if (entry.getKey() instanceof Ore){
-                    hasEnoughOre = entry.getValue() >= nbMinOreToBuyThief;
-                }
-                if (entry.getKey() instanceof Wood){
-                    hasEnoughWood = entry.getValue() >= nbMinWoodToBuyThief;
-                }
-                if (entry.getKey() instanceof Wheat){
-                    hasEnoughWheat = entry.getValue() >= nbMinWheatToBuyThief;
-                }
-            }
-            return hasEnoughOre && hasEnoughWood && hasEnoughWheat;
-        }
-        return false;
-    }
-
     public boolean canBeExecuted(Player player, int nbThiefs){
         if (nbThiefs > 0){
             Map<Resource, Integer> resources = player.getAllResources();
