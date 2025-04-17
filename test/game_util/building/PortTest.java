@@ -262,4 +262,30 @@ public class PortTest {
         assertTrue(port.canBuild(player) && port.canBuildAt(board, pos5));
         assertFalse(port.canBuild(player) && port.canBuildAt(board, pos6));
     }
+
+    @Test
+    public void testCanBuildPortOnIsland() {
+        // Initialisation de l'île
+        Position pos1 = new Position(0, 0);
+        Position pos2 = new Position(0, 1);
+        Position pos3 = new Position(1, 0);
+        Position pos4 = new Position(1, 1);
+
+        board.putTile(pos1, forest);
+        board.putTile(pos2, mountain);
+        board.putTile(pos3, pasture);
+        board.putTile(pos4, sea);
+
+        board.setTileOwner(pos1, player);
+        board.setTileOwner(pos2, player);
+        board.setTileBuilding(pos1, army);
+        board.setTileBuilding(pos2, farm);
+
+        // Ajout des ressources nécessaires
+        player.addResource(wood, 1);
+        player.addResource(sheep, 2);
+
+        // Vérifie que le port peut être construit sur l'île
+        assertTrue(port.canBuildPortOnIsland(board, player));
+    }
 }

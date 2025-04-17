@@ -29,11 +29,9 @@ public class BuildPortAction implements Actions {
      */
     public boolean canBeExecutedAt(Board board, Position pos, Player player) {
         Port port = new Port();
-        return port.canBuildAt(board, pos) 
-            && port.isAquaticTileNextTo(board, pos) 
-            && port.canBuildPortOnIsland(board, player);
-            // vérifier si la méthode hasPort n'est pas obsolète
-            // étant donner que le player a une liste de batiment
+        return port.canBuildAt(board, pos) && 
+               port.isAquaticTileNextTo(board, pos) && 
+               port.canBuildPortOnIsland(board, player);
     }
 
     /**
