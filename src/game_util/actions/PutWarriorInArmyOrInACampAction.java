@@ -1,6 +1,7 @@
 package game_util.actions;
 import game_util.building.*;
 import game_util.resource.Warrior;
+import game_util.tile.Tile;
 import game_util.Board;
 import game_util.Player;
 import game_util.Position;
@@ -32,7 +33,12 @@ public class PutWarriorInArmyOrInACampAction implements Actions {
      * @return true in all case, because the action don't need a position to be done
      */
     public boolean canBeExecutedAt(Board board, Position pos, Player player) {
-        return ((Army)board.getTile(pos).getBuilding()).notMaxWarrior();
+        // return ((Army)board.getTile(pos).getBuilding()).notMaxWarrior();
+        Tile tile = board.getTile(pos);
+        if (tile == null || tile.getBuilding() == null || !(tile.getBuilding() instanceof Army)) {
+            return false; // Vérifie si le bâtiment est null ou non une instance d'Army
+        }
+        return ((Army) tile.getBuilding()).notMaxWarrior();
     }
 
     /**
