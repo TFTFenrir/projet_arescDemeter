@@ -2,6 +2,7 @@ package game;
 
 import game_util.Player;
 import game_util.Position;
+import game_util.actions.Actions;
 import game_util.building.Exploitation;
 import game_util.building.Farm;
 import game_util.resource.Ore;
@@ -21,6 +22,16 @@ public class Demeter extends Game {
      * Attributes of the class Demeter
      */
     protected int nbThiefs;
+    protected Player[] players;
+    protected int nbPlayers;
+    protected Actions[][] actions; // Mettre le nombre d'action possibles
+    // BuildFarmAction
+    // BuildPortAction
+    // TradeWithPortAction
+    // TradeWithoutPortAction
+    // PlayThiefAction
+    // BuyThiefAction
+    // BuildExploitationAction
 
     /**
      * Constructor of the class Demeter
