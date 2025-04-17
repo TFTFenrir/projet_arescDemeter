@@ -24,11 +24,11 @@ public class BuySecretWeaponActionTest {
         Wood wood = new Wood();
         Wheat wheat = new Wheat();
         player.addResource(ore, 100);
-        assertEquals(100, player.getAllResources().get(ore));
+        assertEquals(100, player.getQuantityOfResource(ore)); //getAllResources().get(ore));
         player.addResource(wood, 100);
-        assertEquals(100, player.getAllResources().get(wood));
+        assertEquals(100, player.getQuantityOfResource(wood)); //getAllResources().get(wood));
         player.addResource(wheat, 100);
-        assertEquals(100, player.getAllResources().get(wheat));
+        assertEquals(100, player.getQuantityOfResource(wheat)); //getAllResources().get(wheat));
 
         assertTrue(action.canBeExecuted(player));
     }

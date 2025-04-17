@@ -1,7 +1,5 @@
 package game_util.actions;
 
-import java.util.Map;
-
 import game_util.*;
 import game_util.resource.*;
 
@@ -23,10 +21,14 @@ public class BuySecretWeaponAction implements Actions {
      * @return true if the action is possible, false otherwise
      */
     public boolean canBeExecuted(Player player) {
-        Map<Resource, Integer> resources = player.getAllResources();
-        boolean hasEnoughOre = resources.getOrDefault(new Ore(), 0) >= nbMinOreToBuySecretWeapon;
-        boolean hasEnoughWood = resources.getOrDefault(new Wood(), 0) >= nbMinWoodToBuySecretWeapon;
-        boolean hasEnoughWheat = resources.getOrDefault(new Wheat(), 0) >= nbMinWheatToBuySecretWeapon;
+        Ore ore = new Ore();
+        Wheat wheat = new Wheat();
+        Wood wood = new Wood();
+        // Map<Resource, Integer> resources = player.getAllResources();
+
+        boolean hasEnoughOre = player.getQuantityOfResource(ore) >= nbMinOreToBuySecretWeapon; //resources.getOrDefault(new Ore(), 0) >= nbMinOreToBuySecretWeapon;
+        boolean hasEnoughWood = player.getQuantityOfResource(wood) >= nbMinWoodToBuySecretWeapon; //resources.getOrDefault(new Wood(), 0) >= nbMinWoodToBuySecretWeapon;
+        boolean hasEnoughWheat = player.getQuantityOfResource(wheat) >= nbMinWheatToBuySecretWeapon; //resources.getOrDefault(new Wheat(), 0) >= nbMinWheatToBuySecretWeapon;
         return hasEnoughOre && hasEnoughWood && hasEnoughWheat;
     }
 
