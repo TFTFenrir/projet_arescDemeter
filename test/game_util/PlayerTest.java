@@ -92,7 +92,21 @@ public class PlayerTest {
         assertEquals(player1.getAllBuildings().get(farm), 0);
     }
 
-    
+    @Test
+    public void testGetQuantityOfResource() {
+        assertEquals(0, player1.getQuantityOfResource(silver));
+        player1.addResource(silver, 10);
+        assertEquals(10, player1.getQuantityOfResource(silver));
+        assertEquals(0, player1.getQuantityOfResource(wood));
+    }
+
+    @Test
+    public void testGetQuantityOfBuilding() {
+        assertEquals(0, player1.getQuantityOfBuilding(farm));
+        player1.addBuilding(farm, 5);
+        assertEquals(5, player1.getQuantityOfBuilding(farm));
+    }
+
     @Test
     public void testShowRessources() {
         ByteArrayOutputStream outContent = new ByteArrayOutputStream();
