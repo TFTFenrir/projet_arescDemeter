@@ -1,8 +1,6 @@
 package game_util.actions;
 
 import java.util.Map;
-
-import game.Demeter;
 import game_util.Board;
 import game_util.Player;
 import game_util.Position;
@@ -24,13 +22,14 @@ public class BuyThiefAction implements Actions{
     private static final int nbMinOreToBuyThief = 1;
     private static final int nbMinWoodToBuyThief = 1;
     private static final int nbMinWheatToBuyThief = 1;
+    private int nbThiefs;
     
     /**
      * check if the player have the resources to do the action
      * @param player the player who wants to do the action
      * @return true if the action is possible, false otherwise
      */
-    public boolean canBeExecuted(Player player, int nbThiefs){
+    public boolean canBeExecuted(Player player){
         if (nbThiefs > 0){
             Map<Resource, Integer> resources = player.getAllResources();
             boolean hasEnoughOre = false;
