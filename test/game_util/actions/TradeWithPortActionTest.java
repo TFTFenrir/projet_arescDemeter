@@ -1,5 +1,5 @@
 package game_util.actions;
 
-public class TradeWithPortAction {
+public class TradeWithPortActionTest {
     //TODO
 }
