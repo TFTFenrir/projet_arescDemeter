@@ -85,6 +85,9 @@ public abstract class Game {
         }
     }
 
+    /**
+     * start the game
+     */
     public void startGame(){
         Scanner sc = new Scanner(System.in);
         System.out.println("Enter the size of the board : ");
@@ -114,5 +117,11 @@ public abstract class Game {
      * @return the player who is the winner
      */
     public abstract Player isWinner();
+
+    /**
+     * display the actions that the player can do
+     * @param player the player who wants to do the action
+     */
+    public abstract void displayActions(Player player);
 
 }

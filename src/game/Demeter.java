@@ -3,6 +3,13 @@ package game;
 import game_util.Player;
 import game_util.Position;
 import game_util.actions.Actions;
+import game_util.actions.BuildExploitationAction;
+import game_util.actions.BuildFarmAction;
+import game_util.actions.BuildPortAction;
+import game_util.actions.BuyThiefAction;
+import game_util.actions.PlayThiefAction;
+import game_util.actions.TradeWithPortAction;
+import game_util.actions.TradeWithoutPortAction;
 import game_util.building.Exploitation;
 import game_util.building.Farm;
 import game_util.resource.Ore;
@@ -24,14 +31,25 @@ public class Demeter extends Game {
     protected int nbThiefs;
     protected Player[] players;
     protected int nbPlayers;
-    protected Actions[][] actions; // Mettre le nombre d'action possibles
-    // BuildFarmAction
-    // BuildPortAction
-    // TradeWithPortAction
-    // TradeWithoutPortAction
-    // PlayThiefAction
-    // BuyThiefAction
-    // BuildExploitationAction
+    // Actions availables for the game ---------------------------------
+    protected Actions buildFarmAction = new BuildFarmAction();
+    protected Actions buildPortAction = new BuildPortAction();
+    protected Actions tradeWithPortAction = new TradeWithPortAction();
+    protected Actions tradeWithoutPortAction = new TradeWithoutPortAction();
+    protected Actions playThiefAction = new PlayThiefAction();
+    protected Actions buyThiefAction = new BuyThiefAction();
+    protected Actions buildExploitationAction = new BuildExploitationAction();
+    // ------------------------------------------------------------------
+    protected Actions[] actions = {
+        buildFarmAction,
+        buildPortAction,
+        tradeWithPortAction,
+        tradeWithoutPortAction,
+        playThiefAction,
+        buyThiefAction,
+        buildExploitationAction
+    };
+    
 
     /**
      * Constructor of the class Demeter
@@ -162,7 +180,7 @@ public class Demeter extends Game {
     public void playATurn(Player player, int n) {
         System.out.println("###   Tour " + n + "   ###");
         for (int i = 0; i < this.nbPlayers; i++){
-            //this.players[i].harvest();
+            this.players[i].harvest(this.board);
         }
     }
 
@@ -187,6 +205,7 @@ public class Demeter extends Game {
      * One exploitation = 2 points
      * If the player is on two different islands, he wins 2 points
      * If the player is on more than two different islands, he wins 2 more points
+     * @param player the player's score to calculate
      */
     public void calculateScore(Player player) {
         int score = 0;
@@ -228,5 +247,20 @@ public class Demeter extends Game {
         this.nbPlayers = nbPlayers;
         //this.players = namePlayers();
         sc.close();
+    }
+
+    /**
+     * method to display the actions possible for a player
+     * @param player the player who plays
+     */
+    public void displayActions(Player player) {
+        System.out.println("Actions possibles :");
+        int numAction = 0;
+        for (Actions action : actions) {
+            if (action.canBeExecuted(player)) {
+                System.out.println(numAction + " : " + action.toString());
+                numAction++;
+            }
+        }
     }
 }
