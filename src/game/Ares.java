@@ -2,6 +2,7 @@ package game;
 
 import game_util.*;
 import game_util.actions.Actions;
+import game_util.actions.*;
 import game_util.resource.Resource;
 import game_util.resource.SecretWeapon;
 import game_util.resource.Ore;
@@ -22,16 +23,26 @@ public class Ares extends Game {
     protected int nbPlayers;
     protected Player[] players;
     protected String objective;
-    protected Actions[][] actions; // Mettre le nombre d'action possibles
-    // BuildArmyAction
-    // BuildCampAction
-    // BuildPortAction
-    // PutWarriorInArmyOrInACampAction
-    // Add5WarriorsInArmyOrInACampAction
-    // AttackANeighborAction
-    // BuySecretWeaponAction
-    // TradeWithoutPortAction
-
+    // Actions availables for the game ---------------------------------
+    protected Actions buildArmyActions = new BuildArmyAction();
+    protected Actions buildCampActions = new BuildCampAction();
+    protected Actions buildPortActions = new BuildPortAction();
+    protected Actions putWarriorInArmyOrInACampActions = new PutWarriorInArmyOrInACampAction();
+    protected Actions add5WarriorsInArmyOrInACampActions = new Add5WarriorToTheStockAction();
+    protected Actions attackANeighborActions = new AttackANeighborAction();
+    protected Actions buySecretWeaponActions = new BuySecretWeaponAction();
+    protected Actions tradeWithoutPortActions = new TradeWithoutPortAction();
+    // ------------------------------------------------------------------
+    protected Actions[] actions = {
+        buildArmyActions,
+        buildCampActions,
+        buildPortActions,
+        putWarriorInArmyOrInACampActions,
+        add5WarriorsInArmyOrInACampActions,
+        attackANeighborActions,
+        buySecretWeaponActions,
+        tradeWithoutPortActions
+    };
 
     /** 
      * The constructor of the Ares game
@@ -61,11 +72,16 @@ public class Ares extends Game {
      * method to display the actions possible for a player
      * @param player the player who plays
      */
-    public void diplayActions(Player player){
-        for (int i = 0; i < this.actions.length; i++){
-
+    public void displayActions(Player player) {
+        System.out.println("Actions possibles :");
+        int numAction = 0;
+        for (Actions action : actions) {
+            if (action.canBeExecuted(player)) {
+                System.out.println(numAction + " : " + action.toString());
+                numAction++;
+            }
         }
-    } 
+    }
     
     /**
      * method to choose the objective of the game

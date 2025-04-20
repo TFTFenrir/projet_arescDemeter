@@ -53,7 +53,6 @@ public class BuildPortActionTest {
         Farm farm = new Farm();
         Wood wood = new Wood();
         Sheep sheep = new Sheep();
-        Port port = new Port();
 
         // Initialisation de l'île
         Position pos1 = new Position(0, 0);
@@ -75,15 +74,11 @@ public class BuildPortActionTest {
         player.addResource(wood, 1);
         player.addResource(sheep, 2);
 
-        // Vérifie que le port peut être construit sur l'île
-        assertTrue(port.canBuildPortOnIsland(board, player));
+        // Vérifie que le port peut être construit sur une position valide
+        assertTrue(action.canBeExecutedAt(board, pos4, player));
 
-        board.putTile(pos1, new Field());
-        board.putTile(pos2, new Sea());
-        board.putTile(pos3, new Sea());
-        board.putTile(pos4, new Sea());
-
-        assertTrue(action.canBeExecutedAt(board, pos1, player));
+        // Vérifie qu'il ne peut pas être construit sur une position invalide
+        assertFalse(action.canBeExecutedAt(board, pos1, player));
     }
 
     @Test
@@ -92,19 +87,21 @@ public class BuildPortActionTest {
         Player player = new Player("TestPlayer");
         Board board = new Board(5);
         Position position = new Position(2, 2);
-        Position position2 = new Position(2, 3);
-        Position position3 = new Position(2, 4);
-        Position position4 = new Position(3, 2);
 
-        board.putTile(position, new Field());
-        board.putTile(position2, new Sea());
-        board.putTile(position3, new Sea());
-        board.putTile(position4, new Sea());
+        board.putTile(position, new Sea());
 
+        // Ajout des ressources nécessaires
         player.addResource(new Wood(), Port.nbMinWoodToBuildPort);
         player.addResource(new Sheep(), Port.nbMinSheepToBuildPort);
+
+        // Exécution de l'action
         action.execute(board, player, position);
 
+        // Vérifie que le port a été construit
         assertTrue(board.getTile(position).getBuilding() instanceof Port);
+
+        // Vérifie que les ressources ont été consommées
+        assertEquals(0, player.getQuantityOfResource(new Wood()));
+        assertEquals(0, player.getQuantityOfResource(new Sheep()));
     }
 }
