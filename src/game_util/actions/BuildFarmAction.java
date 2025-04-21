@@ -12,6 +12,9 @@ import java.util.Map;
  */
 public class BuildFarmAction implements Actions {
 
+
+    public static final int nbMinOreToBuildFarm = 1;
+    public static final int nbMinWoodToBuildFarm = 1;
     /**
      * verify if the player can build a farm with his resources and at the specified position
      * @param board the board of the game

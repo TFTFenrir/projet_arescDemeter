@@ -1,12 +1,10 @@
 package game;
 
 import game_util.*;
-import game_util.actions.Actions;
 import game_util.actions.*;
 import game_util.resource.Resource;
 import game_util.resource.SecretWeapon;
-import game_util.resource.Ore;
-import game_util.resource.Wood;
+import game_util.resource.*;
 import game_util.building.Camp;
 import game_util.building.Army;
 import java.util.*;
@@ -182,9 +180,39 @@ public class Ares extends Game {
         return winner;
     }
 
-
     public void startGame(){
-        //TODO
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Entrez le nombre de joueurs : ");
+        int nbPlayers = sc.nextInt();
+        this.nbPlayers = nbPlayers;
+        this.players = this.namePlayers(nbPlayers);
+        System.out.println("Entrez la taille du plateau : ");
+        int size = sc.nextInt();
+        this.board = new Board(size);
+        this.board.generateBoard();
+        for (int i = 0; i < this.nbPlayers; i++) {
+            this.players[i].addResource(new Warrior(),1);
+            this.players[i].addResource(new Wood(),1);
+            this.players[i].addResource(new Sheep(),1);
+            this.players[i].addResource(new Wheat(),1);
+            System.out.println("Entrez la position où vous voulez construire 1er votre armée : ");
+            int x = sc.nextInt();
+            int y = sc.nextInt();
+            Position pos = new Position(x, y);
+            actions[0].execute(this.board, this.players[i], pos);  
+        }
+        for (int i = this.nbPlayers; i > 0; i--) {
+            this.players[i].addResource(new Warrior(),1);
+            this.players[i].addResource(new Wood(),1);
+            this.players[i].addResource(new Sheep(),1);
+            this.players[i].addResource(new Wheat(),1);
+            System.out.println("Entrez la position où vous voulez construire votre 2e armée : ");
+            int x = sc.nextInt();
+            int y = sc.nextInt();
+            Position pos = new Position(x, y);
+            this.actions[0].execute(this.board, this.players[i], pos);  
+        }
+        System.out.println("Que la partie commence !");
     }
 
 

@@ -49,6 +49,15 @@ public abstract class Game {
     }
 
     /**
+     * Give us a specific player of the game
+     * @param i the index of the player
+     * @return the player at index i
+     */
+    public Player getPlayer(int i) {
+        return this.players.get(i);
+    }
+
+    /**
      * display the board of the game
      */
     public void displayBoard(){
