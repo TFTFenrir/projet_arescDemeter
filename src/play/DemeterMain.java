@@ -1,14 +1,10 @@
 package play;
 
-import java.util.Arrays;
 import java.util.Scanner;
 
 import game.Demeter;
 import game_util.Board;
 import game_util.Player;
-import game_util.Position;
-import game_util.resource.Ore;
-import game_util.resource.Wood;
 
 public class DemeterMain {
 
@@ -46,6 +42,12 @@ public class DemeterMain {
 
             System.out.println("Voici le plateau de jeu : ");
             board.displayBoard();
+
+            /**
+             * Début de la partie
+             */
+            System.out.println("Le jeu commence !");
+            demeter.startGame();
 
             
         } catch (Exception e) {
