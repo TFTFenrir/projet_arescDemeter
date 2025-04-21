@@ -1,23 +1,70 @@
 package play;
+
+import java.util.Arrays;
+import java.util.Scanner;
+
 import game.Demeter;
-import game_util.Player;
-import game.Game;
 import game_util.Board;
+import game_util.Player;
 import game_util.Position;
+import game_util.resource.Ore;
+import game_util.resource.Wood;
 
 public class DemeterMain {
-    // TODO
 
     public static void main(String[] args) {
-        // TODO Auto-generated method stub
-        Demeter demeter = new Demeter(5, 2, 4);
-        demeter.startGame();
-        while (demeter.isWinner() == null){
-            for (int i = 0; i < demeter.getNbPlayers(); i++){
-                Player player = demeter.getPlayer(i);
-                demeter.playATurn(player);
-                demeter.calculateScore(player);
-            }
-        } 
+        // Initialisation du jeu
+        try (Scanner sc = new Scanner(System.in)) {
+
+        /**
+         * appeler le début de la méthode startGame() ci dessus pour initialiser un jeu Demeter
+         * conforme à ce qu'à demander l'utilisateur car on ne peut pas appeler demeter.startGame() sinon
+         * (ne sait pas ce qu'est demeter)
+         */
+            
+            System.out.println("-------------------------");
+            System.out.println("Bienvenue dans Demeter !");
+            System.out.println("-------------------------");
+
+
+            System.out.println("Entrez le nombre de joueurs : ");
+            int nbPlayers = sc.nextInt();
+
+            System.out.println("Entrez le nombre de voleurs : ");
+            int nbThieves = sc.nextInt();
+
+            System.out.println("Entrez la taille du plateau : ");
+            int size = sc.nextInt();
+
+            Demeter demeter = new Demeter(size, nbPlayers, nbThieves);
+
+
+            Player[] players = demeter.namePlayers(nbPlayers);
+            
+            Board board = new Board(size);
+            board.generateBoard();
+
+            System.out.println("Voici le plateau de jeu : ");
+            board.displayBoard();
+
+            
+        } catch (Exception e) {
+            System.out.println("Une erreur est survenue : " + e.getMessage());
+        }
+        // Demeter demeter = new Demeter(5, 2, 4); // Taille du plateau : 5x5, 2 joueurs, 4 voleurs
+        // demeter.startGame();
+        
+
+        // // Boucle principale du jeu
+        // while (demeter.isWinner() == null) {
+        //     for (Player player : demeter.getPlayers()) {
+        //         // Jouer un tour pour chaque joueur
+        //         demeter.playATurn(player);
+        //         // Calculer le score du joueur
+        //         demeter.calculateScore(player);
+        //         // Vérifier si un joueur a gagné
+        //         demeter.checkWinner();
+        //     }
+        // }
     }
 }
