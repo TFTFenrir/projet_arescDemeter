@@ -2,8 +2,6 @@ package game;
 
 import game_util.*;
 import game_util.actions.*;
-import game_util.resource.Resource;
-import game_util.resource.SecretWeapon;
 import game_util.resource.*;
 import game_util.building.Camp;
 import game_util.building.Army;
@@ -51,6 +49,14 @@ public class Ares extends Game {
     }
 
     /**
+     * Give us the possible actions for the game
+     * @return the possible actions for the game
+     */
+    public Actions[] getActions(){
+        return this.actions;
+    }
+
+    /**
      * method to play a turn
      * @param player the player who plays
      * @param n the number of the turn
@@ -90,6 +96,7 @@ public class Ares extends Game {
                 }
             }
         }
+        sc.close();
     }
     
     /**
@@ -213,6 +220,7 @@ public class Ares extends Game {
             this.actions[0].execute(this.board, this.players[i], pos);  
         }
         System.out.println("Que la partie commence !");
+        sc.close();
     }
 
 
