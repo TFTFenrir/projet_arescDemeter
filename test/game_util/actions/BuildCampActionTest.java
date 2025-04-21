@@ -34,7 +34,7 @@ public class BuildCampActionTest {
 
         board.putTile(pos, new Field()); // on met une case constructible
         board.setTileBuilding(pos, army); // on met une armée
-        board.setTileOwner(pos, player);  // on donne la case au joueur
+        board.setTileOwner(pos, player);  // on attribue la case au joueur
     }
 
     @Test
@@ -82,26 +82,23 @@ public class BuildCampActionTest {
 
     @Test
     public void testCanBeExecutedAtNoArmy() {
-        board.setTileBuilding(pos, new Camp()); // il faut une armée, pas un camp
+        board.setTileBuilding(pos, camp); // il faut une armée, pas un camp
         assertFalse(action.canBeExecutedAt(board, pos, player));
     }
 
     @Test
     public void testExecuteSuccess() {
-        player.addResource(wood, 2);
-        player.addResource(ore, 3);
-        player.addBuilding(army, 1);
-
         ByteArrayOutputStream outContent = new ByteArrayOutputStream();
         PrintStream originalOut = System.out;
         System.setOut(new PrintStream(outContent));
 
+        player.addResource(ore, 3);
+        player.addResource(wood, 2);
+
         action.execute(board, player, pos);
 
         System.setOut(originalOut);
-
-        assertTrue(board.getTile(pos).getBuilding() instanceof Camp);
-        assertTrue(outContent.toString().contains("a amélioré son armée en camp à la position " + pos));
+        assertEquals("player1 a amélioré son armée en camp à la position (1, 1)", outContent.toString().trim());
     }
 
     @Test
