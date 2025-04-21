@@ -43,7 +43,7 @@ public class Demeter extends Game {
     protected Actions[] actions = {
         buildFarmAction,
         buildPortAction,
-        buildExploitationAction
+        buildExploitationAction,
         tradeWithPortAction,
         tradeWithoutPortAction,
         playThiefAction,
@@ -204,8 +204,8 @@ public class Demeter extends Game {
                     else {
                         System.out.println("Cette action ne peut pas être exécutée à cette position");
                     }
-                Position pos = new Position(0, 0); 
-                action.execute(this.board, player, pos);
+                Position pos2 = new Position(0, 0); 
+                action.execute(this.board, player, pos2);
                 } 
                 else {
                 System.out.println("Cette action ne peut pas être exécutée");
@@ -275,7 +275,7 @@ public class Demeter extends Game {
         System.out.println("Entrez le nombre de joueurs : ");
         int nbPlayers = sc.nextInt();
         this.nbPlayers = nbPlayers;
-        //this.players = namePlayers();
+        this.players = super.namePlayers(nbPlayers);
         sc.close();
     }
 

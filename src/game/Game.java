@@ -57,15 +57,20 @@ public abstract class Game {
 
     /**
      * name all the players of the list players
+     * @param nbPlayers the number of players
+     * @return the array of players
      */
-    public void namePlayers(int nbPlayers){
+    public Player[] namePlayers(int nbPlayers){
+        Player[] playerArray = new Player[nbPlayers];
         Scanner sc = new Scanner(System.in);
         for (int i = 0; i < nbPlayers; i++){
             System.out.println("Enter the name of the player " + i + " : ");
             Player player = new Player(sc.nextLine());
             this.players.add(player);
+            playerArray[i] = player;
         }
         sc.close();
+        return playerArray;
     }
 
 

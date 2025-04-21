@@ -7,8 +7,6 @@ import game_util.*;
 import game_util.resource.*;
 import game_util.tile.terrestre.*;
 import game_util.tile.aquatique.Sea;
-import game_util.tile.sea.*;
-
 import java.io.*;
 
 public class BuildArmyActionTest {
