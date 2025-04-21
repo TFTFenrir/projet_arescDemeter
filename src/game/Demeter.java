@@ -245,7 +245,7 @@ public class Demeter extends Game {
         System.out.println("Entrez le nombre de joueurs : ");
         int nbPlayers = sc.nextInt();
         this.nbPlayers = nbPlayers;
-        //this.players = namePlayers();
+        this.players = super.namePlayers(nbPlayers);
         sc.close();
     }
 
