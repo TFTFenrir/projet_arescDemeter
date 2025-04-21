@@ -2,13 +2,17 @@ package game_util.actions;
 
 import game_util.*;
 import game_util.building.Port;
-import game_util.resource.Sheep;
-import game_util.resource.Wood;
+import game_util.resource.*;
+import game_util.tile.terrestre.Terrestrial;
+import java.util.Map;
 
 /**
  * action to build a port
  */
 public class BuildPortAction implements Actions {
+
+    public static final int nbMinSheepToBuildPort = 2;
+    public static final int nbMinWoodToBuildPort = 1;
 
     /**
      * check if the action is possible
@@ -16,8 +20,18 @@ public class BuildPortAction implements Actions {
      * @return true if the action is possible, false otherwise
      */
     public boolean canBeExecuted(Player player) {
-        Port port = new Port();
-        return port.canBuild(player);
+        Map<Resource, Integer> resources = player.getAllResources();
+        boolean hasEnoughWood = false;
+        boolean hasEnoughSheep = false ;
+        for (Map.Entry<Resource, Integer> entry : resources.entrySet()){
+            if (entry.getKey() instanceof Wood){
+                hasEnoughWood = entry.getValue() >= nbMinWoodToBuildPort;
+            }
+            if (entry.getKey() instanceof Sheep){
+                hasEnoughSheep = entry.getValue() >= nbMinSheepToBuildPort;
+            }
+        }
+        return hasEnoughWood && hasEnoughSheep;
     }
 
     /**
@@ -29,7 +43,7 @@ public class BuildPortAction implements Actions {
      */
     public boolean canBeExecutedAt(Board board, Position pos, Player player) {
         Port port = new Port();
-        return port.canBuildAt(board, pos) && 
+        return ((board.getTile(pos) instanceof Terrestrial) && board.getTile(pos).getOwner() == null) && 
                port.isAquaticTileNextTo(board, pos) && 
                port.canBuildPortOnIsland(board, player);
     }
@@ -43,8 +57,8 @@ public class BuildPortAction implements Actions {
     public void execute(Board board, Player player, Position pos) {
         Port port = new Port();
         if (canBeExecuted(player) && canBeExecutedAt(board, pos, player)) {
-            player.removeResource(new Sheep(), 1);
-            player.removeResource(new Wood(), 2);
+            player.removeResource(new Sheep(), 2);
+            player.removeResource(new Wood(), 1);
             board.setTileOwner(pos, player);
             board.setTileBuilding(pos, port);
             player.addBuilding(port, 1);
