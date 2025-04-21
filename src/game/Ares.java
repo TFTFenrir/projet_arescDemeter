@@ -58,14 +58,40 @@ public class Ares extends Game {
      * @param n the number of the turn
      * The method displays the player who plays and the actions possible
      */
-    public void playATurn(Player player, int n){
+    public void playATurn(Player player){
+        System.out.println("###   " + player.getName() + " joue  ###");
         // Recolter les resources de du joueurs et les afficher
-        player.harvest(board);
-        // Afficher le joueur qui va jouer
-        System.out.println("###   Tour " + n + "   ###");
-        player.toString();
+        player.harvest(this.board);
+        player.showRessources();        
         // Afficher les actions possibles
-        System.out.println("Actions possibles :");
+        this.displayActions(player);
+        // Choisir une action
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Entrez le numéro de l'action que vous voulez faire : ");
+        int actionNumber = sc.nextInt();
+        // Executer l'action
+        if (actionNumber >= 0 && actionNumber < actions.length){
+            Actions action = this.actions[actionNumber];
+            if (action.canBeExecuted(player)){
+                if (actionNumber <= 5){
+                    System.out.println("Entrez la position où vous voulez " + action.toString() + " : ");
+                    int x = sc.nextInt();
+                    int y = sc.nextInt();
+                    Position pos = new Position(x, y);
+                    if (action.canBeExecutedAt(this.board, pos, player)){
+                        action.execute(this.board, player, pos);
+                    } 
+                    else {
+                        System.out.println("Cette action ne peut pas être exécutée à cette position");
+                    }
+                Position pos = new Position(0, 0); 
+                action.execute(this.board, player, pos);
+                } 
+                else {
+                System.out.println("Cette action ne peut pas être exécutée");
+                }
+            }
+        }
     }
     
     /**
@@ -78,8 +104,8 @@ public class Ares extends Game {
         for (Actions action : actions) {
             if (action.canBeExecuted(player)) {
                 System.out.println(numAction + " : " + action.toString());
-                numAction++;
             }
+            numAction++;
         }
     }
     
