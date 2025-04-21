@@ -69,6 +69,7 @@ public class Add5WarriorToTheStockActionTest {
         assertEquals(2, player.getQuantityOfResource(ore));
         assertEquals(1, player.getQuantityOfResource(wheat));
         assertEquals(2, player.getQuantityOfResource(sheep));
+        
         ByteArrayOutputStream outContent = new ByteArrayOutputStream();
         PrintStream originalOut = System.out;
         System.setOut(new PrintStream(outContent));
