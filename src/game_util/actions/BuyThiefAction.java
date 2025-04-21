@@ -1,6 +1,5 @@
 package game_util.actions;
 
-import java.util.Map;
 import game_util.Board;
 import game_util.Player;
 import game_util.Position;
@@ -9,6 +8,7 @@ import game_util.resource.Resource;
 import game_util.resource.Thief;
 import game_util.resource.Wheat;
 import game_util.resource.Wood;
+import java.util.Map;
 
 /**
  * Action to buy a thief
@@ -30,11 +30,11 @@ public class BuyThiefAction implements Actions{
      * @return true if the action is possible, false otherwise
      */
     public boolean canBeExecuted(Player player){
-        if (nbThiefs > 0){
+        boolean hasEnoughOre = false;
+        boolean hasEnoughWood = false;
+        boolean hasEnoughWheat = false;
+        if (this.nbThiefs > 0){
             Map<Resource, Integer> resources = player.getAllResources();
-            boolean hasEnoughOre = false;
-            boolean hasEnoughWood = false;
-            boolean hasEnoughWheat = false;
             for (Map.Entry<Resource, Integer> entry : resources.entrySet()){
                 if (entry.getKey() instanceof Ore){
                     hasEnoughOre = entry.getValue() >= nbMinOreToBuyThief;
@@ -46,9 +46,8 @@ public class BuyThiefAction implements Actions{
                     hasEnoughWheat = entry.getValue() >= nbMinWheatToBuyThief;
                 }
             }
-            return hasEnoughOre && hasEnoughWood && hasEnoughWheat;
         }
-        return false;
+        return hasEnoughOre && hasEnoughWood && hasEnoughWheat;        
     }     
 
      /**

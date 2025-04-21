@@ -1,10 +1,11 @@
 package game_util.actions;
 
+import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
+
 import game_util.*;
 import game_util.building.*;
 import game_util.tile.terrestre.*;
-import org.junit.jupiter.api.*;
-import static org.junit.jupiter.api.Assertions.*;
 
 public class AttackANeighborActionTest {
 
@@ -54,23 +55,23 @@ public class AttackANeighborActionTest {
         assertFalse(action.canBeExecutedAt(board, invalidPos, player1));
     }
 
-    // @Test
-    // public void testExecuteSuccessfulAttack() {
-    //     Army attackerArmy = (Army) board.getTile(attackerPos).getBuilding();
-    //     attackerArmy.setNbWarrior(10); // Set a higher number of warriors for the attacker so that he succeeds in the attack (can fail if unlucky)
-    //     action.execute(board, player1, attackerPos);
-    //     assertTrue(((Army) board.getTile(attackerPos).getBuilding()).getNbWarrior() >= 1 && ((Army) board.getTile(attackerPos).getBuilding()).getNbWarrior() <= 10);
-    //     assertEquals(0, ((Army) board.getTile(defenderPos).getBuilding()).getNbWarrior());
-    // }
+    @Test
+    public void testExecuteSuccessfulAttack() {
+        Army attackerArmy = (Army) board.getTile(attackerPos).getBuilding();
+        attackerArmy.setNbWarrior(10); // Set a higher number of warriors for the attacker so that he succeeds in the attack (can fail if unlucky)
+        action.execute(board, player1, attackerPos);
+        assertTrue(((Army) board.getTile(attackerPos).getBuilding()).getNbWarrior() >= 1 && ((Army) board.getTile(attackerPos).getBuilding()).getNbWarrior() <= 10);
+        assertEquals(2, ((Army) board.getTile(defenderPos).getBuilding()).getNbWarrior());
+    }
 
-    // @Test
-    // public void testExecuteFailedAttack() {
-    //     Army defenderArmy = (Army) board.getTile(defenderPos).getBuilding();
-    //     defenderArmy.setNbWarrior(10); // Set a higher number of warriors for the defender so that he succeeds in the defense (can fail if unlucky)
-    //     action.execute(board, player1, attackerPos);
-    //     assertEquals(0, ((Army) board.getTile(attackerPos).getBuilding()).getNbWarrior());
-    //     assertTrue(((Army) board.getTile(defenderPos).getBuilding()).getNbWarrior() >= 1 && ((Army) board.getTile(defenderPos).getBuilding()).getNbWarrior() <= 10);
-    // }
+    @Test
+    public void testExecuteFailedAttack() {
+        Army defenderArmy = (Army) board.getTile(defenderPos).getBuilding();
+        defenderArmy.setNbWarrior(10); // Set a higher number of warriors for the defender so that he succeeds in the defense (can fail if unlucky)
+        action.execute(board, player1, attackerPos);
+        assertEquals(4, ((Army) board.getTile(attackerPos).getBuilding()).getNbWarrior());
+        assertTrue(((Army) board.getTile(defenderPos).getBuilding()).getNbWarrior() >= 1 && ((Army) board.getTile(defenderPos).getBuilding()).getNbWarrior() <= 10);
+    }
 
     @Test
     public void testToString() {

@@ -12,19 +12,28 @@ public class BuyThiefActionTest {
     private BuyThiefAction action;
     private Player player;
     private Board board;
+    private Ore ore;
+    private Wood wood;
+    private Wheat wheat;
+    private Thief thief;
 
     @BeforeEach
     public void setup() {
         action = new BuyThiefAction();
         player = new Player("TestPlayer");
         board = new Board(5);
+        ore = new Ore();
+        wood = new Wood();
+        wheat = new Wheat();
+        thief = new Thief();
     }
 
     @Test
     public void testCanBeExecutedWithEnoughResources() {
-        player.addResource(new Ore(), 1);
-        player.addResource(new Wood(), 1);
-        player.addResource(new Wheat(), 1);
+        player.addResource(ore, 1);
+        player.addResource(wood, 1);
+        player.addResource(wheat, 1);
+        player.addResource(thief, 1); // Ajout d'un voleur pour le test
 
         assertTrue(action.canBeExecuted(player));
     }

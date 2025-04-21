@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import game_util.*;
 import game_util.resource.*;
 import game_util.tile.terrestre.*;
-import game_util.tile.aquatique.Sea;
+import game_util.tile.aquatique.*;
 import java.io.*;
 
 public class BuildArmyActionTest {

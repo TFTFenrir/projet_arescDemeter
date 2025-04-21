@@ -1,10 +1,7 @@
 package game_util.actions;
 
-import game_util.Board;
-import game_util.Player;
-import game_util.Position;
-import game_util.building.Army;
-import game_util.building.Camp;
+import game_util.*;
+import game_util.building.*;
 
 /**
  * class to represent the action of attacking a neighbor
@@ -18,7 +15,6 @@ public class AttackANeighborAction implements Actions {
      */
     public boolean canBeExecuted(Player player) {
         return true;
-        
     } 
 
     /**

@@ -1,14 +1,8 @@
 package game_util.actions;
 
-import game_util.Board;
-import game_util.Player;
-import game_util.Position;
-import game_util.resource.Ore;
-import game_util.resource.Resource;
-import game_util.resource.Sheep;
-import game_util.resource.Warrior;
-import game_util.resource.Wheat;
-import java.util.Map;
+import game_util.*;
+import game_util.resource.*;
+import java.util.*;
 
 /**
  * class to represent the action of adding 5 warriors to the stock
@@ -21,7 +15,6 @@ public class Add5WarriorToTheStockAction implements Actions {
     int nbMinToAdd5WarriorOre = 2;
     int nbMinToAdd5WarriorWheat = 1;
     int nbMinToAdd5WarriorSheep = 2;
-
 
     /**
      * check if the player can build an army

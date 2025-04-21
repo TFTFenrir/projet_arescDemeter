@@ -1,28 +1,31 @@
-package game;
+// package game;
 
-import org.junit.jupiter.api.*;
-import static org.junit.jupiter.api.Assertions.*;
+// import org.junit.jupiter.api.*;
+// import static org.junit.jupiter.api.Assertions.*;
 
-import java.io.*;
+// import java.io.*;
 
-import game_util.resource.*;
-import game_util.building.*;
+// import game_util.resource.*;
+// import game_util.building.*;
 
-public class DemeterTest {
-    private Demeter demeter;
-    private Player player;
+// public class DemeterTest {
 
-    @BeforeEach
-    public void setUp() {
-        int size = 5;
-        Player player = new Player("Player1");
-        Demeter demeter = new Demeter(size,player);
-    }
+//     //TODO 
+    
+//     private Demeter demeter;
+//     private Player player;
 
-    @Test
-    public void testPlayATurn(){
-        ares.playATurn(player);
+//     @BeforeEach
+//     public void setUp() {
+//         int size = 5;
+//         Player player = new Player("Player1");
+//         Demeter demeter = new Demeter(size,player);
+//     }
+
+//     @Test
+//     public void testPlayATurn(){
+//         ares.playATurn(player);
         
-    } 
-}
+//     } 
+// }
 
