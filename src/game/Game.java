@@ -105,7 +105,7 @@ public abstract class Game {
      * @param player the player who will play the turn
      * @param n the number of the turn
      */
-    public abstract void playATurn(Player player, int n);
+    public abstract void playATurn(Player player);
 
     /**
      * calculate the score of the player
