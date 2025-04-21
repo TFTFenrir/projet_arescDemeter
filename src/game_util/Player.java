@@ -132,9 +132,6 @@ public class Player{
                 entry.setValue(entry.getValue() - quantity);
             }
         }
-        if (this.allResources.get(resource) <= 0){
-            this.allResources.remove(resource);
-        }
     }
 
     /**
