@@ -65,7 +65,7 @@ public class Ares extends Game {
         System.out.println("###   Tour " + n + "   ###");
         player.toString();
         // Afficher les actions possibles
-        System.out.println("Actions possibles :");
+        this.displayActions(player);
     }
     
     /**
