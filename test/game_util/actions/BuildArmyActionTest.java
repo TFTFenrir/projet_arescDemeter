@@ -6,6 +6,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import game_util.*;
 import game_util.resource.*;
 import game_util.tile.terrestre.*;
+import game_util.tile.aquatique.Sea;
+import game_util.tile.sea.*;
 
 import java.io.*;
 
@@ -56,6 +58,13 @@ public class BuildArmyActionTest {
     @Test
     public void testCanBeExecutedAt() {
         assertTrue(action.canBeExecutedAt(board, pos, player));
+    }
+
+    @Test
+    public void testCanBeExecutedAtNotTerrestrial() {
+        Sea sea = new Sea();
+        board.putTile(pos, sea);
+        assertFalse(action.canBeExecutedAt(board, pos, player));
     }
 
     @Test

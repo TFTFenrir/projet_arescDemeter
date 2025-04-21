@@ -132,7 +132,9 @@ public class Player{
                 entry.setValue(entry.getValue() - quantity);
             }
         }
-        
+        if (this.allResources.get(resource) <= 0){
+            this.allResources.remove(resource);
+        }
     }
 
     /**
@@ -192,6 +194,9 @@ public class Player{
             if (entry.getKey().getName() == building.getName()){
                 entry.setValue(entry.getValue() - quantity);
             }
+        }
+        if (this.allBuildings.get(building) <= 0){
+            this.allBuildings.remove(building);
         }
     }
 

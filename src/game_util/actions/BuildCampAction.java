@@ -27,7 +27,6 @@ public class BuildCampAction implements Actions {
                 hasArmy = true;
             }
         }
-
         for (Map.Entry<Resource, Integer> entry : resources.entrySet()) {
             if (entry.getKey() instanceof Wood) {
                 hasEnoughWood = entry.getValue() >= Camp.nbMinToBuildCampWood;
@@ -36,7 +35,6 @@ public class BuildCampAction implements Actions {
                 hasEnoughOre = entry.getValue() >= Camp.nbMinToBuildCampOre;
             }
         }
-
         return hasEnoughOre && hasEnoughWood && hasArmy;
     }
 
@@ -63,14 +61,12 @@ public class BuildCampAction implements Actions {
         if (canBeExecuted(player) && canBeExecutedAt(board, pos, player)) {
             player.removeResource(new Wood(), Camp.nbMinToBuildCampWood);
             player.removeResource(new Ore(), Camp.nbMinToBuildCampOre);
-            board.setTileBuilding(pos, camp);
             player.addBuilding(camp, 1);
+            board.setTileBuilding(pos, camp);
             player.removeBuilding(army, 1);
             System.out.println(player.getName() + " a amélioré son armée en camp à la position " + pos);
         } else {
             System.out.println("Impossible d'améliorer l'armée en camp à la position " + pos);
-            System.out.println(player.getAllResources().toString());
-            System.out.println(player.getAllBuildings().toString());
         }
     }
 

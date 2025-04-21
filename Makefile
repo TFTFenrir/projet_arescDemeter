@@ -3,7 +3,7 @@ all : ares_random ares_interactive demeter_random demeter_interactive
 clean : 
 	rm -Rf classes
 	rm -Rf docs
-	rm -f *.jar
+	rm -f Ares_Random.jar Ares_Interactive.jar Demeter_Random.jar Demeter_Interactive.jar
 	
 docs : 
 	javadoc -sourcepath src -subpackages game game_util play -d docs

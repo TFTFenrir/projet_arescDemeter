@@ -75,7 +75,7 @@ public class PlayerTest {
     public void testRemoveResource(){
         player1.addResource(silver, 1);
         player1.removeResource(silver, 1);
-        assertEquals(player1.getAllResources().get(silver), 0);    
+        assertEquals(player1.getAllResources().get(silver), null);    
     }
 
     @Test
@@ -89,7 +89,7 @@ public class PlayerTest {
     public void testRemoveBuilding(){
         player1.addBuilding(farm, 1);
         player1.removeBuilding(farm, 1);
-        assertEquals(player1.getAllBuildings().get(farm), 0);
+        assertEquals(player1.getAllBuildings().get(farm), null);
     }
 
     @Test
