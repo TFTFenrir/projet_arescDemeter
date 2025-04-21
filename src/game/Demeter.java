@@ -274,7 +274,7 @@ public class Demeter extends Game {
         System.out.println("Entrez le nombre de joueurs : ");
         int nbPlayers = sc.nextInt();
         this.nbPlayers = nbPlayers;
-        this.players = this.namePlayers(nbPlayers);
+        this.players = Arrays.asList(this.namePlayers(nbPlayers));
         System.out.println("Entrez la taille du plateau : ");
         int size = sc.nextInt();
         this.board = new Board(size);
