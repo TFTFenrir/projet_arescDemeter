@@ -43,11 +43,11 @@ public class Demeter extends Game {
     protected Actions[] actions = {
         buildFarmAction,
         buildPortAction,
+        buildExploitationAction,
         tradeWithPortAction,
         tradeWithoutPortAction,
         playThiefAction,
         buyThiefAction,
-        buildExploitationAction
     };
     
 
@@ -173,14 +173,44 @@ public class Demeter extends Game {
     }
 
     /**
-     * Play a turn
-     * @param player the player who will play the turn
+     * method to play a turn
+     * @param player the player who plays
      * @param n the number of the turn
+     * The method displays the player who plays and the actions possible
      */
-    public void playATurn(Player player, int n) {
-        System.out.println("###   Tour " + n + "   ###");
-        for (int i = 0; i < this.nbPlayers; i++){
-            this.players[i].harvest(this.board);
+    public void playATurn(Player player){
+        System.out.println("###   " + player.getName() + " joue  ###");
+        // Recolter les resources de du joueurs et les afficher
+        player.harvest(this.board);
+        player.showRessources();        
+        // Afficher les actions possibles
+        this.displayActions(player);
+        // Choisir une action
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Entrez le numéro de l'action que vous voulez faire : ");
+        int actionNumber = sc.nextInt();
+        // Executer l'action
+        if (actionNumber >= 0 && actionNumber < actions.length){
+            Actions action = this.actions[actionNumber];
+            if (action.canBeExecuted(player)){
+                if (actionNumber <= 2){
+                    System.out.println("Entrez la position où vous voulez " + action.toString() + " : ");
+                    int x = sc.nextInt();
+                    int y = sc.nextInt();
+                    Position pos = new Position(x, y);
+                    if (action.canBeExecutedAt(this.board, pos, player)){
+                        action.execute(this.board, player, pos);
+                    } 
+                    else {
+                        System.out.println("Cette action ne peut pas être exécutée à cette position");
+                    }
+                Position pos2 = new Position(0, 0); 
+                action.execute(this.board, player, pos2);
+                } 
+                else {
+                System.out.println("Cette action ne peut pas être exécutée");
+                }
+            }
         }
     }
 
@@ -245,7 +275,7 @@ public class Demeter extends Game {
         System.out.println("Entrez le nombre de joueurs : ");
         int nbPlayers = sc.nextInt();
         this.nbPlayers = nbPlayers;
-        //this.players = namePlayers();
+        this.players = super.namePlayers(nbPlayers);
         sc.close();
     }
 
