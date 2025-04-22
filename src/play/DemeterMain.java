@@ -49,24 +49,17 @@ public class DemeterMain {
             System.out.println("Le jeu commence !");
             demeter.startGame();
 
+            // Boucle principale du jeu
+            while (demeter.isWinner() == null) {
+                for (Player player : players) {
+                    demeter.playATurn(player);
+                    demeter.calculateScore(player);
+                    demeter.checkWinner();
+                }
+            }
             
         } catch (Exception e) {
             System.out.println("Une erreur est survenue : " + e.getMessage());
         }
-        // Demeter demeter = new Demeter(5, 2, 4); // Taille du plateau : 5x5, 2 joueurs, 4 voleurs
-        // demeter.startGame();
-        
-
-        // // Boucle principale du jeu
-        // while (demeter.isWinner() == null) {
-        //     for (Player player : demeter.getPlayers()) {
-        //         // Jouer un tour pour chaque joueur
-        //         demeter.playATurn(player);
-        //         // Calculer le score du joueur
-        //         demeter.calculateScore(player);
-        //         // Vérifier si un joueur a gagné
-        //         demeter.checkWinner();
-        //     }
-        // }
     }
 }
