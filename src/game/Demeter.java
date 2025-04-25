@@ -25,8 +25,6 @@ public class Demeter extends Game {
      * Attributes of the class Demeter
      */
     protected int nbThiefs;
-    protected List<Player> players;
-    protected int nbPlayers;
     // Actions availables for the game ---------------------------------
     protected Actions buildFarmAction = new BuildFarmAction();
     protected Actions buildPortAction = new BuildPortAction();
@@ -274,14 +272,13 @@ public class Demeter extends Game {
     /**
      * Start the game
      */
-    public void startGame() {
-        try (Scanner sc = new Scanner(System.in)) {
+    public void startGame(Scanner sc) {
 
             // Tour 1 : du joueur 0 au joueur n-1
             for (int i = 0; i < this.nbPlayers; i++) {
                 this.players.get(i).addResource(new Ore(), 1);
                 this.players.get(i).addResource(new Wood(), 1);
-                System.out.println("Joueur " + (i + 1) + ", entrez la position où vous voulez construire votre ferme : ");
+                System.out.println(this.players.get(i).getName() + ", entrez la position où vous voulez construire votre ferme : ");
                 int x = sc.nextInt();
                 int y = sc.nextInt();
                 Position pos = new Position(x, y);
@@ -298,44 +295,7 @@ public class Demeter extends Game {
                 Position pos = new Position(x, y);
                 actions[0].execute(this.board, this.players.get(i), pos);
             }
-        } catch (Exception e) {
-            System.out.println("Une erreur est survenue : " + e.getMessage());
-        }
-
-        // try (Scanner sc = new Scanner(System.in)) {
-        //     System.out.println("Entrez le nombre de joueurs : ");
-        //     int nbPlayers = sc.nextInt();
-        //     this.nbPlayers = nbPlayers;
-        //     this.players = Arrays.asList(this.namePlayers(nbPlayers));
-        //     System.out.println("Entrez la taille du plateau : ");
-        //     int size = sc.nextInt();
-        //     this.board = new Board(size);
-        //     this.board.generateBoard();
-
-        //     // Tour 1 : du joueur 0 au joueur n-1
-        //     for (int i = 0; i < this.nbPlayers; i++) {
-        //         this.players.get(i).addResource(new Ore(), 1);
-        //         this.players.get(i).addResource(new Wood(), 1);
-        //         System.out.println("Joueur " + (i + 1) + ", entrez la position où vous voulez construire votre ferme : ");
-        //         int x = sc.nextInt();
-        //         int y = sc.nextInt();
-        //         Position pos = new Position(x, y);
-        //         actions[0].execute(this.board, this.players.get(i), pos);
-        //     }
-
-        //     // Tour 2 : du joueur n-1 au joueur 0
-        //     for (int i = this.nbPlayers - 1; i >= 0; i--) {
-        //         this.players.get(i).addResource(new Ore(), 1);
-        //         this.players.get(i).addResource(new Wood(), 1);
-        //         System.out.println("Joueur " + (i + 1) + ", entrez la position où vous voulez construire votre ferme : ");
-        //         int x = sc.nextInt();
-        //         int y = sc.nextInt();
-        //         Position pos = new Position(x, y);
-        //         actions[0].execute(this.board, this.players.get(i), pos);
-        //     }
-        // } catch (Exception e) {
-        //     System.out.println("Une erreur est survenue : " + e.getMessage());
-        // }
+            sc.close();
     }
 
     /**

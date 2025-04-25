@@ -21,7 +21,7 @@ public abstract class Game {
     public Game(int size, int nbPlayers){
         this.board = new Board(size);
         this.nbPlayers = nbPlayers;
-        this.players = new ArrayList<>(nbPlayers);
+        this.players = new ArrayList<Player>();
     }
 
     /**
@@ -69,17 +69,18 @@ public abstract class Game {
      * @param nbPlayers the number of players
      * @return the array of players
      */
-    public Player[] namePlayers(int nbPlayers){
-        Player[] playerArray = new Player[nbPlayers];
+    public void namePlayers(int nbPlayers){
         Scanner sc = new Scanner(System.in);
         for (int i = 0; i < nbPlayers; i++){
             System.out.println("Enter the name of the player " + i + " : ");
             Player player = new Player(sc.nextLine());
             this.players.add(player);
-            playerArray[i] = player;
+        }
+        System.out.println("The players are : ");
+        for (Player player : this.players){
+            System.out.println(player.getName());
         }
         sc.close();
-        return playerArray;
     }
 
 
