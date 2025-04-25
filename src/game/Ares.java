@@ -172,7 +172,6 @@ public class Ares extends Game {
         player.addScore(score);
     }
 
-
     /**
      * method to know if a player is the winner
      * @return the winner
@@ -184,20 +183,20 @@ public class Ares extends Game {
         
         for (int i = 0; i < this.nbPlayers; i++){
             if (this.objective.equals("Conquérir " + conquestGoal + " cases")){
-                if (this.board.getTilesByOwner(this.players[i]) >= conquestGoal){
-                    winner = this.players[i];
+                if (this.board.getTilesByOwner(this.players.get(i)).size() >= conquestGoal){
+                    winner = this.players.get(i);
                 }
             } else if (this.objective.equals("Construire 3 bâtiments")){
-                if (this.players[i].countOfBuilding().size() >= 3){
-                    winner = this.players[i];
+                if (this.players.get(i).countOfBuilding() >= 3){
+                    winner = this.players.get(i);
                 }
             } else if (this.objective.equals("Capturer 1 île")){
-                if (this.board.getIslandsByOwner(this.players[i]) >= 1){
-                    winner = this.players[i];
+                if (this.board.getIslandsByOwner(this.players.get(i)).size() >= 1){
+                    winner = this.players.get(i);
                 }
             } else if (this.objective.equals("Avoir 20 guerriers installés")){
-                if (this.board.countOfWarriorInCampOrInArmyByPlayer(this.players[i]) >= 20){
-                    winner = this.players[i];
+                if (this.board.countOfWarriorInCampOrInArmyByPlayer(this.players.get(i)) >= 20){
+                    winner = this.players.get(i);
                 }
             }
         }
@@ -215,26 +214,26 @@ public class Ares extends Game {
         this.board = new Board(size);
         this.board.generateBoard();
         for (int i = 0; i < this.nbPlayers; i++) {
-            this.players[i].addResource(new Warrior(),1);
-            this.players[i].addResource(new Wood(),1);
-            this.players[i].addResource(new Sheep(),1);
-            this.players[i].addResource(new Wheat(),1);
+            this.players.get(i).addResource(new Warrior(),1);
+            this.players.get(i).addResource(new Wood(),1);
+            this.players.get(i).addResource(new Sheep(),1);
+            this.players.get(i).addResource(new Wheat(),1);
             System.out.println("Entrez la position où vous voulez construire 1er votre armée : ");
             int x = sc.nextInt();
             int y = sc.nextInt();
             Position pos = new Position(x, y);
-            actions[0].execute(this.board, this.players[i], pos);  
+            actions[0].execute(this.board, this.players.get(i), pos);  
         }
         for (int i = this.nbPlayers; i > 0; i--) {
-            this.players[i].addResource(new Warrior(),1);
-            this.players[i].addResource(new Wood(),1);
-            this.players[i].addResource(new Sheep(),1);
-            this.players[i].addResource(new Wheat(),1);
+            this.players.get(i).addResource(new Warrior(),1);
+            this.players.get(i).addResource(new Wood(),1);
+            this.players.get(i).addResource(new Sheep(),1);
+            this.players.get(i).addResource(new Wheat(),1);
             System.out.println("Entrez la position où vous voulez construire votre 2e armée : ");
             int x = sc.nextInt();
             int y = sc.nextInt();
             Position pos = new Position(x, y);
-            this.actions[0].execute(this.board, this.players[i], pos);  
+            this.actions[0].execute(this.board, this.players.get(i), pos);  
         }
         System.out.println("Que la partie commence !");
         sc.close();
