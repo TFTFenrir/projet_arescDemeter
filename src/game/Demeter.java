@@ -273,7 +273,7 @@ public class Demeter extends Game {
      * Start the game
      */
     public void startGame(){
-        try (Scanner sc = new Scanner(System.in)) {
+        Scanner sc = new Scanner(System.in);
             // Tour 1 : du joueur 0 au joueur n-1
             for (int i = 0; i < this.nbPlayers; i++) {
                 this.players.get(i).addResource(new Ore(), 1);
@@ -296,9 +296,6 @@ public class Demeter extends Game {
                 actions[0].execute(this.board, this.players.get(i), pos);
             }
             sc.close();
-        } catch (Exception e) {
-            System.out.println("Une erreur est survenue : " + e.getMessage());
-        }
     }
 
     /**
