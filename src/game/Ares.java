@@ -2,9 +2,8 @@ package game;
 
 import game_util.*;
 import game_util.actions.*;
+import game_util.building.*;
 import game_util.resource.*;
-import game_util.building.Camp;
-import game_util.building.Army;
 import java.util.*;
 
 /**
@@ -15,9 +14,6 @@ public class Ares extends Game {
     /**
      * attribute of the class
      */
-    protected Board board;
-    protected int nbPlayers;
-    protected Player[] players;
     protected String objective;
     // Actions availables for the game ---------------------------------
     protected Actions buildArmyActions = new BuildArmyAction();
@@ -45,7 +41,29 @@ public class Ares extends Game {
      */
     public Ares(int size, int nbPlayers){
         super(size, nbPlayers);
+        this.objective = null;
+    }
+
+    /**
+     * give us the objective of the game
+     * @return the objective of the game
+     */
+    public String getObjective() {
+        return this.objective;
+    }
+
+    /**
+     * update the objective of the game
+     */
+    public void setObjective(String objective) {
         this.objective = chooseObjective();
+    }
+
+    /**
+     * method to display the objective
+     */
+    public void displayObjective() {
+        System.out.println("L'objectif de la partie est : " + this.objective);
     }
 
     /**
@@ -121,8 +139,8 @@ public class Ares extends Game {
     public String chooseObjective() {
         List<String> objectives = new ArrayList<>();
 
-        int boardSize = this.board.getSize();
-        int conquestGoal = (int) ((Math.pow(boardSize, 2)) * (1 / 9));
+        int boardSize = board.getSize();
+        int conquestGoal = (int) ((Math.pow(boardSize, 2)) * (1 / 9.0));
 
         objectives.add("Conquérir " + conquestGoal + " cases");
         objectives.add("Construire 3 bâtiments");
@@ -132,7 +150,6 @@ public class Ares extends Game {
         int alea = (int) (Math.random() * objectives.size());
         return objectives.get(alea);
     }
-
 
     /**
      * method to calculate the score of a player
@@ -167,15 +184,15 @@ public class Ares extends Game {
         
         for (int i = 0; i < this.nbPlayers; i++){
             if (this.objective.equals("Conquérir " + conquestGoal + " cases")){
-                if (this.board.getTilesByOwner(this.players[i]).size() >= conquestGoal){
+                if (this.board.getTilesByOwner(this.players[i]) >= conquestGoal){
                     winner = this.players[i];
                 }
             } else if (this.objective.equals("Construire 3 bâtiments")){
-                if (this.players[i].countOfBuilding() >= 3){
+                if (this.players[i].countOfBuilding().size() >= 3){
                     winner = this.players[i];
                 }
             } else if (this.objective.equals("Capturer 1 île")){
-                if (this.board.getIslandsByOwner(this.players[i]).size() >= 1){
+                if (this.board.getIslandsByOwner(this.players[i]) >= 1){
                     winner = this.players[i];
                 }
             } else if (this.objective.equals("Avoir 20 guerriers installés")){

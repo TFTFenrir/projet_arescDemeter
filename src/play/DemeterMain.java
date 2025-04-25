@@ -1,10 +1,9 @@
 package play;
 
-import java.util.Scanner;
-
 import game.Demeter;
 import game_util.Board;
 import game_util.Player;
+import java.util.Scanner;
 
 public class DemeterMain {
 
