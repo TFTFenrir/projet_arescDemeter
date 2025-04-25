@@ -35,7 +35,7 @@ public class DemeterMain {
             System.out.println("Voici le plateau de jeu : ");
             board.displayBoard();
             System.out.println("Le jeu commence !");
-            demeter.startGame(sc);
+            demeter.startGame();
 
             // Boucle principale du jeu
             while (demeter.isWinner() == null) {
