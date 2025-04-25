@@ -116,6 +116,24 @@ public abstract class Game {
     }
 
     /**
+     * Checks if one player has enough points to win the game
+     * If one player has 12 points, launches a function to announce the winner
+     */
+    public void checkWinner() {
+        Player winner = isWinner();
+        if (winner != null) {
+            announceWinner(winner);
+        }
+    }
+        
+
+    /* Announces the winner of the game and ends the game */
+    public void announceWinner(Player winner) {
+        System.out.println("Le joueur " + winner.getName() + " a gagné la partie !");
+        System.exit(0);
+    }
+
+    /**
      * play a turn
      * @param player the player who will play the turn
      * @param n the number of the turn

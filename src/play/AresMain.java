@@ -1,6 +1,8 @@
 package play;
 
 import game.Ares;
+import game_util.Board;
+import game_util.Player;
 import java.util.*;
 
 public class AresMain {
@@ -25,12 +27,31 @@ public class AresMain {
             int size = sc.nextInt();
 
             Ares ares = new Ares(size, nbPlayers);
-            ares.setObjective(ares.getObjective());
 
+            // Affiche et défini l'objectif du jeu
+            ares.setObjective(ares.getObjective());
             System.out.println("Voici l'objectif du jeu : ");
             System.out.println(ares.getObjective());
             
+            // Affiche le plateau de jeu généré
+            Board board = ares.getBoard();
+            board.generateBoard();
+            System.out.println("Voici le plateau de jeu : ");
+            board.displayBoard();
+            System.out.println("Le jeu commence !");
+            ares.startGame();
 
+            // Boucle principale du jeu
+            while (ares.isWinner() == null) {
+                for (Player player : ares.getPlayers()) {
+                    ares.playATurn(player);
+                    ares.calculateScore(player);
+                    ares.checkWinner();
+                }
+            }
+
+        } catch (Exception e) {
+            System.out.println("Une erreur est survenue : " + e.getMessage());
         }
     }
 

@@ -15,7 +15,6 @@ import game_util.building.Farm;
 import game_util.resource.*;
 import java.util.Map;
 import java.util.Scanner;
-import java.util.*;
 /**
  * class to represent the game Demeter
  */
@@ -249,24 +248,6 @@ public class Demeter extends Game {
             score += 4;
         }
         player.addScore(score);
-    }
-
-    /**
-     * Checks if one player has enough points to win the game
-     * If one player has 12 points, launches a function to announce the winner
-     */
-    public void checkWinner() {
-        Player winner = isWinner();
-        if (winner != null) {
-            announceWinner(winner);
-        }
-    }
-        
-
-    /* Announces the winner of the game and ends the game */
-    public void announceWinner(Player winner) {
-        System.out.println("Le joueur " + winner.getName() + " a gagné la partie !");
-        System.exit(0);
     }
 
     /**
