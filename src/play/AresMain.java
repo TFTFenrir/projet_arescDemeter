@@ -18,7 +18,7 @@ public class AresMain {
              * (ne sait pas ce qu'est ares)
              */
 
-            boolean isFinished = false;
+
             System.out.println("-------------------------");
             System.out.println("Bienvenue dans Ares !");
             System.out.println("-------------------------");
@@ -28,31 +28,29 @@ public class AresMain {
             do { 
                 if (sc.hasNextInt()) {
                     nbPlayers = sc.nextInt();
-                    if (nbPlayers <= 0) {
-                        System.out.println("Nombre Invalide. Veuillez entrer un nombre entier positif.");
+                    if (nbPlayers <= 1) {
+                        System.out.println("Nombre invalide. Veuillez entrer un entier strictement supérieur à 1.");
                     }
                 } else {
-                    System.out.println("Nombre Invalide. Veuillez entrer un nombre entier positif.");
-                    sc.next(); 
+                    System.out.println("Entrée invalide. Veuillez entrer un entier strictement supérieur à 1.");
+                    sc.next(); // Consomme l'entrée invalide
                 }
             } while (nbPlayers <= 1);
-            
 
             System.out.println("Entrez la taille du plateau : ");
             int size = 0;
             do { 
                 if (sc.hasNextInt()) {
                     size = sc.nextInt();
-                    if (size <= 0) {
-                        System.out.println("Taille Invalide. Veuillez entrer un nombre entier positif.");
+                    if (size <= 1) {
+                        System.out.println("Taille invalide. Veuillez entrer un entier strictement supérieur à 1.");
                     }
                 } else {
-                    System.out.println("Taille Invalide. Veuillez entrer un nombre entier positif.");
-                    sc.next(); 
+                    System.out.println("Entrée invalide. Veuillez entrer un entier strictement supérieur à 1.");
+                    sc.next(); // Consomme l'entrée invalide
                 }
             } while (size <= 1);
             
-
             Ares ares = new Ares(size, nbPlayers);
 
             ares.namePlayers(nbPlayers);
@@ -71,15 +69,11 @@ public class AresMain {
             ares.startGame();
 
             // Boucle principale du jeu
-            while (!isFinished) {
+            while (ares.isWinner() == null) {
                 for (Player player : ares.getPlayers()) {
                     ares.playATurn(player);
                     ares.calculateScore(player);
                     ares.checkWinner();
-                    if(ares.isWinner() != null) {
-                        isFinished = true;
-                        break;
-                    }
                 }
             }
             sc.close();

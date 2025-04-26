@@ -2,15 +2,8 @@ package game_util;
 
 import game_util.building.*;
 import java.util.*;
-import game_util.resource.Ore;
-import game_util.resource.Resource;
-import game_util.resource.SecretWeapon;
-import game_util.resource.Sheep;
-import game_util.resource.Thief;
-import game_util.resource.Warrior;
-import game_util.resource.Wheat;
-import game_util.resource.Wood;
-import game_util.tile.Tile;
+import game_util.resource.*;
+import game_util.tile.*;
 
 /**
  * Class to represent a player in the game

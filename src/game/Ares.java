@@ -24,6 +24,7 @@ public class Ares extends Game {
     protected Actions attackANeighborActions = new AttackANeighborAction();
     protected Actions buySecretWeaponActions = new BuySecretWeaponAction();
     protected Actions tradeWithoutPortActions = new TradeWithoutPortAction();
+    protected Actions NothingAction = new NothingAction();
     // ------------------------------------------------------------------
     protected Actions[] actions = {
         buildArmyActions,
@@ -33,7 +34,8 @@ public class Ares extends Game {
         add5WarriorsInArmyOrInACampActions,
         attackANeighborActions,
         buySecretWeaponActions,
-        tradeWithoutPortActions
+        tradeWithoutPortActions,
+        NothingAction
     };
 
     /** 
@@ -80,41 +82,57 @@ public class Ares extends Game {
      * @param n the number of the turn
      * The method displays the player who plays and the actions possible
      */
-    public void playATurn(Player player){
+    public void playATurn(Player player) {
         System.out.println("###   " + player.getName() + " joue  ###");
-        // Recolter les resources de du joueurs et les afficher
+        // Récolter les ressources du joueur et les afficher
         player.harvest(this.board);
-        player.showRessources();        
+        player.showRessources();
         // Afficher les actions possibles
         this.displayActions(player);
-        // Choisir une action
+    
         Scanner sc = new Scanner(System.in);
-        System.out.println("Entrez le numéro de l'action que vous voulez faire : ");
-        int actionNumber = sc.nextInt();
-        // Executer l'action
-        if (actionNumber >= 0 && actionNumber < actions.length){
-            Actions action = this.actions[actionNumber];
-            if (action.canBeExecuted(player)){
-                if (actionNumber <= 5){
-                    System.out.println("Entrez la position où vous voulez " + action.toString() + " : ");
-                    int x = sc.nextInt();
-                    int y = sc.nextInt();
-                    Position pos = new Position(x, y);
-                    if (action.canBeExecutedAt(this.board, pos, player)){
-                        action.execute(this.board, player, pos);
-                    } 
-                    else {
-                        System.out.println("Cette action ne peut pas être exécutée à cette position");
+        Actions action = null;
+        int actionNumber = -1;
+    
+        // Redemander une action tant qu'elle ne peut pas être exécutée
+        do {
+            System.out.println("Entrez le numéro de l'action que vous voulez faire : ");
+            if (sc.hasNextInt()) {
+                actionNumber = sc.nextInt();
+                if (actionNumber >= 0 && actionNumber < actions.length) {
+                    action = this.actions[actionNumber];
+                    if (!action.canBeExecuted(player)) {
+                        System.out.println("Cette action ne peut pas être exécutée. Veuillez en choisir une autre.");
                     }
-                Position pos2 = new Position(0, 0); 
-                action.execute(this.board, player, pos2);
-                } 
-                else {
-                System.out.println("Cette action ne peut pas être exécutée");
+                } else {
+                    System.out.println("Numéro d'action invalide. Veuillez entrer un numéro valide.");
                 }
+            } else {
+                System.out.println("Entrée invalide. Veuillez entrer un numéro d'action.");
+                sc.next(); // Consomme l'entrée invalide
             }
+        } while (action == null || !action.canBeExecuted(player));
+    
+        // Si l'action nécessite une position
+        if (actionNumber <= 5) {
+            Position pos;
+            do {
+                System.out.println("Entrez la position où vous voulez " + action.toString() + " : ");
+                int x = sc.nextInt();
+                int y = sc.nextInt();
+                pos = new Position(x, y);
+                if (!action.canBeExecutedAt(this.board, pos, player)) {
+                    System.out.println("Cette action ne peut pas être exécutée à cette position. Veuillez entrer une position valide.");
+                } else {
+                    action.execute(this.board, player, pos);
+                    break;
+                }
+            } while (true);
+        } else {
+            // Exécuter l'action sans position
+            Position pos = new Position(0, 0); // Position par défaut
+            action.execute(this.board, player, pos);
         }
-        sc.close();
     }
     
     /**
@@ -246,7 +264,6 @@ public class Ares extends Game {
             actions[0].execute(this.board, this.players.get(i), pos);
             board.displayBoard();
         }
-        sc.close();
     }
 
 
