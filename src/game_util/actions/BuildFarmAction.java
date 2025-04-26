@@ -55,7 +55,7 @@ public class BuildFarmAction implements Actions {
     public void execute(Board board, Player player, Position pos) {
         Farm farm = new Farm();
         if (canBeExecuted(player) && canBeExecutedAt(board, pos, player)) {
-            player.removeResource(new Ore() , 1);
+            player.removeResource(new Wood() , 1);
             player.removeResource(new Ore(), 1);
             board.setTileOwner(pos, player);
             board.setTileBuilding(pos, farm);
