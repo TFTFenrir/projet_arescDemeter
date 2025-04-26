@@ -24,8 +24,6 @@ ares_random :
 ares_interactive :
 	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/*.java -d classes
 	java -classpath classes play.AresMain
-	jar cvfe Ares_Interactive.jar play.AresMain -C classes .
-	java -jar Ares_Interactive.jar
 
 demeter_random :
 	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/*.java -d classes
@@ -36,9 +34,7 @@ demeter_random :
 demeter_interactive :
 	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/*.java -d classes
 	java -classpath classes play.DemeterMain
-	jar cvfe Demeter_Interactive.jar play.DemeterMain -C classes .
-	java -jar Demeter_Interactive.jar
-
+	
 
 
 

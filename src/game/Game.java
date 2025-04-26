@@ -72,11 +72,11 @@ public abstract class Game {
     public void namePlayers(int nbPlayers){
         Scanner sc = new Scanner(System.in);
         for (int i = 0; i < nbPlayers; i++){
-            System.out.println("Enter the name of the player " + i + " : ");
+            System.out.println("Entrez le nom du joueur " + i + " : ");
             Player player = new Player(sc.nextLine());
             this.players.add(player);
         }
-        System.out.println("The players are : ");
+        System.out.println("Les joueurs sont : ");
         for (Player player : this.players){
             System.out.println(player.getName());
         }
