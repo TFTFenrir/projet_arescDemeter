@@ -7,6 +7,7 @@ import java.io.*;
 
 import game_util.resource.*;
 import game_util.building.*;
+import game_util.tile.Tile; 
 
 public class PlayerTest {
     
@@ -120,6 +121,100 @@ public class PlayerTest {
                         "Silver : 10\r\n" + //
                         "Wood : 5", outContent.toString().trim());
 
+    }
+    @Test
+    public void testAddScore() {
+        assertEquals(0, player1.getScore());
+        player1.addScore(10);
+        assertEquals(10, player1.getScore());
+    }
+
+    @Test
+    public void testCanPlayerTradeWithoutPort() {
+        assertFalse(player1.canPlayerTradeWithoutPort());
+        player1.addResource(silver, 4);
+        assertTrue(player1.canPlayerTradeWithoutPort());
+    }
+
+    @Test
+    public void testCanPlayerTradeWithPort() {
+        assertFalse(player1.canPlayerTradeWithPort());
+        player1.addResource(silver, 3);
+        assertTrue(player1.canPlayerTradeWithPort());
+    }
+
+    @Test
+    public void testShowBuilding() {
+        ByteArrayOutputStream outContent = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(outContent));
+
+        player1.addBuilding(farm, 2);
+        player1.showBuilding();
+
+        assertEquals("Le joueur Player1 possède les batîments suivantes :\r\n" + //
+                     "Farm : 2", outContent.toString().trim());
+    }
+
+    @Test
+    public void testGetWarriorCount() {
+        assertEquals(0, player1.getWarriorCount());
+        player1.addResource(new Warrior(), 5);
+        assertEquals(5, player1.getWarriorCount());
+    }
+
+    @Test
+    public void testCreateResource() {
+        Resource ore = player1.createResource("Ore");
+        assertNotNull(ore);
+        assertEquals("Ore", ore.getName());
+
+        Resource invalidResource = player1.createResource("Invalid");
+        assertNull(invalidResource);
+    }
+
+    @Test
+    public void testExchangeRessources() {
+        player1.addResource(silver, 3);
+        player1.exchangeRessources("Silver", "Wood");
+
+        assertEquals(0, player1.getQuantityOfResource(silver));
+        assertEquals(1, player1.getQuantityOfResource(new Wood()));
+    }
+
+    @Test
+    public void testExchangeRessourcesWithPort() {
+        player1.addBuilding(new Port(), 1);
+        player1.addResource(silver, 2);
+        player1.exchangeRessourcesWithPort("Silver", "Wood");
+
+        assertEquals(0, player1.getQuantityOfResource(silver));
+        assertEquals(1, player1.getQuantityOfResource(new Wood()));
+    }
+
+    @Test
+    public void testAdd5Warrior() {
+        player1.addResource(new Ore(), 2);
+        player1.addResource(new Sheep(), 2);
+        player1.addResource(new Wheat(), 1);
+
+        player1.add5Warrior();
+
+        assertEquals(5, player1.getQuantityOfResource(new Warrior()));
+        assertEquals(0, player1.getQuantityOfResource(new Ore()));
+        assertEquals(0, player1.getQuantityOfResource(new Sheep()));
+        assertEquals(0, player1.getQuantityOfResource(new Wheat()));
+    }
+
+    @Test
+    public void testBuySecretWeapon() {
+        player1.addResource(new Wheat(), 1);
+        player1.addResource(new Wood(), 1);
+
+        player1.buySecretWeapon();
+
+        assertEquals(1, player1.getQuantityOfResource(new SecretWeapon()));
+        assertEquals(0, player1.getQuantityOfResource(new Wheat()));
+        assertEquals(0, player1.getQuantityOfResource(new Wood()));
     }
     
 }

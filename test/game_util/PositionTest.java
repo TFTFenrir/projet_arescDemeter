@@ -43,5 +43,98 @@ public class PositionTest {
         String notAPosition = "Not a Position";
         assertFalse(position.equals(notAPosition));
     }
+
+    @Test
+    public void testAskPositionValidInput() {
+        // Simule une entrée utilisateur valide
+        String simulatedInput = "4 7\n";
+        System.setIn(new java.io.ByteArrayInputStream(simulatedInput.getBytes()));
+        
+        Position position = Position.askPosition();
+        assertEquals(4, position.getX());
+        assertEquals(7, position.getY());
+    }
+
+    @Test
+    public void testAskPositionInvalidInputNonNumeric() {
+        // Simule une entrée utilisateur non valide (non numérique)
+        String simulatedInput = "a b\n";
+        System.setIn(new java.io.ByteArrayInputStream(simulatedInput.getBytes()));
+
+        Exception exception = assertThrows(NumberFormatException.class, () -> {
+            Position.askPosition();
+        });
+        assertNotNull(exception);
+    }
+
+    @Test
+    public void testAskPositionInvalidInputMissingCoordinates() {
+        // Simule une entrée utilisateur non valide (coordonnées manquantes)
+        String simulatedInput = "5\n";
+        System.setIn(new java.io.ByteArrayInputStream(simulatedInput.getBytes()));
+
+        Exception exception = assertThrows(ArrayIndexOutOfBoundsException.class, () -> {
+            Position.askPosition();
+        });
+        assertNotNull(exception);
+    }
+
+    @Test
+    public void testAskPositionEmptyInput() {
+        // Simule une entrée utilisateur vide
+        String simulatedInput = "\n";
+        System.setIn(new java.io.ByteArrayInputStream(simulatedInput.getBytes()));
+
+        Exception exception = assertThrows(NumberFormatException.class, () -> {
+            Position.askPosition();
+        });
+        assertNotNull(exception);
+    }
+
+    @Test
+    public void testToString() {
+        // Vérifie que la méthode toString retourne la représentation correcte
+        Position position = new Position(3, 5);
+        assertEquals("(3, 5)", position.toString());
+
+        Position position2 = new Position(0, 0);
+        assertEquals("(0, 0)", position2.toString());
+    }
+
+    @Test
+    public void testEqualsSameInstance() {
+        // Vérifie que la méthode equals retourne true pour la même instance
+        Position position = new Position(4, 4);
+        assertTrue(position.equals(position));
+    }
+
+    @Test
+    public void testEqualsNullObject() {
+        // Vérifie que la méthode equals retourne false pour un objet null
+        Position position = new Position(2, 2);
+        assertFalse(position.equals(null));
+    }
+
+    @Test
+    public void testAskPositionBoundaryValues() {
+        // Simule une entrée utilisateur avec des valeurs limites
+        String simulatedInput = "0 0\n";
+        System.setIn(new java.io.ByteArrayInputStream(simulatedInput.getBytes()));
+
+        Position position = Position.askPosition();
+        assertEquals(0, position.getX());
+        assertEquals(0, position.getY());
+    }
+
+    @Test
+    public void testAskPositionNegativeValues() {
+        // Simule une entrée utilisateur avec des valeurs négatives
+        String simulatedInput = "-3 -7\n";
+        System.setIn(new java.io.ByteArrayInputStream(simulatedInput.getBytes()));
+
+        Position position = Position.askPosition();
+        assertEquals(-3, position.getX());
+        assertEquals(-7, position.getY());
+    }
 }
 
