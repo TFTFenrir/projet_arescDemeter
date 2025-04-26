@@ -322,6 +322,7 @@ public class Player{
         this.addResource(resourceToReceiveObj, 1);
     
         System.out.println("Échange effectué : 3 " + resourceToTradeObj.getName() + " contre 1 " + resourceToReceiveObj.getName());
+        System.out.println("Ressources restantes : " + this.allResources.get(resourceToTradeObj) + " " + resourceToTradeObj.getName() + " et " + this.allResources.get(resourceToReceiveObj) + " " + resourceToReceiveObj.getName());
     }
 
     /**

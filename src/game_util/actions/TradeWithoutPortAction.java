@@ -25,7 +25,7 @@ public class TradeWithoutPortAction implements Actions {
      */
     public boolean canBeExecuted(Player player) {
         for (Map.Entry<Resource, Integer> entry : player.getAllResources().entrySet()){
-            if (entry.getValue() > nbMinRessourcesToTradeWithoutAPort){
+            if (entry.getValue() >= nbMinRessourcesToTradeWithoutAPort){
                 return true; // Return True if one of the resources can be trade
             }
         }
@@ -54,10 +54,8 @@ public class TradeWithoutPortAction implements Actions {
             try (Scanner scanner = new Scanner(System.in)) {
                 System.out.println("Entrez le nom de la ressource que vous voulez échanger (quantité >= 3) : ");
                 String resourceToTrade = scanner.nextLine().trim();
-                
                 System.out.println("Entrez le nom de la ressource que vous voulez recevoir : ");
                 String resourceToReceive = scanner.nextLine().trim();
-                
                 player.exchangeRessources(resourceToTrade, resourceToReceive);
             }
         }

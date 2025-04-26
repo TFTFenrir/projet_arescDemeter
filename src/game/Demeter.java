@@ -203,9 +203,9 @@ public class Demeter extends Game {
                     else {
                         System.out.println("Cette action ne peut pas être exécutée à cette position");
                     }
+                } 
                 Position pos2 = new Position(0, 0); 
                 action.execute(this.board, player, pos2);
-                }
             } 
             else {
                 System.out.println("Cette action ne peut pas être exécutée");
