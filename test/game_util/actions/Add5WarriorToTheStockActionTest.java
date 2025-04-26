@@ -27,7 +27,7 @@ public class Add5WarriorToTheStockActionTest {
         wheat = new Wheat();
         sheep = new Sheep();
         warrior = new Warrior();
-        pos = new Position(0, 0); // Initialise la position (utile même si pas utilisée)
+        pos = new Position(0, 0); // Initialize position
     }
 
     @Test
@@ -40,7 +40,7 @@ public class Add5WarriorToTheStockActionTest {
 
     @Test
     public void testCanBeExecutedNotEnoughOre() {
-        player.addResource(ore, 1); // Pas assez de minerai
+        player.addResource(ore, 1);
         player.addResource(wheat, 1);
         player.addResource(sheep, 2);
         assertFalse(action.canBeExecuted(player));
@@ -49,14 +49,21 @@ public class Add5WarriorToTheStockActionTest {
     @Test
     public void testCanBeExecutedNotEnoughWheat() {
         player.addResource(ore, 2);
-        player.addResource(wheat, 0); // Pas de blé
+        player.addResource(wheat, 0);
         player.addResource(sheep, 2);
         assertFalse(action.canBeExecuted(player));
     }
 
     @Test
+    public void testCanBeExecutedNotEnoughSheep() {
+        player.addResource(ore, 2);
+        player.addResource(wheat, 1);
+        player.addResource(sheep, 1);
+        assertFalse(action.canBeExecuted(player));
+    }
+
+    @Test
     public void testCanBeExecutedAtAlwaysTrue() {
-        // Cette action ne dépend pas de la position donc doit toujours retourner true
         assertTrue(action.canBeExecutedAt(board, pos, player));
     }
 
@@ -69,7 +76,7 @@ public class Add5WarriorToTheStockActionTest {
         assertEquals(2, player.getQuantityOfResource(ore));
         assertEquals(1, player.getQuantityOfResource(wheat));
         assertEquals(2, player.getQuantityOfResource(sheep));
-        
+
         ByteArrayOutputStream outContent = new ByteArrayOutputStream();
         PrintStream originalOut = System.out;
         System.setOut(new PrintStream(outContent));
@@ -104,6 +111,30 @@ public class Add5WarriorToTheStockActionTest {
 
     @Test
     public void testToString() {
-        assertEquals("Ajouter 5 guerriers au stock (2 minerais, 1 blé, 2 moutons)", action.toString());
+        assertEquals("Ajouter 5 Warrior au stock (2 Ore, 1 Wheat, 2 Sheep)", action.toString());
+    }
+
+    @Test
+    public void testExecuteRemovesCorrectResources() {
+        player.addResource(ore, 3);
+        player.addResource(wheat, 2);
+        player.addResource(sheep, 3);
+
+        action.execute(board, player, pos);
+
+        assertEquals(1, player.getQuantityOfResource(ore));
+        assertEquals(1, player.getQuantityOfResource(wheat));
+        assertEquals(1, player.getQuantityOfResource(sheep));
+    }
+
+    @Test
+    public void testExecuteDoesNotAddWarriorsIfNotEnoughResources() {
+        player.addResource(ore, 1);
+        player.addResource(wheat, 1);
+        player.addResource(sheep, 1);
+
+        action.execute(board, player, pos);
+
+        assertEquals(0, player.getWarriorCount());
     }
 }

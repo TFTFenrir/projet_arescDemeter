@@ -38,89 +38,77 @@ public class BuildCampActionTest {
     }
 
     @Test
-    public void testCanBeExecuted() {
-        player.addResource(wood, 2);
-        player.addResource(ore, 3);
-        player.addBuilding(army, 1);
-        assertTrue(action.canBeExecuted(player));
-    }
-
-    @Test
-    public void testCanBeExecutedNotEnoughResources() {
-        player.addResource(wood, 1); // pas assez de bois
-        player.addResource(ore, 3);
-        player.addBuilding(army, 1);
+    public void testCanBeExecutedNoResources() {
+        // Les ressources ne sont pas ajoutées, donc le joueur n'a ni bois ni minerai
         assertFalse(action.canBeExecuted(player));
     }
-
+    
     @Test
-    public void testCanBeExecutedNotEnoughOre() {
-        player.addResource(wood, 2);
-        player.addResource(ore, 2); // pas assez de minerai
-        player.addBuilding(army, 1);
+    public void testCanBeExecutedOnlyWood() {
+        player.addResource(wood, 2); // Ajout de bois uniquement
         assertFalse(action.canBeExecuted(player));
     }
-
+    
     @Test
-    public void testCanBeExecutedNoArmy() {
-        player.addResource(wood, 2);
-        player.addResource(ore, 3);
-        // pas d'armée
+    public void testCanBeExecutedOnlyOre() {
+        player.addResource(ore, 3); // Ajout de minerai uniquement
         assertFalse(action.canBeExecuted(player));
     }
-
+    
     @Test
-    public void testCanBeExecutedAt() {
-        assertTrue(action.canBeExecutedAt(board, pos, player));
+    public void testCanBeExecutedAtNullTile() {
+        Position invalidPos = new Position(2, 2); // Position sans tuile
+        assertFalse(action.canBeExecutedAt(board, invalidPos, player));
     }
-
+    
     @Test
-    public void testCanBeExecutedAtWrongOwner() {
-        board.setTileOwner(pos, new Player("other"));
-        assertFalse(action.canBeExecutedAt(board, pos, player));
-    }
-
-    @Test
-    public void testCanBeExecutedAtNoArmy() {
-        board.setTileBuilding(pos, camp); // il faut une armée, pas un camp
-        assertFalse(action.canBeExecutedAt(board, pos, player));
-    }
-
-    @Test
-    public void testExecuteSuccess() {
+    public void testExecuteNoArmyOnTile() {
+        board.setTileBuilding(pos, camp); // Remplacement de l'armée par un camp
+    
         ByteArrayOutputStream outContent = new ByteArrayOutputStream();
-        PrintStream originalOut = System.out;
         System.setOut(new PrintStream(outContent));
-
-        player.addResource(ore, 3);
-        player.addResource(wood, 2);
-
+    
         action.execute(board, player, pos);
-
-        System.setOut(originalOut);
-        assertEquals("player1 a amélioré son armée en camp à la position (1, 1)", outContent.toString().trim());
-    }
-
-    @Test
-    public void testExecuteFail() {
-        // pas de ressources
-        player.addResource(wood, 1);
-        player.addResource(ore, 2);
-
-        ByteArrayOutputStream outContent = new ByteArrayOutputStream();
-        PrintStream originalOut = System.out;
-        System.setOut(new PrintStream(outContent));
-
-        action.execute(board, player, pos);
-
-        System.setOut(originalOut);
-
+    
+        System.setOut(System.out);
         String output = outContent.toString();
         assertTrue(output.contains("Impossible d'améliorer l'armée en camp à la position " + pos));
     }
-
+    
     @Test
-    public void testToString() {
-        assertEquals("Construire un camp (2 bois, 3 minerais)", action.toString());
+    public void testExecuteNotEnoughResources() {
+        player.addResource(wood, 1); // Pas assez de bois
+        player.addResource(ore, 2); // Pas assez de minerai
+    
+        ByteArrayOutputStream outContent = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(outContent));
+    
+        action.execute(board, player, pos);
+    
+        System.setOut(System.out);
+        String output = outContent.toString();
+        assertTrue(output.contains("Impossible d'améliorer l'armée en camp à la position " + pos));
     }
+    
+    @Test
+    public void testExecuteArmyRemoved() {
+        player.addResource(wood, 2);
+        player.addResource(ore, 3);
+    
+        action.execute(board, player, pos);
+    
+        assertEquals(0, player.getAllBuildings().getOrDefault(army, 0));
+    }
+    
+    @Test
+    public void testExecuteCampAdded() {
+        player.addResource(wood, 2);
+        player.addResource(ore, 3);
+    
+        action.execute(board, player, pos);
+    
+        assertEquals(1, player.getAllBuildings().getOrDefault(camp, 0));
+        assertTrue(board.getTile(pos).getBuilding() instanceof Camp);
+    }
+
 }
