@@ -203,40 +203,49 @@ public class Ares extends Game {
         return winner;
     }
 
-    public void startGame(){
+    public void startGame() {
         Scanner sc = new Scanner(System.in);
-        System.out.println("Entrez le nombre de joueurs : ");
-        int nbPlayers = sc.nextInt();
-        this.nbPlayers = nbPlayers;
-        this.namePlayers(nbPlayers);
-        System.out.println("Entrez la taille du plateau : ");
-        int size = sc.nextInt();
-        this.board = new Board(size);
-        this.board.generateBoard();
         for (int i = 0; i < this.nbPlayers; i++) {
-            this.players.get(i).addResource(new Warrior(),1);
-            this.players.get(i).addResource(new Wood(),1);
-            this.players.get(i).addResource(new Sheep(),1);
-            this.players.get(i).addResource(new Wheat(),1);
-            System.out.println("Entrez la position où vous voulez construire 1er votre armée : ");
-            int x = sc.nextInt();
-            int y = sc.nextInt();
-            Position pos = new Position(x, y);
-            actions[0].execute(this.board, this.players.get(i), pos);  
+            this.players.get(i).addResource(new Warrior(), 1);
+            this.players.get(i).addResource(new Wood(), 1);
+            this.players.get(i).addResource(new Sheep(), 1);
+            this.players.get(i).addResource(new Wheat(), 1);
+    
+            System.out.println("| " + this.players.get(i).getName() + " | Entrez la position où vous voulez construire votre 1ère armée (ligne, colonne): ");
+            Position pos;
+            do {
+                int x = sc.nextInt();
+                int y = sc.nextInt();
+                pos = new Position(x, y);
+                if (!actions[0].canBeExecutedAt(this.board, pos, this.players.get(i))) {
+                    System.out.println("Position invalide. Veuillez entrer une position valide.");
+                }
+            } while (!actions[0].canBeExecutedAt(this.board, pos, this.players.get(i)));
+    
+            actions[0].execute(this.board, this.players.get(i), pos);
+            board.displayBoard();
         }
-        for (int i = this.nbPlayers; i > 0; i--) {
-            this.players.get(i).addResource(new Warrior(),1);
-            this.players.get(i).addResource(new Wood(),1);
-            this.players.get(i).addResource(new Sheep(),1);
-            this.players.get(i).addResource(new Wheat(),1);
-            System.out.println("Entrez la position où vous voulez construire votre 2e armée : ");
-            int x = sc.nextInt();
-            int y = sc.nextInt();
-            Position pos = new Position(x, y);
-            this.actions[0].execute(this.board, this.players.get(i), pos);  
+    
+        for (int i = this.nbPlayers -1; i >= 0; i--) {
+            this.players.get(i).addResource(new Warrior(), 1);
+            this.players.get(i).addResource(new Wood(), 1);
+            this.players.get(i).addResource(new Sheep(), 1);
+            this.players.get(i).addResource(new Wheat(), 1);
+    
+            System.out.println("| " + this.players.get(i).getName() + " | Entrez la position où vous voulez construire votre 2e armée : ");
+            Position pos;
+            do {
+                int x = sc.nextInt();
+                int y = sc.nextInt();
+                pos = new Position(x, y);
+                if (!actions[0].canBeExecutedAt(this.board, pos, this.players.get(i))) {
+                    System.out.println("Position invalide. Veuillez entrer une position valide.");
+                }
+            } while (!actions[0].canBeExecutedAt(this.board, pos, this.players.get(i)));
+    
+            actions[0].execute(this.board, this.players.get(i), pos);
+            board.displayBoard();
         }
-        System.out.println("Que la partie commence !");
-        sc.close();
     }
 
 
