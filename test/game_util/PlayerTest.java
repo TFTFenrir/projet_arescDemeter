@@ -7,7 +7,6 @@ import java.io.*;
 
 import game_util.resource.*;
 import game_util.building.*;
-import game_util.tile.Tile; 
 
 public class PlayerTest {
     
