@@ -1,7 +1,5 @@
 package game_util;
 
-import game_util.building.*;
-import game_util.resource.*;
 import game_util.tile.*;
 import game_util.tile.aquatique.*;
 import game_util.tile.terrestre.*;
