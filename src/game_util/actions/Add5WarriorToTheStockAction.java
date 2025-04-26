@@ -2,8 +2,6 @@ package game_util.actions;
 
 import game_util.*;
 import game_util.resource.*;
-import java.util.*;
-
 /**
  * class to represent the action of adding 5 warriors to the stock
  */
@@ -22,23 +20,9 @@ public class Add5WarriorToTheStockAction implements Actions {
      * @return true if the action is possible, false otherwise
      */
     public boolean canBeExecuted(Player player) {
-        Map<Resource, Integer> resources = player.getAllResources();
-        boolean hasEnoughOre = false;
-        boolean hasEnoughWheat = false;
-        boolean hasEnoughSheep = false;
-
-        for (Map.Entry<Resource, Integer> entry : resources.entrySet()) {
-            if (entry.getKey() instanceof Ore) {
-                hasEnoughOre = entry.getValue() >= nbMinToAdd5WarriorOre;
-            }
-            if (entry.getKey() instanceof Wheat) {
-                hasEnoughWheat = entry.getValue() >= nbMinToAdd5WarriorWheat;
-            }
-            if (entry.getKey() instanceof Sheep) {
-                hasEnoughSheep = entry.getValue() >= nbMinToAdd5WarriorSheep;
-            }
-        }
-        return hasEnoughOre && hasEnoughWheat && hasEnoughSheep;
+        return player.hasResource(new Ore(), nbMinToAdd5WarriorOre) &&
+               player.hasResource(new Wheat(), nbMinToAdd5WarriorWheat) &&
+               player.hasResource(new Sheep(), nbMinToAdd5WarriorSheep);
     }
     
     /**

@@ -21,15 +21,9 @@ public class BuySecretWeaponAction implements Actions {
      * @return true if the action is possible, false otherwise
      */
     public boolean canBeExecuted(Player player) {
-        Ore ore = new Ore();
-        Wheat wheat = new Wheat();
-        Wood wood = new Wood();
-        // Map<Resource, Integer> resources = player.getAllResources();
-
-        boolean hasEnoughOre = player.getQuantityOfResource(ore) >= nbMinOreToBuySecretWeapon; //resources.getOrDefault(new Ore(), 0) >= nbMinOreToBuySecretWeapon;
-        boolean hasEnoughWood = player.getQuantityOfResource(wood) >= nbMinWoodToBuySecretWeapon; //resources.getOrDefault(new Wood(), 0) >= nbMinWoodToBuySecretWeapon;
-        boolean hasEnoughWheat = player.getQuantityOfResource(wheat) >= nbMinWheatToBuySecretWeapon; //resources.getOrDefault(new Wheat(), 0) >= nbMinWheatToBuySecretWeapon;
-        return hasEnoughOre && hasEnoughWood && hasEnoughWheat;
+        return player.hasResource(new Ore(), nbMinOreToBuySecretWeapon) &&
+               player.hasResource(new Wood(), nbMinWoodToBuySecretWeapon) &&
+               player.hasResource(new Wheat(), nbMinWheatToBuySecretWeapon);
     }
 
     /**

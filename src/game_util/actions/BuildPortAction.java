@@ -4,7 +4,6 @@ import game_util.*;
 import game_util.building.Port;
 import game_util.resource.*;
 import game_util.tile.terrestre.Terrestrial;
-import java.util.Map;
 
 /**
  * action to build a port
@@ -20,18 +19,8 @@ public class BuildPortAction implements Actions {
      * @return true if the action is possible, false otherwise
      */
     public boolean canBeExecuted(Player player) {
-        Map<Resource, Integer> resources = player.getAllResources();
-        boolean hasEnoughWood = false;
-        boolean hasEnoughSheep = false ;
-        for (Map.Entry<Resource, Integer> entry : resources.entrySet()){
-            if (entry.getKey() instanceof Wood){
-                hasEnoughWood = entry.getValue() >= nbMinWoodToBuildPort;
-            }
-            if (entry.getKey() instanceof Sheep){
-                hasEnoughSheep = entry.getValue() >= nbMinSheepToBuildPort;
-            }
-        }
-        return hasEnoughWood && hasEnoughSheep;
+        return player.hasResource(new Wood(), nbMinWoodToBuildPort) &&
+               player.hasResource(new Sheep(), nbMinSheepToBuildPort);
     }
 
     /**

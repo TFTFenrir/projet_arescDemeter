@@ -4,7 +4,6 @@ import game_util.*;
 import game_util.building.*;
 import game_util.resource.*;
 import game_util.tile.terrestre.Terrestrial;
-import java.util.*;
 
 /**
  * Action to build an army
@@ -17,27 +16,10 @@ public class BuildArmyAction implements Actions {
      * @return true if the action is possible, false otherwise
      */
     public boolean canBeExecuted(Player player) {
-        Map<Resource, Integer> resources = player.getAllResources();
-        boolean hasEnoughWheat = false;
-        boolean hasEnoughWood = false;
-        boolean hasEnoughSheep = false;
-        boolean hasEnoughWarrior = false;
-
-        for (Map.Entry<Resource, Integer> entry : resources.entrySet()) {
-            if (entry.getKey() instanceof Warrior) {
-                hasEnoughWarrior = entry.getValue() >= Army.nbMinToBuildArmyWarrior;
-            }
-            if (entry.getKey() instanceof Wheat) {
-                hasEnoughWheat = entry.getValue() >= Army.nbMinToBuildArmyWheat;
-            }
-            if (entry.getKey() instanceof Wood) {
-                hasEnoughWood = entry.getValue() >= Army.nbMinToBuildArmyWood;
-            }
-            if (entry.getKey() instanceof Sheep) {
-                hasEnoughSheep = entry.getValue() >= Army.nbMinToBuildArmySheep;
-            }
-        }
-        return hasEnoughWarrior && hasEnoughWheat && hasEnoughWood && hasEnoughSheep;
+        return player.hasResource(new Warrior(), Army.nbMinToBuildArmyWarrior) &&
+               player.hasResource(new Wheat(), Army.nbMinToBuildArmyWheat) &&
+               player.hasResource(new Wood(), Army.nbMinToBuildArmyWood) &&
+               player.hasResource(new Sheep(), Army.nbMinToBuildArmySheep);
     }
 
     /**

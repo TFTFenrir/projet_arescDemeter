@@ -80,6 +80,7 @@ public abstract class Game {
         for (Player player : this.players){
             System.out.println(player.getName());
         }
+        sc.close();
     }
 
 

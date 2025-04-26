@@ -4,7 +4,6 @@ import game_util.*;
 import game_util.building.*;
 import game_util.resource.*;
 import game_util.tile.aquatique.Sea;
-import java.util.Map;
 
 /**
  * action to build a farm
@@ -22,18 +21,8 @@ public class BuildFarmAction implements Actions {
      * @return boolean if the farm can be built
      */
     public boolean canBeExecuted(Player player) {
-        Map<Resource, Integer> resources = player.getAllResources();
-        boolean hasEnoughOre = false;
-        boolean hasEnoughWood = false;
-        for (Map.Entry<Resource, Integer> entry : resources.entrySet()) {
-            if (entry.getKey() instanceof Ore) {
-                hasEnoughOre = entry.getValue() >= nbMinOreToBuildFarm;
-            }
-            if (entry.getKey() instanceof Wood) {
-                hasEnoughWood = entry.getValue() >= nbMinWoodToBuildFarm;
-            }
-        }
-        return hasEnoughOre && hasEnoughWood;
+        return player.hasResource(new Ore(), nbMinOreToBuildFarm) && 
+               player.hasResource(new Wood(), nbMinWoodToBuildFarm);
     }
 
     /**

@@ -16,25 +16,13 @@ public class BuildCampAction implements Actions {
      * @return boolean if the camp can be built with the resources of the player
      */
     public boolean canBeExecuted(Player player) {
-        Map<Resource, Integer> resources = player.getAllResources();
         Map<Building, Integer> batiments = player.getAllBuildings();
-        boolean hasArmy = false;
-        boolean hasEnoughOre = false;
-        boolean hasEnoughWood = false;
+        boolean hasArmy = batiments.entrySet().stream()
+                                   .anyMatch(entry -> entry.getKey() instanceof Army);
 
-        for (Map.Entry<Building, Integer> entry : batiments.entrySet()) {
-            if (entry.getKey() instanceof Army) {
-                hasArmy = true;
-            }
-        }
-        for (Map.Entry<Resource, Integer> entry : resources.entrySet()) {
-            if (entry.getKey() instanceof Wood) {
-                hasEnoughWood = entry.getValue() >= Camp.nbMinToBuildCampWood;
-            }
-            if (entry.getKey() instanceof Ore) {
-                hasEnoughOre = entry.getValue() >= Camp.nbMinToBuildCampOre;
-            }
-        }
+        boolean hasEnoughWood = player.hasResource(new Wood(), Camp.nbMinToBuildCampWood);
+        boolean hasEnoughOre = player.hasResource(new Ore(), Camp.nbMinToBuildCampOre);
+
         return hasEnoughOre && hasEnoughWood && hasArmy;
     }
 

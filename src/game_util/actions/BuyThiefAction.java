@@ -4,11 +4,9 @@ import game_util.Board;
 import game_util.Player;
 import game_util.Position;
 import game_util.resource.Ore;
-import game_util.resource.Resource;
 import game_util.resource.Thief;
 import game_util.resource.Wheat;
 import game_util.resource.Wood;
-import java.util.Map;
 
 /**
  * Action to buy a thief
@@ -29,26 +27,14 @@ public class BuyThiefAction implements Actions{
      * @param player the player who wants to do the action
      * @return true if the action is possible, false otherwise
      */
-    public boolean canBeExecuted(Player player){
-        boolean hasEnoughOre = false;
-        boolean hasEnoughWood = false;
-        boolean hasEnoughWheat = false;
-        if (this.nbThiefs > 0){
-            Map<Resource, Integer> resources = player.getAllResources();
-            for (Map.Entry<Resource, Integer> entry : resources.entrySet()){
-                if (entry.getKey() instanceof Ore){
-                    hasEnoughOre = entry.getValue() >= nbMinOreToBuyThief;
-                }
-                if (entry.getKey() instanceof Wood){
-                    hasEnoughWood = entry.getValue() >= nbMinWoodToBuyThief;
-                }
-                if (entry.getKey() instanceof Wheat){
-                    hasEnoughWheat = entry.getValue() >= nbMinWheatToBuyThief;
-                }
-            }
+    public boolean canBeExecuted(Player player) {
+        if (this.nbThiefs > 0) {
+            return player.hasResource(new Ore(), nbMinOreToBuyThief) &&
+                   player.hasResource(new Wood(), nbMinWoodToBuyThief) &&
+                   player.hasResource(new Wheat(), nbMinWheatToBuyThief);
         }
-        return hasEnoughOre && hasEnoughWood && hasEnoughWheat;        
-    }     
+        return false;
+    }
 
      /**
      * check if the action is possible
