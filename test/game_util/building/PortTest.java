@@ -7,6 +7,7 @@ import game_util.resource.*;
 import game_util.*;
 import game_util.tile.aquatique.*;
 import game_util.tile.terrestre.*;
+import java.io.ByteArrayInputStream;
 
 
 public class PortTest {
@@ -287,5 +288,82 @@ public class PortTest {
 
         // Vérifie que le port peut être construit sur l'île
         assertTrue(port.canBuildPortOnIsland(board, player));
+    }
+
+    @Test
+    public void testAskPositionValidForPort() {
+        String input = "3 3\n";
+        ByteArrayInputStream in = new ByteArrayInputStream(input.getBytes());
+        System.setIn(in); // Replace System.in with our input stream
+
+        Position result = Position.askPosition(); // Assuming Position.askPosition() reads and returns a Position object
+
+        player.addResource(new Wood(), 2); // Add necessary resources
+        player.addResource(new Sheep(), 3); // Add necessary resources
+
+        board.putTile(new Position(3, 3), new Forest());
+        board.putTile(new Position(3, 4), new Sea()); // Ensure aquatic tile is nearby
+
+        assertEquals(new Position(3, 3), result);
+        assertTrue(port.canBuildAt(board, result));
+        assertTrue(port.isAquaticTileNextTo(board, result));
+        assertTrue(port.canBuild(player));
+    }
+
+    @Test
+    public void testAskPositionInvalidForPort() {
+        String input = "4 4\n";
+        ByteArrayInputStream in = new ByteArrayInputStream(input.getBytes());
+        System.setIn(in); // Replace System.in with our input stream
+
+        Position result = Position.askPosition(); // Assuming Position.askPosition() reads and returns a Position object
+
+        player.addResource(new Wood(), 1); // Add insufficient resources
+        player.addResource(new Sheep(), 1); // Add insufficient resources
+
+        board.putTile(new Position(4, 4), new Mountain());
+        board.putTile(new Position(4, 5), new Forest()); // No aquatic tile nearby
+
+        assertEquals(new Position(4, 4), result);
+        assertFalse(port.canBuildAt(board, result));
+        assertFalse(port.isAquaticTileNextTo(board, result));
+        assertFalse(port.canBuild(player));
+    }
+
+    @Test
+    public void testAskPositionValidWithAquaticTile() {
+        String input = "5 5\n";
+        ByteArrayInputStream in = new ByteArrayInputStream(input.getBytes());
+        System.setIn(in); // Replace System.in with our input stream
+
+        Position result = Position.askPosition(); // Assuming Position.askPosition() reads and returns a Position object
+
+        player.addResource(new Wood(), 2); // Add necessary resources
+        player.addResource(new Sheep(), 2); // Add necessary resources
+
+        board.putTile(new Position(5, 5), new Pasture());
+        board.putTile(new Position(5, 6), new Sea()); // Ensure aquatic tile is nearby
+
+        assertEquals(new Position(5, 5), result);
+        assertTrue(port.canBuildAt(board, result));
+        assertTrue(port.isAquaticTileNextTo(board, result));
+        assertTrue(port.canBuild(player));
+    }
+
+    @Test
+    public void testAskPositionInvalidWithoutResources() {
+        String input = "6 6\n";
+        ByteArrayInputStream in = new ByteArrayInputStream(input.getBytes());
+        System.setIn(in); // Replace System.in with our input stream
+
+        Position result = Position.askPosition(); // Assuming Position.askPosition() reads and returns a Position object
+
+        board.putTile(new Position(6, 6), new Forest());
+        board.putTile(new Position(6, 7), new Sea()); // Ensure aquatic tile is nearby
+
+        assertEquals(new Position(6, 6), result);
+        assertTrue(port.canBuildAt(board, result));
+        assertTrue(port.isAquaticTileNextTo(board, result));
+        assertFalse(port.canBuild(player)); // Player lacks resources
     }
 }

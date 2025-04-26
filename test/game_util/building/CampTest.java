@@ -7,6 +7,7 @@ import game_util.*;
 import game_util.resource.*;
 import game_util.tile.*;
 import game_util.tile.terrestre.*;
+import java.io.ByteArrayInputStream;
 
 public class CampTest {
 
@@ -77,6 +78,36 @@ public class CampTest {
         player.addResource(new Ore(), 3);
         player.addBuilding(army, 1);
         assertTrue(camp.canBuild(player));
+    }
+
+    @Test
+    public void testAskPositionValid() {
+        String input = "2 2\n";
+        ByteArrayInputStream in = new ByteArrayInputStream(input.getBytes());
+        System.setIn(in); // Replace System.in with our input stream
+
+        Position result = Position.askPosition(); // Assuming Position.askPosition() reads and returns a Position object
+
+        player.addResource(new Wood(), 2); // Add necessary resources
+        player.addResource(new Ore(), 3); // Add necessary resources
+
+        assertEquals(new Position(2, 2), result);
+        assertTrue(camp.canBuildAt(board, result));
+    }
+
+    @Test
+    public void testAskPositionInvalid() {
+        String input = "0 0\n";
+        ByteArrayInputStream in = new ByteArrayInputStream(input.getBytes());
+        System.setIn(in); // Replace System.in with our input stream
+
+        Position result = Position.askPosition(); // Assuming Position.askPosition() reads and returns a Position object
+
+        player.addResource(new Wood(), 2); // Add necessary resources
+        player.addResource(new Ore(), 3); // Add necessary resources
+
+        assertEquals(new Position(0, 0), result);
+        assertFalse(camp.canBuildAt(board, result));
     }
 
 }
