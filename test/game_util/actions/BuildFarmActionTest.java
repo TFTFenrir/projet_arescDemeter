@@ -4,6 +4,7 @@ import game_util.*;
 import game_util.building.Farm;
 import game_util.resource.*;
 import game_util.tile.terrestre.*;
+import game_util.tile.aquatique.Sea;
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -46,5 +47,23 @@ public class BuildFarmActionTest {
         player.addResource(new Ore(), 1);
         action.execute(board, player, position);
         assertTrue(board.getTile(position).getBuilding() instanceof Farm);
+    }
+
+    @Test
+    public void testToString() {
+    assertEquals("Construire une ferme (1 Wood, 1 Ore)", action.toString());
+}
+    
+    @Test
+    public void testCannotExecuteOnSea() {
+        board.putTile(new Position(3, 3), new Sea());
+        assertFalse(action.canBeExecutedAt(board, new Position(3, 3), player));
+    }
+    
+    @Test
+    public void testCannotExecuteOnOccupiedTile() {
+        board.putTile(new Position(1, 1), new Field());
+        board.getTile(new Position(1, 1)).setOwner(player);
+        assertFalse(action.canBeExecutedAt(board, new Position(1, 1), player));
     }
 }

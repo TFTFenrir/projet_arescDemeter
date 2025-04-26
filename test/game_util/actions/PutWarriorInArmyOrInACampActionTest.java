@@ -83,7 +83,33 @@ public class PutWarriorInArmyOrInACampActionTest {
     }
 
     @Test
+    public void testExecuteFailureDueToInvalidPosition() {
+        Position invalidPosition = new Position(0, 0);
+        board.putTile(invalidPosition, new Field());
+
+        action.execute(board, player, invalidPosition);
+
+        // Vérifie que le joueur n'a pas perdu de guerrier
+        assertEquals(2, player.getQuantityOfResource(new Warrior()));
+    }
+
+    @Test
+    public void testExecuteFailureDueToNotEnoughWarriors() {
+        player.removeResource(new Warrior(), 2); // Remove all warriors
+
+        action.execute(board, player, armyPosition);
+
+        Army army = (Army) board.getTile(armyPosition).getBuilding();
+
+        // Vérifie que le nombre de guerriers dans l'armée n'a pas changé
+        assertEquals(3, army.getNbWarrior());
+
+        // Vérifie que le joueur n'a pas perdu de guerrier
+        assertEquals(0, player.getQuantityOfResource(new Warrior()));
+    }
+
+    @Test
     public void testToString() {
-        assertEquals("Mettre un guerrier dans une armée ou dans un camp", action.toString());
+        assertEquals("Mettre un warrior dans une armée ou dans un camp", action.toString());
     }
 }
