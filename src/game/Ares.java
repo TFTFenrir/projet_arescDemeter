@@ -123,11 +123,12 @@ public class Ares extends Game {
                 int x = sc.nextInt();
                 int y = sc.nextInt();
                 pos = new Position(x, y);
-                if (!action.canBeExecutedAt(this.board, pos, player)) {
-                    System.out.println("Cette action ne peut pas être exécutée à cette position. Veuillez entrer une position valide.");
 
+                if (x < 0 || x >= this.board.getSize() || y < 0 || y >= this.board.getSize()) {
+                    System.out.println("Position invalide. Les coordonnées doivent être comprises entre 0 et " + (this.board.getSize() - 1) + ".");
+                } else if (!action.canBeExecutedAt(this.board, pos, player)) {
+                    System.out.println("Cette action ne peut pas être exécutée à cette position. Veuillez entrer une position valide.");
                 } else {
-                    action.execute(this.board, player, pos);
                     break;
                 }
             } while (!action.canBeExecutedAt(this.board, pos, player));
@@ -165,7 +166,7 @@ public class Ares extends Game {
 
         objectives.add("Conquérir " + conquestGoal + " cases");
         objectives.add("Construire 3 bâtiments");
-        objectives.add("Capturer 1 île");
+        objectives.add("Capturer 2 îles");
         objectives.add("Avoir 20 guerriers installés");
 
         int alea = (int) (Math.random() * objectives.size());
@@ -185,7 +186,7 @@ public class Ares extends Game {
             score = this.board.getTilesByOwner(player).size();
         } else if (this.objective.equals("Construire 3 bâtiments")){
             score = player.countOfBuilding(); 
-        } else if (this.objective.equals("Capturer 1 île")){
+        } else if (this.objective.equals("Capturer 2 îles")){
             score = this.board.getIslandsByOwner(player).size();
         } else if (this.objective.equals("Avoir 20 guerriers installés")){
             score = this.board.countOfWarriorInCampOrInArmyByPlayer(player);
@@ -211,8 +212,8 @@ public class Ares extends Game {
                 if (this.players.get(i).countOfBuilding() >= 3){
                     winner = this.players.get(i);
                 }
-            } else if (this.objective.equals("Capturer 1 île")){
-                if (this.board.getIslandsByOwner(this.players.get(i)).size() >= 1){
+            } else if (this.objective.equals("Capturer 2 îles")){
+                if (this.board.getIslandsByOwner(this.players.get(i)).size() >= 2){
                     winner = this.players.get(i);
                 }
             } else if (this.objective.equals("Avoir 20 guerriers installés")){
@@ -244,6 +245,7 @@ public class Ares extends Game {
             } while (!actions[0].canBeExecutedAt(this.board, pos, this.players.get(i)));
     
             actions[0].execute(this.board, this.players.get(i), pos);
+            board.setOwnerForAllTilesOfAnIsland(players.get(i));
             board.displayBoard();
         }
     
@@ -265,6 +267,7 @@ public class Ares extends Game {
             } while (!actions[0].canBeExecutedAt(this.board, pos, this.players.get(i)));
     
             actions[0].execute(this.board, this.players.get(i), pos);
+            board.setOwnerForAllTilesOfAnIsland(players.get(i));
             board.displayBoard();
         }
     }

@@ -263,6 +263,20 @@ public class Board{
     }
 
     /**
+     * get the owner of a tile
+     * @param pos the position of the tile
+     * @return the owner of the tile
+     */
+    public void setOwnerForAllTilesOfAnIsland(Player player) {
+        List<List<Position>> island = this.getIslandsByOwner(player);
+        for (List<Position> positions : island) {
+            for (Position pos : positions) {
+                this.setTileOwner(pos, player);
+            }
+        }
+    }
+
+    /**
      * set the building of a tile
      * @param pos the position of the tile
      * @param building the building to put on the tile

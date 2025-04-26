@@ -70,7 +70,6 @@ public class AresMain {
             System.out.println("\t\t┃             Le jeu commence !              ┃");
             System.out.println("\t\t┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛");
 
-            
             ares.startGame();
 
             // Boucle principale du jeu
