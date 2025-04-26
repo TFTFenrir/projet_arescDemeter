@@ -7,6 +7,7 @@ import game_util.tile.terrestre.*;
 
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
+import java.io.ByteArrayInputStream;
 
 public class FarmTest {
 
@@ -74,6 +75,30 @@ public class FarmTest {
         player.addResource(ore, 1);
         player.addResource((wood), 1);
         assertTrue(farm.canBuild(player));
+    }
+
+    @Test
+    public void testAskPositionValid() {
+        String input = "2 2\n";
+        ByteArrayInputStream in = new ByteArrayInputStream(input.getBytes());
+        System.setIn(in); // Replace System.in with our input stream
+
+        Position result = Exemple.askPosition(); // Assuming Exemple.askPosition() reads and returns a Position object
+
+        assertEquals(new Position(2, 2), result);
+        assertTrue(farm.canBuildAt(board, result));
+    }
+
+    @Test
+    public void testAskPositionInvalid() {
+        String input = "0 0\n";
+        ByteArrayInputStream in = new ByteArrayInputStream(input.getBytes());
+        System.setIn(in); // Replace System.in with our input stream
+
+        Position result = Position.askPosition(); // Assuming Exemple.askPosition() reads and returns a Position object
+
+        assertEquals(new Position(0, 0), result);
+        assertFalse(farm.canBuildAt(board, result));
     }
 
 }

@@ -1,5 +1,7 @@
 package game_util;
 
+import java.util.Scanner;
+
 /**
  * The Position class represents a position on the Othello board with x and y coordinates.
  * It provides methods to retrieve the coordinates and to compare two positions.
@@ -58,6 +60,17 @@ public class Position {
      */
     public String toString() {
         return "(" + this.X + ", " + this.Y + ")";
+    }
+
+    public static Position askPosition() {
+        try (Scanner scanner = new Scanner(System.in)) {
+            System.out.print("Enter the position (x y): ");
+            String input = scanner.nextLine();
+            String[] parts = input.split(" ");
+            int x = Integer.parseInt(parts[0]);
+            int y = Integer.parseInt(parts[1]);
+            return new Position(x, y);
+        }
     }
 
 }
