@@ -73,4 +73,26 @@ public class TerrestrialTest {
         terrestrial.displayTile();
         assertEquals("Te", outContent.toString().trim());
     }
+    /**
+     * Tests the harvest method.
+     * Ensures that resources are added to the owner when the tile is harvested.
+     */
+    @Test
+    public void testHarvestWithOwner() {
+        terrestrial.setOwner(player);
+        player.addResource(resource, 0); // Initialize resource count to 0
+        terrestrial.harvest();
+        assertEquals(1, player.countOfResource()); // Check if 1 resource is added
+    }
+
+    /**
+     * Tests the harvest method when there is no owner.
+     * Ensures that no resources are added and no exceptions are thrown.
+     */
+    @Test
+    public void testHarvestWithoutOwner() {
+        terrestrial.harvest();
+        // No owner, so no resources should be added
+        assertEquals(0, player.countOfResource()); // Check if resource count remains 0
+    }
 }

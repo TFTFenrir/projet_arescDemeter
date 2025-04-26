@@ -72,4 +72,28 @@ public class AquatiqueTest {
         aquatique.displayTile();
         assertEquals("Aq", outContent.toString().trim());
     }
+
+    @Test
+    public void testHarvest() {
+        player = new Player("Player1");
+        aquatique.setOwner(player);
+        int initialResourceCount = player.countOfResource();
+
+        aquatique.harvest();
+
+        assertEquals(initialResourceCount + 1, player.countOfResource());
+    }
+
+    @Test
+    public void testHarvestWithoutOwner() {
+        Exception exception = assertThrows(NullPointerException.class, () -> {
+            aquatique.harvest();
+        });
+
+        String expectedMessage = "Cannot invoke \"game_util.Player.addResource(...)\" because \"this.owner\" is null";
+        String actualMessage = exception.getMessage();
+
+        assertTrue(actualMessage.contains(expectedMessage));
+    }
 }
+
