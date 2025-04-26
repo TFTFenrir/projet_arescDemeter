@@ -112,5 +112,42 @@ public class TileTest {
         assertEquals("Pl", outContent.toString().trim());
     }
 
+    @Test
+    public void testSetOwnerWithNull() {
+        tile.setOwner(null);
+        assertEquals(null, tile.getOwner());
+    }
+
+    @Test
+    public void testSetBuildingWithNull() {
+        tile.setBuilding(null);
+        assertEquals(null, tile.getBuilding());
+    }
+
+    @Test
+    public void testDisplayTileWithShortName() {
+        Tile shortNameTile = new Terrestrial(ore, "A");
+        ByteArrayOutputStream outContent = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(outContent));
+        shortNameTile.displayTile();
+        assertEquals("A", outContent.toString().trim());
+    }
+
+    @Test
+    public void testDisplayTileWithEmptyName() {
+        Tile emptyNameTile = new Terrestrial(ore, "");
+        ByteArrayOutputStream outContent = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(outContent));
+        emptyNameTile.displayTile();
+        assertEquals("", outContent.toString().trim());
+    }
+
+    @Test
+    public void testHarvestMethod() {
+        assertThrows(UnsupportedOperationException.class, () -> {
+            tile.harvest();
+        });
+    }
+
 
 }
