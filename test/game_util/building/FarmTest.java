@@ -83,7 +83,10 @@ public class FarmTest {
         ByteArrayInputStream in = new ByteArrayInputStream(input.getBytes());
         System.setIn(in); // Replace System.in with our input stream
 
-        Position result = Exemple.askPosition(); // Assuming Exemple.askPosition() reads and returns a Position object
+        Position result = Position.askPosition(); // Assuming Exemple.askPosition() reads and returns a Position object
+
+        player.addResource(ore, 1);
+        player.addResource(wood, 1);
 
         assertEquals(new Position(2, 2), result);
         assertTrue(farm.canBuildAt(board, result));
@@ -96,6 +99,9 @@ public class FarmTest {
         System.setIn(in); // Replace System.in with our input stream
 
         Position result = Position.askPosition(); // Assuming Exemple.askPosition() reads and returns a Position object
+
+        player.addResource(ore, 1);
+        player.addResource(wood, 1);
 
         assertEquals(new Position(0, 0), result);
         assertFalse(farm.canBuildAt(board, result));
