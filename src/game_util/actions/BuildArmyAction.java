@@ -51,7 +51,6 @@ public class BuildArmyAction implements Actions {
             board.setTileBuilding(pos, army);
             player.addBuilding(army, 1);
             System.out.println(player.getName() + " a construit une armée à la position " + pos);
-            board.setOwnerForAllTilesOfAnIsland(player);
         }
         else{
             System.out.println("Impossible de construire une armée à la position " + pos);

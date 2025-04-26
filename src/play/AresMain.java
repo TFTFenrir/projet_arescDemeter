@@ -11,13 +11,6 @@ public class AresMain {
 
         // Initialisation du jeu
         try (Scanner sc = new Scanner(System.in)) {
-            
-            /**
-             * appeler le début de la méthode startGame() ci dessus pour initialiser un jeu Ares
-             * conforme à ce qu'à demander l'utilisateur car on ne peut pas appeler ares.startGame() sinon
-             * (ne sait pas ce qu'est ares)
-             */
-
 
             System.out.println("\t\t┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓");
             System.out.println("\t\t┃       Bienvenue dans le jeu Ares !         ┃");
