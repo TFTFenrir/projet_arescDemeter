@@ -182,7 +182,7 @@ public class Demeter extends Game {
         System.out.println("###   " + player.getName() + " joue  ###");
         // Recolter les resources de du joueurs et les afficher
         player.harvest(this.board);
-        player.showRessources();        
+        player.showRessources();      
         // Afficher les actions possibles
         this.displayActions(player);
         // Choisir une action
@@ -255,29 +255,30 @@ public class Demeter extends Game {
      */
     public void startGame(){
         Scanner sc = new Scanner(System.in);
-            // Tour 1 : du joueur 0 au joueur n-1
-            for (int i = 0; i < this.nbPlayers; i++) {
-                this.players.get(i).addResource(new Ore(), 1);
-                this.players.get(i).addResource(new Wood(), 1);
-                System.out.println(this.players.get(i).getName() + ", entrez la position où vous voulez construire votre ferme : ");
-                int x = sc.nextInt();
-                int y = sc.nextInt();
-                Position pos = new Position(x, y);
-                actions[0].execute(this.board, this.players.get(i), pos);
-            }
-
-            // Tour 2 : du joueur n-1 au joueur 0
-            for (int i = this.nbPlayers - 1; i >= 0; i--) {
-                this.players.get(i).addResource(new Ore(), 1);
-                this.players.get(i).addResource(new Wood(), 1);
-                System.out.println("Joueur " + (i + 1) + ", entrez la position où vous voulez construire votre ferme : ");
-                int x = sc.nextInt();
-                int y = sc.nextInt();
-                Position pos = new Position(x, y);
-                actions[0].execute(this.board, this.players.get(i), pos);
-            }
-            sc.close();
-    }
+        // Tour 1 : du joueur 0 au joueur n-1
+        for (int i = 0; i < this.nbPlayers; i++) {
+            this.players.get(i).addResource(new Ore(), 1);
+            this.players.get(i).addResource(new Wood(), 1);
+            System.out.println(this.players.get(i).getName() + ", entrez la position où vous voulez construire votre ferme : ");
+            int x = sc.nextInt();
+            int y = sc.nextInt();
+            Position pos = new Position(x, y);
+            actions[0].execute(this.board, this.players.get(i), pos);
+            this.board.displayBoard();
+        }
+        // Tour 2 : du joueur n-1 au joueur 0
+        for (int i = this.nbPlayers - 1; i >= 0; i--) {
+            this.players.get(i).addResource(new Ore(), 1);
+            this.players.get(i).addResource(new Wood(), 1);
+            System.out.println(this.players.get(i).getName() + ", entrez la position où vous voulez construire votre ferme : ");
+            int x = sc.nextInt();
+            int y = sc.nextInt();
+            Position pos = new Position(x, y);
+            actions[0].execute(this.board, this.players.get(i), pos);
+            this.board.displayBoard();
+        }
+    } 
+    
 
     /**
      * method to display the actions possible for a player
