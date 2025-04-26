@@ -32,6 +32,7 @@ public class Demeter extends Game {
     protected Actions playThiefAction = new PlayThiefAction();
     protected Actions buyThiefAction = new BuyThiefAction();
     protected Actions buildExploitationAction = new BuildExploitationAction();
+    protected Scanner sc = new Scanner(System.in);
     // ------------------------------------------------------------------
     protected Actions[] actions = {
         buildFarmAction,
@@ -53,6 +54,7 @@ public class Demeter extends Game {
     public Demeter(int size, int nbPlayers, int nbThiefs){
         super(size, nbPlayers);
         this.nbThiefs = nbThiefs;
+        this.sc = new Scanner(System.in);
     }
 
     /**
@@ -128,25 +130,22 @@ public class Demeter extends Game {
      */
     public void useThief(Player player) {
         Resource resource = null;
-        String resourceToSteal = null;
-        try (java.util.Scanner scanner = new java.util.Scanner(System.in)) {
-            System.out.println("Quelle ressource voulez-vous voler ? (Options: Ore, Wood, Wheat)");
-            resourceToSteal = scanner.nextLine().trim();
-
-            switch (resourceToSteal.toLowerCase()) {
-                case "ore":
-                    resource = new Ore();
-                    break;
-                case "wood":
-                    resource = new Wood();
-                    break;
-                case "wheat":
-                    resource = new Wheat();
-                    break;
-                default:
-                    System.out.println("Ressource invalide.");
-                    return;
-            }
+        String resourceToSteal = null; 
+        System.out.println("Quelle ressource voulez-vous voler ? (Options: Ore, Wood, Wheat)");
+        resourceToSteal = this.sc.nextLine().trim();
+        switch (resourceToSteal.toLowerCase()) {
+            case "ore":
+                resource = new Ore();
+                break;
+            case "wood":
+                resource = new Wood();
+                break;
+            case "wheat":
+                resource = new Wheat();
+                break;
+            default:
+                System.out.println("Ressource invalide.");
+                return;
         }
         int stolenCount = 0;
         if (player != null && resource != null) {
@@ -179,6 +178,7 @@ public class Demeter extends Game {
      * The method displays the player who plays and the actions possible
      */
     public void playATurn(Player player){
+        this.board.displayBoard();
         System.out.println("###   " + player.getName() + " joue  ###");
         // Recolter les resources de du joueurs et les afficher
         player.harvest(this.board);
@@ -186,17 +186,16 @@ public class Demeter extends Game {
         // Afficher les actions possibles
         this.displayActions(player);
         // Choisir une action
-        Scanner sc = new Scanner(System.in);
         System.out.println("Entrez le numéro de l'action que vous voulez faire : ");
-        int actionNumber = sc.nextInt();
+        int actionNumber = this.sc.nextInt();
         // Executer l'action
         if (actionNumber >= 0 && actionNumber < actions.length){
             Actions action = this.actions[actionNumber];
             if (action.canBeExecuted(player)){
                 if (actionNumber <= 2){
                     System.out.println("Entrez la position où vous voulez " + action.toString() + " : ");
-                    int x = sc.nextInt();
-                    int y = sc.nextInt();
+                    int x = this.sc.nextInt();
+                    int y = this.sc.nextInt();
                     Position pos = new Position(x, y);
                     if (action.canBeExecutedAt(this.board, pos, player)){
                         action.execute(this.board, player, pos);
@@ -206,13 +205,13 @@ public class Demeter extends Game {
                     }
                 Position pos2 = new Position(0, 0); 
                 action.execute(this.board, player, pos2);
-                } 
-                else {
-                System.out.println("Cette action ne peut pas être exécutée");
                 }
+            } 
+            else {
+                System.out.println("Cette action ne peut pas être exécutée");
             }
+
         }
-        sc.close();
     }
 
        
@@ -290,8 +289,8 @@ public class Demeter extends Game {
         for (Actions action : actions) {
             if (action.canBeExecuted(player)) {
                 System.out.println(numAction + " : " + action.toString());
-                numAction++;
             }
+            numAction++;
         }
     }
 }

@@ -62,7 +62,7 @@ public class PutWarriorInArmyOrInACampAction implements Actions {
      * display the action
      */
     public String toString() {
-        return ("Mettre un guerrier dans une armée ou dans un camp");
+        return ("Mettre un warrior dans une armée ou dans un camp");
     }
 
 }

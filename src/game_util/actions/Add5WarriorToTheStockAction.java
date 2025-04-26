@@ -74,6 +74,6 @@ public class Add5WarriorToTheStockAction implements Actions {
      * display the action
      */
     public String toString() {
-        return ("Ajouter 5 guerriers au stock (2 minerais, 1 blé, 2 moutons)");
+        return ("Ajouter 5 Warrior au stock (2 Ore, 1 Wheat, 2 Sheep)");
     }
 }

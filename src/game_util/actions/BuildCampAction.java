@@ -74,6 +74,6 @@ public class BuildCampAction implements Actions {
      * display the action
      */
     public String toString() {
-        return ("Construire un camp (2 bois, 3 minerais)");
+        return ("Construire un camp (2 Wood, 3 Ore)");
     }
 }

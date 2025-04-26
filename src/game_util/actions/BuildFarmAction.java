@@ -70,6 +70,6 @@ public class BuildFarmAction implements Actions {
      * display the action
      */
     public String toString() {
-        return ("Construire une ferme (1 bois, 1 minerai)");
+        return ("Construire une ferme (1 Wood, 1 Ore)");
     }
 }

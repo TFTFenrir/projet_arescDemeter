@@ -6,6 +6,7 @@ import java.util.Scanner;
 import game_util.Board;
 import game_util.Player;
 import game_util.Position;
+import game_util.building.*;
 import game_util.resource.Resource;
 
 /**
@@ -24,6 +25,16 @@ public class TradeWithPortAction implements Actions {
      * @return true if the action is possible, false otherwise
      */
     public boolean canBeExecuted(Player player) {
+        boolean hasPort = false;
+        for(Map.Entry<Building, Integer> entry : player.getAllBuildings().entrySet()){
+            if (entry.getKey() instanceof Port){
+                hasPort = true;
+                break;
+            }
+        }
+        if (!hasPort){
+            return false; 
+        }
         for (Map.Entry<Resource, Integer> entry : player.getAllResources().entrySet()){
             if (entry.getValue() > nbMinRessourcesToTradeWithAPort){
                 return true; // Return True if one of the resources can be trade
