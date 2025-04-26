@@ -13,7 +13,6 @@ import game_util.actions.TradeWithoutPortAction;
 import game_util.building.Exploitation;
 import game_util.building.Farm;
 import game_util.resource.*;
-import java.util.Map;
 import java.util.Scanner;
 /**
  * class to represent the game Demeter
@@ -88,23 +87,10 @@ public class Demeter extends Game {
      * @return true if the player can buy a thief, else false
      */
     public boolean canBuyThief(Player player) {
-        if (this.nbThiefs > 0){
-            Map<Resource, Integer> resources = player.getAllResources();
-            boolean hasEnoughtOre = false;
-            boolean hasEnoughtWood = false;
-            boolean hasEnoughtWheat = false;
-            for (Map.Entry<Resource, Integer> entry : resources.entrySet()){
-                if (entry.getKey() instanceof Ore){
-                    hasEnoughtOre = entry.getValue() >= 1;
-                }
-                if (entry.getKey() instanceof Wood){
-                    hasEnoughtWood = entry.getValue() >= 1;
-                }
-                if (entry.getKey() instanceof Wheat){
-                    hasEnoughtWheat = entry.getValue() >= 1;
-                }
-            }
-            return hasEnoughtOre && hasEnoughtWood && hasEnoughtWheat;
+        if (this.nbThiefs > 0) {
+            return player.hasResource(new Ore(), 1) &&
+                   player.hasResource(new Wood(), 1) &&
+                   player.hasResource(new Wheat(), 1);
         }
         return false;
     }
@@ -150,19 +136,9 @@ public class Demeter extends Game {
         int stolenCount = 0;
         if (player != null && resource != null) {
             for (Player otherPlayer : this.players) {
-                if (!otherPlayer.equals(player)) {
-                    Map<Resource, Integer> resources = otherPlayer.getAllResources();
-                    boolean hasEnoughResource = false;
-                    for (Map.Entry<Resource, Integer> entry : resources.entrySet()) {
-                        if (resource.getClass().isInstance(entry.getKey())) {
-                            hasEnoughResource = entry.getValue() >= 1;
-                            break;
-                        }
-                    }
-                    if (hasEnoughResource) {
-                        otherPlayer.removeResource(resource, 1);
-                        stolenCount++;
-                    }
+                if (!otherPlayer.equals(player) && otherPlayer.hasResource(resource, 1)) {
+                    otherPlayer.removeResource(resource, 1);
+                    stolenCount++;
                 }
             }
             player.addResource(resource, stolenCount);
@@ -276,6 +252,7 @@ public class Demeter extends Game {
             actions[0].execute(this.board, this.players.get(i), pos);
             this.board.displayBoard();
         }
+        sc.close();
     } 
     
 

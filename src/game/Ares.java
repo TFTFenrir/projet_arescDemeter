@@ -246,6 +246,7 @@ public class Ares extends Game {
             actions[0].execute(this.board, this.players.get(i), pos);
             board.displayBoard();
         }
+        sc.close();
     }
 
 
