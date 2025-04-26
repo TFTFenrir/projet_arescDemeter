@@ -134,6 +134,15 @@ public class Player{
         }
     }
 
+    public boolean hasResource(Resource resource, int quantity) {
+        for (Map.Entry<Resource, Integer> entry : this.allResources.entrySet()){
+            if (entry.getKey().getName().equals(resource.getName())){
+                return entry.getValue() >= quantity;
+            }
+        }
+        return false;
+    }
+
     /**
      * Get the quantity of a resource
      * @param resource the resource to get the quantity
