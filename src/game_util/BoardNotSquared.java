@@ -11,7 +11,7 @@ import java.util.*;
 public class BoardNotSquared {
     
     /**
-     * Attributs de la classe
+     * Class attributes
      */
     private int width;
     private int height;
@@ -19,10 +19,10 @@ public class BoardNotSquared {
     public static final int[][] DIRECTION = { {-1, -1}, {-1, 0}, {-1, 1}, {0, 1}, {1, 1}, {1, 0}, {1, -1}, {0, -1} };
 
     /**
-     * Constructeur de la classe
-     * @param width la largeur du plateau
-     * @param height la hauteur du plateau
-     * Le plateau n'est pas carré, il a des dimensions personnalisées
+     * Class constructor
+     * @param width the width of the board
+     * @param height the height of the board
+     * The board is not square, it has custom dimensions
      */
     public BoardNotSquared(int width, int height) {
         this.width = width;
@@ -31,57 +31,57 @@ public class BoardNotSquared {
     }
 
     /**
-     * Calculer le nombre de tuiles de type mer dans le plateau
-     * @return le nombre de tuiles de type mer dans le plateau
+     * Calculate the number of sea tiles on the board
+     * @return the number of sea tiles on the board
      */
     public int numbersOfTilesSea(){
         return ((this.width * this.height)*2)/3;
     }
     
     /**
-     * Calculer le nombre de tuiles de type autre que mer dans le plateau
-     * @return le nombre de tuiles de type autre que mer dans le plateau
+     * Calculate the number of tiles other than sea on the board
+     * @return the number of tiles other than sea on the board
      */
     public int numbersOfTileNotSea(){
         return (this.width * this.height) - numbersOfTilesSea() ;
     }
 
     /**
-     * Placer une tuile dans le plateau
-     * @param pos la position de la tuile
-     * @param tile la tuile à placer
+     * Place a tile on the board
+     * @param pos the position of the tile
+     * @param tile the tile to place
      */
     public void putTile(Position pos, Tile tile){
         this.board[pos.getX()][pos.getY()] = tile;
     }
 
     /**
-     * Obtenir une tuile dans le plateau
-     * @param pos la position de la tuile
-     * @return la tuile dans le plateau
+     * Get a tile from the board
+     * @param pos the position of the tile
+     * @return the tile on the board
      */
     public Tile getTile(Position pos){
         return this.board[pos.getX()][pos.getY()];
     }
 
     /**
-     * Obtenir la largeur du plateau
-     * @return la largeur du plateau
+     * Get the width of the board
+     * @return the width of the board
      */
     public int getWidth(){
         return this.width;
     }
 
     /**
-     * Obtenir la hauteur du plateau
-     * @return la hauteur du plateau
+     * Get the height of the board
+     * @return the height of the board
      */
     public int getHeight(){
         return this.height;
     }
 
     /**
-     * Afficher le plateau
+     * Display the board
      */
     public void displayBoard() {
         for (int i = 0;i< this.width/2;i++){
@@ -109,9 +109,9 @@ public class BoardNotSquared {
     }
 
     /**
-     * Vérifier si la position de la tuile est valide
-     * @param pos la position de la tuile
-     * @return true si la position est valide, sinon false
+     * Check if the position of the tile is valid
+     * @param pos the position of the tile
+     * @return true if the position is valid, otherwise false
      */
     public boolean isValidPositionOfTile(Position pos){
         if (this.board[pos.getX()][pos.getY()] instanceof Aquatique){
@@ -130,12 +130,12 @@ public class BoardNotSquared {
     }
 
     /**
-    * Choisir une tuile terrestre au hasard parmi un ensemble prédéfini
-    * @return une tuile terrestre choisie au hasard (Champ, Forêt, Montagne, ou Prairie)
+    * Choose a random terrestrial tile from a predefined set
+    * @return a randomly chosen terrestrial tile (Field, Forest, Mountain, or Pasture)
     */
     public Tile choiceTerrestrialTile() {
         Random alea = new Random();
-        int choice = alea.nextInt(4); // Correspond au nombre de types de tuile différentes (compris entre 0 et 3)
+        int choice = alea.nextInt(4); // Corresponds to the number of different tile types (between 0 and 3)
         if (choice == 0) {
             return new Field();
         } else if (choice == 1) {
@@ -148,8 +148,8 @@ public class BoardNotSquared {
     }
 
     /**
-     * Générer une liste de tuiles terrestres à placer dans le plateau
-     * @return la liste de tuiles terrestres à placer dans le plateau
+     * Generate a list of terrestrial tiles to place on the board
+     * @return the list of terrestrial tiles to place on the board
      */
     public Tile[] generateListOfTilesTerrestrial(){
         int nbTerre = this.numbersOfTileNotSea();
@@ -161,8 +161,8 @@ public class BoardNotSquared {
     }
 
     /**
-     * Générer le plateau
-     * @return true si le plateau généré est valide, sinon false
+     * Fill the board with sea tiles
+     * @return true if the board is successfully filled, otherwise false
      */
     public boolean fillBoard(){
         for (int i = 0; i < this.width; i++){
@@ -174,22 +174,22 @@ public class BoardNotSquared {
     }
 
     /**
-     * Générer le plateau
-     * @return true si le plateau généré est valide, sinon false
+     * Generate the board
+     * @return true if the generated board is valid, otherwise false
      */
     public boolean generateBoard() {
         Tile[] tiles = this.generateListOfTilesTerrestrial();
         int index = 0;
-        this.fillBoard(); // Remplir d'abord le plateau avec des tuiles Sea
+        this.fillBoard(); // First fill the board with Sea tiles
         while (index < tiles.length) {
             int x = (int) (Math.random() * this.width);
             int y = (int) (Math.random() * this.height);
             Position pos = new Position(x, y);
-            // Vérifie si la case est déjà occupée par une tuile terrestre
-            if (this.board[x][y] instanceof Sea) { // Ne remplace que la mer
+            // Check if the cell is already occupied by a terrestrial tile
+            if (this.board[x][y] instanceof Sea) { // Only replace sea tiles
                 this.board[x][y] = tiles[index++];
-                if (!(this.isValidPositionOfTile(pos))){ // Si la tuile placée n'a pas de voisin
-                    // Trouver une case voisine disponible
+                if (!(this.isValidPositionOfTile(pos))){ // If the placed tile has no neighbors
+                    // Find an available neighboring cell
                     int attempts = 0;
                     boolean placed = false;
                     while ((!placed && attempts < 8)) {
@@ -197,7 +197,7 @@ public class BoardNotSquared {
                         int newX = x + DIRECTION[choiceDir][0];
                         int newY = y + DIRECTION[choiceDir][1];
                             if (newX >= 0 && newX < this.width && newY >= 0 && newY < this.height) {
-                                if (this.board[newX][newY] instanceof Sea) { // Vérifie si c'est bien une case maritime
+                                if (this.board[newX][newY] instanceof Sea) { // Check if it's a sea cell
                                 Tile tile = this.choiceTerrestrialTile();
                                 this.board[newX][newY] = tile;
                                 index++;   
@@ -207,8 +207,8 @@ public class BoardNotSquared {
                     attempts++;
                 }
                 if (!placed) {
-                    this.board[x][y] = new Sea(); // On remet la mer si le placement est impossible
-                    continue; // Reprend le `while` sans incrémenter l'index
+                    this.board[x][y] = new Sea(); // Revert to sea if placement is impossible
+                    continue; // Resume the `while` without incrementing the index
                 }
             }
             index++;

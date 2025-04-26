@@ -256,17 +256,7 @@ public class Ares extends Game {
      * @return true if the player can buy a secret weapon, false otherwise
      */
     public boolean canBuySecretWeapon(Player player) {
-        Map<Resource, Integer> resources = player.getAllResources();
-        boolean hasEnoughOre = false;
-        boolean hasEnoughWood = false;
-        for (Map.Entry<Resource, Integer> entry : resources.entrySet()) {
-            if (entry.getKey() instanceof Ore) {
-                hasEnoughOre = entry.getValue() >= 1;
-            } else if (entry.getKey() instanceof Wood) {
-                hasEnoughWood = entry.getValue() >= 1;
-            }
-        }
-        return hasEnoughOre && hasEnoughWood;
+        return player.hasResource(new Ore(), 1) && player.hasResource(new Wood(), 1);
     }
 
 

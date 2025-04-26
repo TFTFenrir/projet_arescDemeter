@@ -126,7 +126,7 @@ public class Board{
     */
     public Tile choiceTerrestrialTile() {
         Random alea = new Random();
-        int choice = alea.nextInt(4); // Correspond au nombre de types de tile différentes (compris entre 0 et 3)
+        int choice = alea.nextInt(4); // Corresponds to the 4 types of terrestrial tiles
         if (choice == 0) {
             return new Field();
         } else if (choice == 1) {
@@ -172,16 +172,16 @@ public class Board{
     public boolean generateBoard() {
         Tile[] tiles = this.generateListOfTilesTerrestrial();
         int index = 0;
-        this.fillBoard(); // Remplit d'abord le plateau avec des tuiles Sea
+        this.fillBoard(); // Fill the board with sea tiles
         while (index < tiles.length) {
             int x = (int) (Math.random() * this.size);
             int y = (int) (Math.random() * this.size);
             Position pos = new Position(x, y);
-            // Vérifie si la case est déjà occupée par une tuile terrestre
-            if (this.board[x][y] instanceof Sea) { // Ne remplace que la mer
+            // Check if the position is valid
+            if (this.board[x][y] instanceof Sea) { // Only place terrestrial tiles on sea tiles
                 this.board[x][y] = tiles[index++];
-                if (!(this.isValidPositionOfTile(pos))){ // Si la tuile placée n'a pas de voisin
-                    // Trouver une case voisine disponible
+                if (!(this.isValidPositionOfTile(pos))){ // If the position is not valid, we remove the tile and put a sea tile
+                    // Choose a random direction to place the tile
                     int attempts = 0;
                     boolean placed = false;
                     while ((!placed && attempts < 8)) {
@@ -189,7 +189,7 @@ public class Board{
                         int newX = x + DIRECTION[choiceDir][0];
                         int newY = y + DIRECTION[choiceDir][1];
                             if (newX >= 0 && newX < this.size && newY >= 0 && newY < this.size) {
-                                if (this.board[newX][newY] instanceof Sea) { // Vérifie si c'est bien une case maritime
+                                if (this.board[newX][newY] instanceof Sea) { // Check if the new position is a sea tile
                                 Tile tile = this.choiceTerrestrialTile();
                                 this.board[newX][newY] = tile;
                                 index++;   
@@ -199,8 +199,8 @@ public class Board{
                     attempts++;
                 }
                 if (!placed) {
-                    this.board[x][y] = new Sea(); // On remet la mer si le placement est impossible
-                    continue; // Reprend le `while` sans incrémenter l'index
+                    this.board[x][y] = new Sea(); // Revert to sea tile if no valid position found
+                    continue; // Skip to the next iteration
                 }
             }
             index++;

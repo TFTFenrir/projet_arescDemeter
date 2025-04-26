@@ -156,12 +156,12 @@ public class Demeter extends Game {
     public void playATurn(Player player){
         this.board.displayBoard();
         System.out.println("###   " + player.getName() + " joue  ###");
-        // Recolter les resources de du joueurs et les afficher
+        // Recolt the resources
         player.harvest(this.board);
         player.showRessources();      
-        // Afficher les actions possibles
+        // Display the actions possible
         this.displayActions(player);
-        // Choisir une action
+        // Choose an action
         System.out.println("Entrez le numéro de l'action que vous voulez faire : ");
         int actionNumber = this.sc.nextInt();
         // Executer l'action
@@ -230,7 +230,7 @@ public class Demeter extends Game {
      */
     public void startGame(){
         Scanner sc = new Scanner(System.in);
-        // Tour 1 : du joueur 0 au joueur n-1
+        // Turn 1 : From player 0 to player n-1
         for (int i = 0; i < this.nbPlayers; i++) {
             this.players.get(i).addResource(new Ore(), 1);
             this.players.get(i).addResource(new Wood(), 1);
@@ -241,7 +241,7 @@ public class Demeter extends Game {
             actions[0].execute(this.board, this.players.get(i), pos);
             this.board.displayBoard();
         }
-        // Tour 2 : du joueur n-1 au joueur 0
+        // Turn 2 : From player n-1 to player 0
         for (int i = this.nbPlayers - 1; i >= 0; i--) {
             this.players.get(i).addResource(new Ore(), 1);
             this.players.get(i).addResource(new Wood(), 1);
