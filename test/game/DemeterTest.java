@@ -1,3 +1,5 @@
+package game;
+
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -9,7 +11,6 @@ import game_util.resource.Ore;
 import game_util.resource.Thief;
 import game_util.resource.Wheat;
 import game_util.resource.Wood;
-import game.Demeter;
 
 
 public class DemeterTest {
@@ -17,7 +18,6 @@ public class DemeterTest {
 
     private Demeter demeter;
     private Player player;
-    private Demeter game;
     private Board board;
     private int nbThiefs = 3; // Nombre de voleurs à tester
 

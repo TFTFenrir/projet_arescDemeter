@@ -1,11 +1,10 @@
+package game;
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
-import java.util.*;
 import game_util.*;
 import game_util.actions.*;
 import game_util.resource.*;
 import game_util.building.*;
-import game.Ares; // Ensure the Ares class is imported from the correct package
 
 public class AresTest {
 
