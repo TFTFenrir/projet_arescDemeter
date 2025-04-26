@@ -2,7 +2,6 @@ package game_util.building;
 
 import game_util.*;
 import game_util.resource.*;
-import java.util.*;
 
 public class Camp extends Building{
 
@@ -78,25 +77,7 @@ public class Camp extends Building{
      * @return boolean if the army can be build
      */
     public boolean canBuild(Player player) {
-        Map<Resource, Integer> resources = player.getAllResources();
-        Map<Building,Integer> batiments = player.getAllBuildings();
-        boolean hasArmy = false;
-        boolean hasEnoughOre = false;
-        boolean hasEnoughWood = false;
-        for (Map.Entry<Building, Integer> entry : batiments.entrySet()){
-            if (entry.getKey() instanceof Army){
-                hasArmy = true;
-            }
-        }
-        for (Map.Entry<Resource, Integer> entry : resources.entrySet()){
-            if (entry.getKey() instanceof Wood){
-                hasEnoughWood = entry.getValue() >= nbMinToBuildCampWood;
-            }
-            if (entry.getKey() instanceof Ore){
-                hasEnoughOre = entry.getValue() >= nbMinToBuildCampOre;
-            }
-        }
-        return hasEnoughOre && hasEnoughWood && hasArmy;
+        return player.hasResource(new Wood(), nbMinToBuildCampWood) && player.hasResource(new Ore(), nbMinToBuildCampOre);
     }
 
     

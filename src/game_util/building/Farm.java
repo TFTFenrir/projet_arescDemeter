@@ -2,10 +2,8 @@ package game_util.building;
 
 import game_util.*;
 import game_util.resource.Ore;
-import game_util.resource.Resource;
 import game_util.resource.Wood;
 import game_util.tile.aquatique.*;
-import java.util.Map;
 
 /**
  * class that represent a farm
@@ -40,25 +38,15 @@ public class Farm extends Building {
         return (!(board.getTile(pos) instanceof Sea) && board.getTile(pos).getOwner() == null);
     }
 
-        /**
+    /**
      * verify if the player can build a farm with his resources
      * @param player the player who want to build the exploitation
      * @return boolean if the player can build the farm
      */
     public boolean canBuild(Player player) {
-        Map<Resource, Integer> resources = player.getAllResources();
-        boolean hasEnoughOre = false;
-        boolean hasEnoughWood = false;
-        for (Map.Entry<Resource, Integer> entry : resources.entrySet()){
-            if (entry.getKey() instanceof Ore){
-                hasEnoughOre = entry.getValue() >= nbMinOreToBuildFarm;
-            }
-            if (entry.getKey() instanceof Wood){
-                hasEnoughWood = entry.getValue() >= nbMinWoodToBuildFarm;
-            }
-        }
-        return hasEnoughOre && hasEnoughWood;
+        return player.hasResource(new Ore(), nbMinOreToBuildFarm) &&
+               player.hasResource(new Wood(), nbMinWoodToBuildFarm);
     }
 
-    }
+}
 

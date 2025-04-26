@@ -134,6 +134,11 @@ public class Player{
         }
     }
 
+    /**
+     * Check if the player has a certain quantity of a resource
+     * @param resource the resource to check
+     * @return true if the player has enough of the resource, false otherwise
+        */
     public boolean hasResource(Resource resource, int quantity) {
         for (Map.Entry<Resource, Integer> entry : this.allResources.entrySet()){
             if (entry.getKey().getName().equals(resource.getName())){
@@ -170,6 +175,20 @@ public class Player{
         }
         return 0;
     } 
+
+    /**
+     * Check if the player has a building at a certain position
+     * @param building the building to check
+     * @return true if the player has enough of the building, false otherwise
+     */
+    public boolean hasBuilding(Building building, Position pos) {
+        for (Map.Entry<Building, Integer> entry : this.allBuildings.entrySet()){
+            if (entry.getKey().getName().equals(building.getName())){
+                return entry.getValue() >= 1;
+            }
+        }
+        return false;
+    }
     
     /**
      * Add a building to the player

@@ -3,7 +3,6 @@ package game_util.building;
 import game_util.*;
 import game_util.resource.*;
 import game_util.tile.terrestre.*;
-import java.util.*;
 
 /**
  * class to represent an army in the game
@@ -86,27 +85,11 @@ public class Army extends Building{
      * @param player the player who wants to build the army
      * @return boolean if the army can be build
      */
-    public boolean canBuild(Player player){
-        Map<Resource, Integer> resources = player.getAllResources();
-        boolean hasEnoughwarrior = false;;
-        boolean hasEnoughWeat = false;
-        boolean hasEnoughWood = false;
-        boolean hasEnoughSheep = false;
-        for (Map.Entry<Resource, Integer> entry : resources.entrySet()){
-            if (entry.getKey() instanceof Warrior){
-                hasEnoughwarrior = entry.getValue() >= nbMinToBuildArmyWarrior;
-            }
-            if (entry.getKey() instanceof Wheat){
-                hasEnoughWeat = entry.getValue() >= nbMinToBuildArmyWheat;
-            }
-            if (entry.getKey() instanceof Wood){
-                hasEnoughWood = entry.getValue() >= nbMinToBuildArmyWood;
-            }
-            if (entry.getKey() instanceof Sheep){
-                hasEnoughSheep = entry.getValue() >= nbMinToBuildArmySheep;
-            }
-        }
-        return hasEnoughwarrior && hasEnoughWeat && hasEnoughWood && hasEnoughSheep;
+    public boolean canBuild(Player player) {
+        return player.hasResource(new Warrior(), nbMinToBuildArmyWarrior) &&
+               player.hasResource(new Wheat(), nbMinToBuildArmyWheat) &&
+               player.hasResource(new Wood(), nbMinToBuildArmyWood) &&
+               player.hasResource(new Sheep(), nbMinToBuildArmySheep);
     }
 
     /**

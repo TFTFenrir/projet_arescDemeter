@@ -146,19 +146,9 @@ public class Port extends Building{
      * verify if a player can build a port with his resources
      * @return true if the port can be build, else false
      */
-    public boolean canBuild(Player player){
-        Map<Resource, Integer> resources = player.getAllResources();
-        boolean hasEnoughWood = false;
-        boolean hasEnoughSheep = false ;
-        for (Map.Entry<Resource, Integer> entry : resources.entrySet()){
-            if (entry.getKey() instanceof Wood){
-                hasEnoughWood = entry.getValue() >= nbMinWoodToBuildPort;
-            }
-            if (entry.getKey() instanceof Sheep){
-                hasEnoughSheep = entry.getValue() >= nbMinSheepToBuildPort;
-            }
-        }
-        return hasEnoughWood && hasEnoughSheep;
+    public boolean canBuild(Player player) {
+        return player.hasResource(new Wood(), nbMinWoodToBuildPort) &&
+               player.hasResource(new Sheep(), nbMinSheepToBuildPort);
     }
 
 }
