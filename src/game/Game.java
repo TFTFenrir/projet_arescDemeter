@@ -90,6 +90,7 @@ public abstract class Game {
         for (Player player : this.players) {
             System.out.println("- " + player.getName());
         }
+        sc.close();
     }
 
 
@@ -121,6 +122,7 @@ public abstract class Game {
         this.board = new Board(size);
         this.nbPlayers = nbPlayers;
         namePlayers(nbPlayers);
+        sc.close();
     }
 
     /**
