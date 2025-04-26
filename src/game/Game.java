@@ -69,16 +69,26 @@ public abstract class Game {
      * @param nbPlayers the number of players
      * @return the array of players
      */
-    public void namePlayers(int nbPlayers){
+    public void namePlayers(int nbPlayers) {
         Scanner sc = new Scanner(System.in);
-        for (int i = 0; i < nbPlayers; i++){
-            System.out.println("Entrez le nom du joueur " + i + " : ");
-            Player player = new Player(sc.nextLine());
+    
+        for (int i = 0; i < nbPlayers; i++) {
+            String playerName;
+            do {
+                System.out.print("Entrez le nom du joueur " + i + " (au moins 2 caractères) : ");
+                playerName = sc.nextLine().trim();
+                if (playerName.length() < 2) {
+                    System.out.println("Nom invalide. Veuillez entrer un nom d'au moins 2 caractères.");
+                }
+            } while (playerName.length() < 2);
+    
+            Player player = new Player(playerName);
             this.players.add(player);
         }
+    
         System.out.println("Les joueurs sont : ");
-        for (Player player : this.players){
-            System.out.println(player.getName());
+        for (Player player : this.players) {
+            System.out.println("- " + player.getName());
         }
     }
 
@@ -90,9 +100,9 @@ public abstract class Game {
      */
     public void buildPort(Player player){
         try (Scanner sc = new Scanner(System.in)) {
-            System.out.println("Entrez la position x du port : ");
+            System.out.print("Entrez la position x du port : ");
             int x = sc.nextInt();
-            System.out.println("Entrez la position y du port : ");
+            System.out.print("Entrez la position y du port : ");
             int y = sc.nextInt();
             Position pos = new Position(x, y);
             this.board.buildPort(player, pos);

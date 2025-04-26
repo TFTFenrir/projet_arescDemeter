@@ -19,11 +19,11 @@ public class AresMain {
              */
 
 
-            System.out.println("-------------------------");
-            System.out.println("Bienvenue dans Ares !");
-            System.out.println("-------------------------");
+            System.out.println("\t\t┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓");
+            System.out.println("\t\t┃       Bienvenue dans le jeu Ares !         ┃");
+            System.out.println("\t\t┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛");
 
-            System.out.println("Entrez le nombre de joueurs : ");
+            System.out.print("Entrez le nombre de joueurs : ");
             int nbPlayers = 0;
             do { 
                 if (sc.hasNextInt()) {
@@ -37,7 +37,7 @@ public class AresMain {
                 }
             } while (nbPlayers <= 1);
 
-            System.out.println("Entrez la taille du plateau : ");
+            System.out.print("Entrez la taille du plateau : ");
             int size = 0;
             do { 
                 if (sc.hasNextInt()) {
@@ -65,13 +65,19 @@ public class AresMain {
             board.generateBoard();
             System.out.println("Voici le plateau de jeu : ");
             board.displayBoard();
-            System.out.println("Le jeu commence !");
+
+            System.out.println("\t\t┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓");
+            System.out.println("\t\t┃             Le jeu commence !              ┃");
+            System.out.println("\t\t┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛");
+
+            
             ares.startGame();
 
             // Boucle principale du jeu
             while (ares.isWinner() == null) {
                 for (Player player : ares.getPlayers()) {
                     ares.playATurn(player);
+                    board.displayBoard();
                     ares.calculateScore(player);
                     ares.checkWinner();
                 }

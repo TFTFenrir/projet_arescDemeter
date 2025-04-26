@@ -83,7 +83,9 @@ public class Ares extends Game {
      * The method displays the player who plays and the actions possible
      */
     public void playATurn(Player player) {
-        System.out.println("###   " + player.getName() + " joue  ###");
+        
+        System.out.print("### Au tour de " + player.getName() + " ###\n");
+
         // Récolter les ressources du joueur et les afficher
         player.harvest(this.board);
         player.showRessources();
@@ -96,7 +98,7 @@ public class Ares extends Game {
     
         // Redemander une action tant qu'elle ne peut pas être exécutée
         do {
-            System.out.println("Entrez le numéro de l'action que vous voulez faire : ");
+            System.out.print("Entrez le numéro de l'action que vous voulez faire : ");
             if (sc.hasNextInt()) {
                 actionNumber = sc.nextInt();
                 if (actionNumber >= 0 && actionNumber < actions.length) {
@@ -123,11 +125,12 @@ public class Ares extends Game {
                 pos = new Position(x, y);
                 if (!action.canBeExecutedAt(this.board, pos, player)) {
                     System.out.println("Cette action ne peut pas être exécutée à cette position. Veuillez entrer une position valide.");
+
                 } else {
                     action.execute(this.board, player, pos);
                     break;
                 }
-            } while (true);
+            } while (!action.canBeExecutedAt(this.board, pos, player));
         } else {
             // Exécuter l'action sans position
             Position pos = new Position(0, 0); // Position par défaut
@@ -228,8 +231,8 @@ public class Ares extends Game {
             this.players.get(i).addResource(new Wood(), 1);
             this.players.get(i).addResource(new Sheep(), 1);
             this.players.get(i).addResource(new Wheat(), 1);
-    
-            System.out.println("| " + this.players.get(i).getName() + " | Entrez la position où vous voulez construire votre 1ère armée (ligne, colonne): ");
+            
+            System.out.println(this.players.get(i).getName() + ", Entrez la position où vous voulez construire votre 1ère armée (ligne, colonne): ");
             Position pos;
             do {
                 int x = sc.nextInt();

@@ -14,7 +14,7 @@ public class NothingAction implements Actions {
     }
 
     /**
-     * check if the player can do the action at a position given
+     * check if the player can do the action at  a position given
      * @param board the board of the game
      * @param pos the position where the action will be done
      * @param player the player who wants to do the action

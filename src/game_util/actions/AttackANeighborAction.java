@@ -105,7 +105,7 @@ public class AttackANeighborAction implements Actions {
     }
 
     public String toString() {
-        return "Attack a neighbor";
+        return "Attaquer un voisin";
     }
     
 }
