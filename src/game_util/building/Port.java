@@ -77,8 +77,8 @@ public class Port extends Building{
      * @return true if the player already has a port on the board, else false
     */
     public boolean hasPort(Board board, Player player){
-        for (int i = 0; i < board.getSize(); i++){
-            for (int j = 0; j < board.getSize(); j++){
+        for (int i = 0; i < board.getWidth(); i++){
+            for (int j = 0; j < board.getHeight(); j++){
                 Tile tile = board.getTile(new Position(i,j));
                 if (tile != null && tile.getBuilding() instanceof Port && tile.getOwner() == player){
                     return true;
@@ -122,7 +122,7 @@ public class Port extends Building{
         int y = pos.getY();
         for (int i = x-1; i <= x+1; i++){
             for (int j = y-1; j <= y+1; j++){
-                if (i >= 0 && i < board.getSize() && j >= 0 && j < board.getSize()){
+                if (i >= 0 && i < board.getWidth() && j >= 0 && j < board.getHeight()){
                     if (board.getTile(new Position(i,j)) instanceof Aquatique){
                         return true;
                     }

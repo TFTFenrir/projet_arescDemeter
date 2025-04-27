@@ -47,8 +47,8 @@ public class AttackANeighborAction implements Actions {
 
        boolean hasValidNeighbor = false;
        for (Position neighbor : board.getNeighborsWithinRange(pos, range)) {
-           if (neighbor.getX() < 0 || neighbor.getX() >= board.getSize() || 
-               neighbor.getY() < 0 || neighbor.getY() >= board.getSize()) {
+           if (neighbor.getX() < 0 || neighbor.getX() >= board.getWidth() || 
+               neighbor.getY() < 0 || neighbor.getY() >= board.getHeight()) {
                continue; // Ignore les positions hors limites
            }
            if (board.getTile(neighbor) != null && 

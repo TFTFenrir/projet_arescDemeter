@@ -30,19 +30,32 @@ public class DemeterMain {
                 }
             } while (nbPlayers <= 1);
 
-            System.out.print("Entrez la taille du plateau : ");
-            int size = 0;
+            System.out.print("Entrez la longeur du plateau : ");
+            int width = 0;
             do { 
                 if (sc.hasNextInt()) {
-                    size = sc.nextInt();
-                    if (size <= 1) {
+                    width = sc.nextInt();
+                    if (width <= 1) {
                         System.out.println("Taille invalide. Veuillez entrer un entier strictement supérieur à 1.");
                     }
                 } else {
                     System.out.println("Entrée invalide. Veuillez entrer un entier strictement supérieur à 1.");
                     sc.next(); // Consomme l'entrée invalide
                 }
-            } while (size <= 1);
+            } while (width <= 1);
+            System.out.print("Entrez la largeur du plateau : ");
+            int height = 0;
+            do { 
+                if (sc.hasNextInt()) {
+                    height = sc.nextInt();
+                    if (height <= 1) {
+                        System.out.println("Taille invalide. Veuillez entrer un entier strictement supérieur à 1.");
+                    }
+                } else {
+                    System.out.println("Entrée invalide. Veuillez entrer un entier strictement supérieur à 1.");
+                    sc.next(); // Consomme l'entrée invalide
+                }
+            } while (height <= 1);
 
             System.out.println("Entrez le nombre de voleurs : ");
             int nbThieves = 0;
@@ -60,7 +73,7 @@ public class DemeterMain {
 
 
         // Création de la partie (Demeter a son propre Scanner)
-        Demeter demeter = new Demeter(size, nbPlayers, nbThieves);
+        Demeter demeter = new Demeter(width,height, nbPlayers, nbThieves);
 
         demeter.namePlayers(nbPlayers);
 
