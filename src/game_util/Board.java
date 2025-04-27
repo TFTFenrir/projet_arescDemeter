@@ -545,7 +545,7 @@ public class Board{
         for (int i = 0; i < this.size; i++) {
             for (int j = 0; j < this.size; j++) {
                 Tile tile = this.board[i][j];
-                if (tile.getBuilding() instanceof Army && ((Army) tile.getBuilding()).getNbWarrior() > 5) {
+                if (tile.getBuilding() instanceof Army && ((Army) tile.getBuilding()).getNbWarrior() == 6) {
                     // Mettre à jour le bâtiment en camp avec 1 warrior dans le camp
                     Camp camp = new Camp();
                     camp.setNbWarrior(1); // Mettre à jour le nombre de guerriers dans le camp
