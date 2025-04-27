@@ -20,7 +20,8 @@ public class AttackANeighborAction implements Actions {
     public boolean canBeExecuted(Player player, Board board) {
         boolean hasCamp = player.hasBuilding(new Army());
         boolean hasArmy = player.hasBuilding(new Camp());
-        if (!hasCamp || !hasArmy) {
+        if (!(hasCamp) && !(hasArmy)) {
+
             return false;
         }
         List<Position> position = board.getTilesByOwner(player);

@@ -191,7 +191,7 @@ public class Player{
     public boolean hasBuilding(Building building, Position pos) {
         for (Map.Entry<Building, Integer> entry : this.allBuildings.entrySet()){
             if (entry.getKey().getName().equals(building.getName())){
-                return entry.getValue() >= 1;
+                return true;
             }
         }
         return false;

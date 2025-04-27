@@ -212,8 +212,8 @@ public class Board{
     
                         if (newX >= 0 && newX < this.width && newY >= 0 && newY < this.height) {
                             if (this.board[newX][newY] instanceof Sea) {
-                                this.board[newX][newY] = tiles[index];
-                                this.board[x][y] = new Sea(); // on remet l'ancienne en mer
+                                Tile newTile = this.choiceTerrestrialTile();
+                                this.board[newX][newY] = newTile;
                                 placed = true;
                             }
                         }
