@@ -31,20 +31,34 @@ public class AresMain {
             } while (nbPlayers <= 1);
 
             System.out.print("Entrez la taille du plateau : ");
-            int size = 0;
+            int width = 0;
             do { 
                 if (sc.hasNextInt()) {
-                    size = sc.nextInt();
-                    if (size <= 1) {
+                    width = sc.nextInt();
+                    if (width <= 1) {
                         System.out.println("Taille invalide. Veuillez entrer un entier strictement supérieur à 1.");
                     }
                 } else {
                     System.out.println("Entrée invalide. Veuillez entrer un entier strictement supérieur à 1.");
                     sc.next(); // Consomme l'entrée invalide
                 }
-            } while (size <= 1);
+            } while (width <= 1);
+
+            System.out.print("Entrez la taille du plateau : ");
+            int height = 0;
+            do { 
+                if (sc.hasNextInt()) {
+                    height = sc.nextInt();
+                    if (height <= 1) {
+                        System.out.println("Taille invalide. Veuillez entrer un entier strictement supérieur à 1.");
+                    }
+                } else {
+                    System.out.println("Entrée invalide. Veuillez entrer un entier strictement supérieur à 1.");
+                    sc.next(); // Consomme l'entrée invalide
+                }
+            } while (height <= 1);
             
-            Ares ares = new Ares(size, nbPlayers);
+            Ares ares = new Ares(width, height, nbPlayers);
 
             ares.namePlayers(nbPlayers);
 
