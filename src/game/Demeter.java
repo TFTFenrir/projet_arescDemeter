@@ -282,77 +282,77 @@ public class Demeter extends Game {
     }
 
     /**
- * Start the game
- */
-public void startGame() {
-    Scanner sc = new Scanner(System.in);
-    // Tour 1 : Du joueur 0 au joueur n-1
-    for (int i = 0; i < this.nbPlayers; i++) {
-        this.players.get(i).addResource(new Ore(), 1);
-        this.players.get(i).addResource(new Wood(), 1);
-        this.players.get(i).addBuilding(new Port(), 1);
-        System.out.println(this.players.get(i).getName() + ", entrez la position où vous voulez construire votre ferme : ");
-        Position pos = null;
+    * Start the game
+    */
+    public void startGame() {
+        Scanner sc = new Scanner(System.in);
+        // Tour 1 : Du joueur 0 au joueur n-1
+        for (int i = 0; i < this.nbPlayers; i++) {
+            this.players.get(i).addResource(new Ore(), 1);
+            this.players.get(i).addResource(new Wood(), 1);
+            this.players.get(i).addBuilding(new Port(), 1);
+            System.out.println(this.players.get(i).getName() + ", entrez la position où vous voulez construire votre ferme : ");
+            Position pos = null;
 
-        do {
-            try {
-                System.out.print("Entrez les coordonnées (ligne, colonne) : ");
-                int x = sc.nextInt();
-                int y = sc.nextInt();
-                pos = new Position(x, y);
+            do {
+                try {
+                    System.out.print("Entrez les coordonnées (ligne, colonne) : ");
+                    int x = sc.nextInt();
+                    int y = sc.nextInt();
+                    pos = new Position(x, y);
 
-                if (x < 0 || x >= this.board.getWidth() || y < 0 || y >= this.board.getHeight()) {
-                    System.out.println("Position invalide. Les coordonnées pour la largeur doivent être comprises entre 0 et " + (this.board.getWidth() - 1) + ".");
-                    System.out.println("Position invalide. Les coordonnées pour la hauteur doivent être comprises entre 0 et " + (this.board.getHeight() - 1) + ".");
-                    pos = null; // Réinitialiser la position
-                } else if (!actions[0].canBeExecutedAt(this.board, pos, this.players.get(i))) {
-                    System.out.println("Cette action ne peut pas être exécutée à cette position. Veuillez entrer une position valide.");
-                    pos = null; // Réinitialiser la position
+                    if (x < 0 || x >= this.board.getWidth() || y < 0 || y >= this.board.getHeight()) {
+                        System.out.println("Position invalide. Les coordonnées pour la largeur doivent être comprises entre 0 et " + (this.board.getWidth() - 1) + ".");
+                        System.out.println("Position invalide. Les coordonnées pour la hauteur doivent être comprises entre 0 et " + (this.board.getHeight() - 1) + ".");
+                        pos = null; // Réinitialiser la position
+                    } else if (!actions[0].canBeExecutedAt(this.board, pos, this.players.get(i))) {
+                        System.out.println("Cette action ne peut pas être exécutée à cette position. Veuillez entrer une position valide.");
+                        pos = null; // Réinitialiser la position
+                    }
+                } catch (InputMismatchException e) {
+                    System.out.println("Entrée invalide. Veuillez entrer des coordonnées valides.");
+                    sc.next(); // Consommer l'entrée invalide
                 }
-            } catch (InputMismatchException e) {
-                System.out.println("Entrée invalide. Veuillez entrer des coordonnées valides.");
-                sc.next(); // Consommer l'entrée invalide
-            }
-        } while (pos == null);
+            } while (pos == null);
 
-        actions[0].execute(this.board, this.players.get(i), pos);
-        this.board.displayBoard();
-    }
+            actions[0].execute(this.board, this.players.get(i), pos);
+            this.board.displayBoard();
+        }
 
-    // Tour 2 : Du joueur n-1 au joueur 0
-    for (int i = this.nbPlayers - 1; i >= 0; i--) {
-        this.players.get(i).addResource(new Ore(), 1);
-        this.players.get(i).addResource(new Wood(), 1);
+        // Tour 2 : Du joueur n-1 au joueur 0
+        for (int i = this.nbPlayers - 1; i >= 0; i--) {
+            this.players.get(i).addResource(new Ore(), 1);
+            this.players.get(i).addResource(new Wood(), 1);
 
-        System.out.println(this.players.get(i).getName() + ", entrez la position où vous voulez construire votre ferme : ");
-        Position pos = null;
+            System.out.println(this.players.get(i).getName() + ", entrez la position où vous voulez construire votre ferme : ");
+            Position pos = null;
 
-        do {
-            try {
-                System.out.print("Entrez les coordonnées (ligne, colonne) : ");
-                int x = sc.nextInt();
-                int y = sc.nextInt();
-                pos = new Position(x, y);
+            do {
+                try {
+                    System.out.print("Entrez les coordonnées (ligne, colonne) : ");
+                    int x = sc.nextInt();
+                    int y = sc.nextInt();
+                    pos = new Position(x, y);
 
-                if (x < 0 || x >= this.board.getWidth() || y < 0 || y >= this.board.getHeight()) {
-                    System.out.println("Position invalide. Les coordonnées pour la largeur doivent être comprises entre 0 et " + (this.board.getWidth() - 1) + ".");
-                    System.out.println("Position invalide. Les coordonnées pour la hauteur doivent être comprises entre 0 et " + (this.board.getHeight() - 1) + ".");
-                    pos = null; // Réinitialiser la position
-                } else if (!actions[0].canBeExecutedAt(this.board, pos, this.players.get(i))) {
-                    System.out.println("Cette action ne peut pas être exécutée à cette position. Veuillez entrer une position valide.");
-                    pos = null; // Réinitialiser la position
+                    if (x < 0 || x >= this.board.getWidth() || y < 0 || y >= this.board.getHeight()) {
+                        System.out.println("Position invalide. Les coordonnées pour la largeur doivent être comprises entre 0 et " + (this.board.getWidth() - 1) + ".");
+                        System.out.println("Position invalide. Les coordonnées pour la hauteur doivent être comprises entre 0 et " + (this.board.getHeight() - 1) + ".");
+                        pos = null; // Réinitialiser la position
+                    } else if (!actions[0].canBeExecutedAt(this.board, pos, this.players.get(i))) {
+                        System.out.println("Cette action ne peut pas être exécutée à cette position. Veuillez entrer une position valide.");
+                        pos = null; // Réinitialiser la position
+                    }
+                } catch (InputMismatchException e) {
+                    System.out.println("Entrée invalide. Veuillez entrer des coordonnées valides.");
+                    sc.next(); // Consommer l'entrée invalide
                 }
-            } catch (InputMismatchException e) {
-                System.out.println("Entrée invalide. Veuillez entrer des coordonnées valides.");
-                sc.next(); // Consommer l'entrée invalide
-            }
-        } while (pos == null);
+            } while (pos == null);
 
-        actions[0].execute(this.board, this.players.get(i), pos);
-        this.players.get(i).removeBuilding(new Port(), 1);
-        this.board.displayBoard();
+            actions[0].execute(this.board, this.players.get(i), pos);
+            this.players.get(i).removeBuilding(new Port(), 1);
+            this.board.displayBoard();
+        }
     }
-}
     
 
    /**
@@ -378,21 +378,23 @@ public void startGame() {
         }
         numAction++;
     }
+
+    /**
+    * Display the objective of the game
+    */
+    public void displayObjective() {
+        System.out.println("\t\t┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓");
+        System.out.println("\t\t┃              Objectif du jeu               ┃");
+        System.out.println("\t\t┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛");
+        System.out.println("\tL'objectif du jeu est d'atteindre 12 points.");
+        System.out.println("\tUn joueur peut gagner des points de victoire en construisant des fermes et des exploitations,");
+        System.out.println("\tet en contrôlant des îles.");
+        System.out.println("\tChaque ferme vaut 1 point, chaque exploitation vaut 2 points,");
+        System.out.println("\tEnsuite, chaque joueur sur 2 îles différentes vaut 1 points bonus");
+        System.out.println("\tet chaque joueur sur plus de 2 îles différentes vaut 2 points bonus.");
+        }
+
 }
 
-/**
- * Display the objective of the game
- */
-public void displayObjective() {
-    System.out.println("\t\t┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓");
-    System.out.println("\t\t┃              Objectif du jeu               ┃");
-    System.out.println("\t\t┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛");
-    System.out.println("\tL'objectif du jeu est d'atteindre 12 points.");
-    System.out.println("\tUn joueur peut gagner des points de victoire en construisant des fermes et des exploitations,");
-    System.out.println("\tet en contrôlant des îles.");
-    System.out.println("\tChaque ferme vaut 1 point, chaque exploitation vaut 2 points,");
-    System.out.println("\tEnsuite, chaque joueur sur 2 îles différentes vaut 1 points bonus");
-    System.out.println("\tet chaque joueur sur plus de 2 îles différentes vaut 2 points bonus.");
-    }
+
     
-}
