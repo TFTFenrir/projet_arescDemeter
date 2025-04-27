@@ -19,7 +19,7 @@ public class AttackANeighborActionTest {
     @BeforeEach
     public void before() {
         action = new AttackANeighborAction();
-        board = new Board(5);
+        board = new Board(5,5);
         player1 = new Player("Player1");
         player2 = new Player("Player2");
 

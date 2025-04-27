@@ -17,7 +17,7 @@ public class BoardTest {
 
     @BeforeEach
     public void before() {
-        board = new Board(3);
+        board = new Board(3,3);
         field = new Field();
     }
 
@@ -63,7 +63,7 @@ public class BoardTest {
 
     @Test
     public void testChoiceTerrestrialTile() {
-        Board board5 = new Board(5); // Besoin d'une taille différente
+        Board board5 = new Board(5,5); // Besoin d'une taille différente
         Tile tile = board5.choiceTerrestrialTile();
         assertTrue(tile instanceof Field || tile instanceof Forest || tile instanceof Mountain || tile instanceof Pasture);
     }

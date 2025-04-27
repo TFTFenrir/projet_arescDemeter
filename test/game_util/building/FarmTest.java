@@ -23,7 +23,7 @@ public class FarmTest {
     public void before() {
         farm = new Farm();
         player = new Player("TestPlayer");
-        board = new Board(5);
+        board = new Board(5,5);
         position = new Position(2, 2);
         forestTile = new Forest();
         ore = new Ore();

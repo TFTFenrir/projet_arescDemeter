@@ -82,6 +82,14 @@ public class Board{
     }
 
     /**
+     * get the size of the board
+     * @return the size of the board
+     */
+    public int getSize(){
+        return this.width * this.height;
+    }
+
+    /**
      * display the board
      */
     public void displayBoard() {

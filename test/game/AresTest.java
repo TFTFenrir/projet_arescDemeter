@@ -14,11 +14,12 @@ public class AresTest {
 
     @BeforeEach
     public void setUp() {
-        int size = 5;
+        int height = 5;
+        int width = 5;
         int nbPlayers = 2;
-        ares = new Ares(size, nbPlayers);
+        ares = new Ares(width,height, nbPlayers);
         player = new Player("Player1");
-        this.board = new Board(size);
+        this.board = new Board(width,height);
         this.board.generateBoard();
     }
 

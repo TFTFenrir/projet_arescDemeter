@@ -23,7 +23,7 @@ public class CampTest {
         camp = new Camp();
         army = new Army();
         player = new Player("TestPlayer");
-        board = new Board(5);
+        board = new Board(5,5);
         position = new Position(2, 2);
         forestTile = new Forest();
         board.putTile(position, forestTile);

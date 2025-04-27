@@ -21,7 +21,7 @@ public class Add5WarriorToTheStockActionTest {
     @BeforeEach
     public void before() {
         action = new Add5WarriorToTheStockAction();
-        board = new Board(2);
+        board = new Board(2,2);
         player = new Player("player1");
         ore = new Ore();
         wheat = new Wheat();
