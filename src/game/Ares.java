@@ -137,6 +137,7 @@ public class Ares extends Game {
             Position pos = new Position(0, 0); // Position par défaut
             action.execute(this.board, player, pos);
         }
+        sc.close();
     }
     
     /**
@@ -295,10 +296,14 @@ public class Ares extends Game {
             //board.setOwnerForIsland(pos, this.players.get(i));
             board.displayBoard();
         }
+<<<<<<< HEAD
 
         for (int i = 0; i < this.nbPlayers; i++) {
             this.players.get(i).addResource(new Warrior(), 30);
         } 
+=======
+        sc.close();
+>>>>>>> 0d557f628e6f48dd2155cc2cd83dfe38898e7afd
     }
 
 

@@ -8,41 +8,87 @@ import java.util.Scanner;
 public class DemeterMain {
 
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in); // <<< utilisé seulement au début
+        
+        // Initialisation du jeu
+        try (Scanner sc = new Scanner(System.in)) {
 
-        System.out.println("-------------------------");
-        System.out.println("Bienvenue dans Demeter !");
-        System.out.println("-------------------------");
+            System.out.println("\t\t┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓");
+            System.out.println("\t\t┃       Bienvenue dans le jeu Ares !         ┃");
+            System.out.println("\t\t┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛");
 
-        System.out.print("Entrez le nombre de joueurs : ");
-        int nbPlayers = sc.nextInt();
+            System.out.print("Entrez le nombre de joueurs : ");
+            int nbPlayers = 0;
+            do { 
+                if (sc.hasNextInt()) {
+                    nbPlayers = sc.nextInt();
+                    if (nbPlayers <= 1) {
+                        System.out.println("Nombre invalide. Veuillez entrer un entier strictement supérieur à 1.");
+                    }
+                } else {
+                    System.out.println("Entrée invalide. Veuillez entrer un entier strictement supérieur à 1.");
+                    sc.next(); // Consomme l'entrée invalide
+                }
+            } while (nbPlayers <= 1);
 
-        System.out.print("Entrez le nombre de voleurs : ");
-        int nbThieves = sc.nextInt();
+            System.out.print("Entrez la taille du plateau : ");
+            int size = 0;
+            do { 
+                if (sc.hasNextInt()) {
+                    size = sc.nextInt();
+                    if (size <= 1) {
+                        System.out.println("Taille invalide. Veuillez entrer un entier strictement supérieur à 1.");
+                    }
+                } else {
+                    System.out.println("Entrée invalide. Veuillez entrer un entier strictement supérieur à 1.");
+                    sc.next(); // Consomme l'entrée invalide
+                }
+            } while (size <= 1);
 
-        System.out.print("Entrez la taille du plateau : ");
-        int size = sc.nextInt();
+            System.out.println("Entrez le nombre de voleurs : ");
+            int nbThieves = 0;
+            do { 
+                if (sc.hasNextInt()) {
+                    nbThieves = sc.nextInt();
+                    if (nbThieves < 1) {
+                        System.out.println("Taille invalide. Veuillez entrer un entier strictement supérieur à 1.");
+                    }
+                } else {
+                    System.out.println("Entrée invalide. Veuillez entrer un entier strictement supérieur à 1.");
+                    sc.next(); // Consomme l'entrée invalide
+                }
+            } while (nbThieves < 1);
+
 
         // Création de la partie (Demeter a son propre Scanner)
         Demeter demeter = new Demeter(size, nbPlayers, nbThieves);
 
         demeter.namePlayers(nbPlayers);
 
+        // Affiche le plateau de jeu généré
         Board board = demeter.getBoard();
         board.generateBoard();
         System.out.println("Voici le plateau de jeu : ");
         board.displayBoard();
-        System.out.println("Le jeu commence !");
+
+        System.out.println("\t\t┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓");
+        System.out.println("\t\t┃             Le jeu commence !              ┃");
+        System.out.println("\t\t┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛");
 
         demeter.startGame();
 
+        // Boucle principale du jeu
         while (demeter.isWinner() == null) {
             for (Player player : demeter.getPlayers()) {
                 demeter.playATurn(player);
+                board.displayBoard();
                 demeter.calculateScore(player);
                 demeter.checkWinner();
             }
         }
-        sc.close(); 
+        sc.close();
+
+        } catch (Exception e) {
+            System.out.println("Une erreur est survenue : " + e.getMessage());
+        }
     }
 }
