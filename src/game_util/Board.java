@@ -15,7 +15,8 @@ public class Board{
     /**
      * attributes of the class
      */
-    protected int size;
+    protected int width;
+    protected int height;
     public Tile[][] board;
     public static final int[][] DIRECTION = { {-1, -1}, {-1, 0}, {-1, 1}, {0, 1}, {1, 1}, {1, 0}, {1, -1}, {0, -1} };
 
@@ -24,9 +25,10 @@ public class Board{
      * @param size the size of the board
      * the board is a square
      */
-    public Board(int size){
-        this.size = size;
-        this.board = new Tile[size][size];
+    public Board(int width, int height) {
+        this.width = width;
+        this.height = height;
+        this.board = new Tile[width][height];
     }
 
     /**
@@ -34,7 +36,7 @@ public class Board{
      * @return the number of tiles of type sea in the board
      */
     public int numbersOfTilesSea(){
-        return ((this.size * this.size)*2)/3;
+        return ((this.width * this.height)*2)/3;
     }
     
     /**
@@ -42,7 +44,7 @@ public class Board{
      * @return the number of tiles of different type than sea in the board
      */
     public int numbersOfTileNotSea(){
-        return (this.size * this.size) - numbersOfTilesSea() ;
+        return (this.width * this.height) - numbersOfTilesSea() ;
     }
 
     /**
@@ -67,24 +69,32 @@ public class Board{
      * get the size of the board
      * @return the size of the board
      */
-    public int getSize(){
-        return this.size;
+    public int getWidth(){
+        return this.width;
+    }
+
+    /**
+     * get the height of the board
+     * @return the height of the board
+     */
+    public int getHeight(){
+        return this.height;
     }
 
     /**
      * display the board
      */
     public void displayBoard() {
-        for (int i = 0;i< this.size/2;i++){
+        for (int i = 0;i< this.width/2;i++){
             System.out.print("      ");
         }
         System.out.println("BOARD");
-        for (int i = 0; i < this.size; i++) {
-            for (int j = 0; j < this.size; j++) {
+        for (int i = 0; i < this.width; i++) {
+            for (int j = 0; j < this.height; j++) {
                 System.out.print("┏━━━━━━━━");
             }
             System.out.println("┓");
-            for (int j = 0; j < this.size; j++) {
+            for (int j = 0; j < this.height; j++) {
                 System.out.print("┃ ");
                 this.board[i][j].displayTile();
                 this.board[i][j].displayBuilding();
@@ -92,7 +102,7 @@ public class Board{
                 System.out.print(" ");
             }
             System.out.println("┃");
-            for (int j = 0; j < this.size; j++) {
+            for (int j = 0; j < this.height; j++) {
                 System.out.print("┗━━━━━━━━");
             }
             System.out.println("┛");
@@ -111,7 +121,7 @@ public class Board{
         for (int[] direc : DIRECTION){
             int dx = direc[0] + pos.getX();
             int dy = direc[1] + pos.getY();
-            if (dx >= 0 && dx < this.size && dy >= 0 && dy < this.size){
+            if (dx >= 0 && dx < this.width && dy >= 0 && dy < this.height){
                 if (this.board[dx][dy] instanceof Terrestrial){
                      return true;
                 }
@@ -157,8 +167,8 @@ public class Board{
      * @return true if the board generated is valid, else false
      */
     public boolean fillBoard(){
-        for (int i = 0; i < this.size; i++){
-            for (int j = 0; j < this.size; j++){
+        for (int i = 0; i < this.width; i++){
+            for (int j = 0; j < this.height; j++){
                 this.board[i][j] = new Sea();
             }
         }
@@ -174,8 +184,8 @@ public class Board{
         int index = 0;
         this.fillBoard(); // Fill the board with sea tiles
         while (index < tiles.length) {
-            int x = (int) (Math.random() * this.size);
-            int y = (int) (Math.random() * this.size);
+            int x = (int) (Math.random() * this.width);
+            int y = (int) (Math.random() * this.height);
             Position pos = new Position(x, y);
             // Check if the position is valid
             if (this.board[x][y] instanceof Sea) { // Only place terrestrial tiles on sea tiles
@@ -188,7 +198,7 @@ public class Board{
                         int choiceDir = (int) (Math.random() * 8);
                         int newX = x + DIRECTION[choiceDir][0];
                         int newY = y + DIRECTION[choiceDir][1];
-                            if (newX >= 0 && newX < this.size && newY >= 0 && newY < this.size) {
+                            if (newX >= 0 && newX < this.width && newY >= 0 && newY < this.height) {
                                 if (this.board[newX][newY] instanceof Sea) { // Check if the new position is a sea tile
                                 Tile tile = this.choiceTerrestrialTile();
                                 this.board[newX][newY] = tile;
@@ -216,8 +226,8 @@ public class Board{
      */
     public List<Position> getTilesByOwner(Player owner) {
         List<Position> tilesByOwner = new ArrayList<>();
-        for (int i = 0; i < size; i++) {
-            for (int j = 0; j < size; j++) {
+        for (int i = 0; i < width; i++) {
+            for (int j = 0; j < height; j++) {
                 if (owner == null) {
                     if (!(this.board[i][j] instanceof Sea)) {
                         if (board[i][j].getOwner() == null) {
@@ -394,9 +404,9 @@ public class Board{
      */
     public List<List<Position>> getIslands(){
         List<List<Position>> islands = new ArrayList<>();
-        boolean[][] visited = new boolean[this.size][this.size];
-        for (int i = 0; i < this.size; i++){
-            for (int j = 0; j < this.size; j++){
+        boolean[][] visited = new boolean[this.width][this.height];
+        for (int i = 0; i < this.width; i++){
+            for (int j = 0; j < this.height; j++){
                 if (this.board[i][j] instanceof Terrestrial && !visited[i][j]){
                     List<Position> island = new ArrayList<>();
                     Queue<Position> queue = new LinkedList<>();
@@ -408,7 +418,7 @@ public class Board{
                         for (int[] direc : DIRECTION){
                             int dx = direc[0] + current.getX();
                             int dy = direc[1] + current.getY();
-                            if (dx >= 0 && dx < this.size && dy >= 0 && dy < this.size){
+                            if (dx >= 0 && dx < this.width && dy >= 0 && dy < this.height){
                                 if (this.board[dx][dy] instanceof Terrestrial && !visited[dx][dy]){
                                     queue.add(new Position(dx,dy));
                                     visited[dx][dy] = true;
@@ -430,9 +440,9 @@ public class Board{
      */
     public List<List<Position>> getIslandsByOwner(Player player){
         List<List<Position>> islands = new ArrayList<>();
-        boolean[][] visited = new boolean[this.size][this.size];
-        for (int i = 0; i < this.size; i++){
-            for (int j = 0; j < this.size; j++){
+        boolean[][] visited = new boolean[this.width][this.height];
+        for (int i = 0; i < this.width; i++){
+            for (int j = 0; j < this.height; j++){
                 if (this.board[i][j] instanceof Terrestrial && !visited[i][j] && this.board[i][j].getOwner() == player){
                     List<Position> island = new ArrayList<>();
                     Queue<Position> queue = new LinkedList<>();
@@ -444,7 +454,7 @@ public class Board{
                         for (int[] direc : DIRECTION){
                             int dx = direc[0] + current.getX();
                             int dy = direc[1] + current.getY();
-                            if (dx >= 0 && dx < this.size && dy >= 0 && dy < this.size){
+                            if (dx >= 0 && dx < this.width && dy >= 0 && dy < this.height){
                                 if (this.board[dx][dy] instanceof Terrestrial && !visited[dx][dy] && this.board[dx][dy].getOwner() == player){
                                     queue.add(new Position(dx,dy));
                                     visited[dx][dy] = true;
@@ -466,8 +476,8 @@ public class Board{
      */
     public int countOfWarriorInCampOrInArmyByPlayer(Player player){
         int count = 0;
-        for (int i = 0; i < this.size; i++){
-            for (int j = 0; j < this.size; j++){
+        for (int i = 0; i < this.width; i++){
+            for (int j = 0; j < this.height; j++){
                 if (this.board[i][j].getOwner() == player){
                     if (this.board[i][j].getBuilding() instanceof Army){
                         count += ((Army) this.board[i][j].getBuilding()).getNbWarrior(); 
@@ -495,7 +505,7 @@ public class Board{
                }
                int newX = pos.getX() + i;
                int newY = pos.getY() + j;
-               if (newX >= 0 && newX < this.getSize() && newY >= 0 && newY < this.getSize()) {
+               if (newX >= 0 && newX < this.width && newY >= 0 && newY < this.height) {
                    neighbors.add(new Position(newX, newY));
                }
            }
@@ -509,8 +519,8 @@ public class Board{
      */
     public List<Player> getPlayers() {
         Set<Player> players = new HashSet<>();
-        for (int i = 0; i < this.size; i++) {
-            for (int j = 0; j < this.size; j++) {
+        for (int i = 0; i < this.width; i++) {
+            for (int j = 0; j < this.height; j++) {
                 Player owner = this.board[i][j].getOwner();
                 if (owner != null) {
                     players.add(owner);
@@ -542,8 +552,8 @@ public class Board{
     // }   
 
     public void updateBuildings(){
-        for (int i = 0; i < this.size; i++) {
-            for (int j = 0; j < this.size; j++) {
+        for (int i = 0; i < this.width; i++) {
+            for (int j = 0; j < this.height; j++) {
                 Tile tile = this.board[i][j];
                 if (tile.getBuilding() instanceof Army && ((Army) tile.getBuilding()).getNbWarrior() > 5) {
                     // Mettre à jour le bâtiment en camp avec 1 warrior dans le camp
