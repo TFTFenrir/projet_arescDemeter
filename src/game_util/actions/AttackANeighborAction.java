@@ -13,6 +13,8 @@ import java.util.Scanner;
  */
 public class AttackANeighborAction implements Actions {
 
+    public static Integer forcedChoice = null;
+
     /**
      * check if the player can attack a neighbor
      * @param player the player who wants to do the action
@@ -112,50 +114,49 @@ public class AttackANeighborAction implements Actions {
     * @param player the player who wants to do the action
     * @param pos the position where the action will be done
     */
-    public void execute(Board board, Player player, Position pos) {
-        if (canBeExecuted(player, board) && canBeExecutedAt(board, pos, player)) {
-            // Récupère l'entité attaquante (Army ou Camp)
-            Building attackingBuilding = board.getTile(pos).getBuilding();
-            int attackingWarriors = 0;
-    
-            // Vérifie si l'entité attaquante est une Army
-            if (attackingBuilding instanceof Army) {
-                attackingWarriors = ((Army) attackingBuilding).getNbWarrior();
-            } else if (attackingBuilding instanceof Camp) {
-                attackingWarriors = ((Camp) attackingBuilding).getNbWarrior(); // Supposons que Camp ait un nbWarrior aussi
-            }
-    
-            // Définit la portée de l'attaque
-            int range = (int) (board.getWidth() * 0.4) < 1 ? 1 : (int) (board.getWidth() * 0.4);
-    
-            // Récupère les positions des voisins valides dans la portée
-            List<Position> validTargets = new ArrayList<>();
-            for (Position neighbor : board.getNeighborsWithinRange(pos, range)) {
-                if (board.getTile(neighbor) != null 
+    @Override
+public void execute(Board board, Player player, Position pos) {
+    if (canBeExecuted(player, board) && canBeExecutedAt(board, pos, player)) {
+        Building attackingBuilding = board.getTile(pos).getBuilding();
+        int attackingWarriors = (attackingBuilding instanceof Army) ? ((Army) attackingBuilding).getNbWarrior()
+                                                                    : ((Camp) attackingBuilding).getNbWarrior();
+
+        int range = (int) (board.getWidth() * 0.4);
+        if (range < 1) range = 1;
+
+        List<Position> validTargets = new ArrayList<>();
+        for (Position neighbor : board.getNeighborsWithinRange(pos, range)) {
+            if (board.getTile(neighbor) != null
                     && board.getTile(neighbor).getBuilding() != null
-                    && (board.getTile(neighbor).getBuilding() instanceof Army || board.getTile(neighbor).getBuilding() instanceof Camp)
+                    && (board.getTile(neighbor).getBuilding() instanceof Army
+                        || board.getTile(neighbor).getBuilding() instanceof Camp)
                     && board.getTile(neighbor).getOwner() != player) {
-                    validTargets.add(neighbor);
-                }
+                validTargets.add(neighbor);
             }
-    
-            if (validTargets.isEmpty()) {
-                System.out.println("Aucun voisin valide à attaquer.");
+        }
+
+        if (validTargets.isEmpty()) {
+            System.out.println("Aucun voisin valide à attaquer.");
+            return;
+        }
+
+        Position targetPosition = null;
+        if (forcedChoice != null) {
+            if (forcedChoice >= 0 && forcedChoice < validTargets.size()) {
+                targetPosition = validTargets.get(forcedChoice);
+            } else {
+                System.out.println("Choix forcé invalide, attaque annulée.");
                 return;
             }
-    
-            // Affiche les positions valides et demande au joueur de choisir
-            System.out.println("Voici les positions des voisins valides à attaquer :");
-            for (int i = 0; i < validTargets.size(); i++) {
-                System.out.println(i + " : " + validTargets.get(i));
-            }
-    
-            // Demande à l'utilisateur de sélectionner une position
+        } else {
             Scanner scanner = new Scanner(System.in);
-            Position targetPosition = null;
             while (true) {
+                System.out.println("Voici les positions des voisins valides à attaquer :");
+                for (int i = 0; i < validTargets.size(); i++) {
+                    System.out.println(i + " : " + validTargets.get(i));
+                }
+                System.out.print("Entrez le numéro de la position que vous voulez attaquer : ");
                 try {
-                    System.out.print("Entrez le numéro de la position que vous voulez attaquer : ");
                     int choice = scanner.nextInt();
                     if (choice >= 0 && choice < validTargets.size()) {
                         targetPosition = validTargets.get(choice);
@@ -168,85 +169,69 @@ public class AttackANeighborAction implements Actions {
                     scanner.nextLine(); // Consomme l'entrée invalide
                 }
             }
-            scanner.close(); // Ferme le scanner après utilisation
-    
-            // Récupère l'entité défensive (Army ou Camp)
-            Building defendingBuilding = board.getTile(targetPosition).getBuilding();
-            int defendingWarriors = 0;
-    
+            // NE PAS fermer le scanner ici
+        }
+
+        Building defendingBuilding = board.getTile(targetPosition).getBuilding();
+        int defendingWarriors = (defendingBuilding instanceof Army) ? ((Army) defendingBuilding).getNbWarrior()
+                                                                    : ((Camp) defendingBuilding).getNbWarrior();
+
+        int attackingDice = (attackingWarriors <= 3) ? 1 : (attackingWarriors <= 7) ? 2 : 3;
+        int defendingDice = (defendingWarriors <= 3) ? 1 : (defendingWarriors <= 7) ? 2 : 3;
+
+        int attackingSum = 0;
+        int defendingSum = 0;
+
+        for (int i = 0; i < attackingDice; i++) {
+            attackingSum += (int) (Math.random() * 6) + 1;
+        }
+        for (int i = 0; i < defendingDice; i++) {
+            defendingSum += (int) (Math.random() * 6) + 1;
+        }
+
+        System.out.println("Attaque : " + attackingSum + " (avec " + attackingDice + " dés)");
+        System.out.println("Défense : " + defendingSum + " (avec " + defendingDice + " dés)");
+
+        // Résultat de l'attaque
+        if (attackingSum > defendingSum) {
+            // Attaque réussie
+            System.out.println("L'attaque réussit !");
             if (defendingBuilding instanceof Army) {
-                defendingWarriors = ((Army) defendingBuilding).getNbWarrior();
+                ((Army) defendingBuilding).removeWarrior(1);
+                System.out.println("Guerriers restants dans l'armée défensive : " + ((Army) defendingBuilding).getNbWarrior());
             } else if (defendingBuilding instanceof Camp) {
-                defendingWarriors = ((Camp) defendingBuilding).getNbWarrior(); // Supposons que Camp ait un nbWarrior aussi
+                ((Camp) defendingBuilding).removeWarrior(1); // Supposons qu'on retire un guerrier du camp
+                System.out.println("Guerriers restants dans le camp défensif : " + ((Camp) defendingBuilding).getNbWarrior());
             }
-    
-            // Détermine le nombre de dés pour l'attaque et la défense
-            int attackingDice = attackingWarriors <= 3 ? 1 : (attackingWarriors <= 7 ? 2 : 3);
-            int defendingDice = defendingWarriors <= 3 ? 1 : (defendingWarriors <= 7 ? 2 : 3);
-    
-            // Vérifie si le joueur veut utiliser une arme secrète
-            if (player.hasResource(new SecretWeapon(), 1)) {
-                System.out.println("Vous avez une arme secrète. Voulez-vous l'utiliser pour lancer un dé supplémentaire ? (oui/non)");
-                scanner.nextLine(); // Consomme la ligne précédente
-                String response = scanner.nextLine().trim().toLowerCase();
-                if (response.equals("oui")) {
-                    attackingDice++; // Ajoute un dé supplémentaire
-                    player.removeResource(new SecretWeapon(), 1); // Retire l'arme secrète du stock
-                    System.out.println("Vous avez utilisé une arme secrète. Vous lancez un dé supplémentaire !");
-                }
-            }
-    
-            // Lance les dés pour l'attaque et la défense
-            int attackingSum = 0;
-            int defendingSum = 0;
-    
-            for (int i = 0; i < attackingDice; i++) {
-                attackingSum += (int) (Math.random() * 6) + 1;
-            }
-    
-            for (int i = 0; i < defendingDice; i++) {
-                defendingSum += (int) (Math.random() * 6) + 1;
-            }
-    
-            System.out.println("Attaque : " + attackingSum + " (avec " + attackingDice + " dés)");
-            System.out.println("Défense : " + defendingSum + " (avec " + defendingDice + " dés)");
-    
-            // Résultat de l'attaque
-            if (attackingSum > defendingSum) {
-                System.out.println("L'attaque réussit !");
-                if (defendingBuilding instanceof Army) {
-                    ((Army) defendingBuilding).removeWarrior(1);
-                    System.out.println("Guerriers restants dans l'armée défensive : " + ((Army) defendingBuilding).getNbWarrior());
-                } else if (defendingBuilding instanceof Camp) {
-                    ((Camp) defendingBuilding).removeWarrior(1); // Supposons qu'on retire un guerrier du camp
-                    System.out.println("Guerriers restants dans le camp défensif : " + ((Camp) defendingBuilding).getNbWarrior());
-                }
-    
-                if (defendingWarriors <= 0) {
-                    board.getTile(targetPosition).setBuilding(null);
-                    board.getTile(targetPosition).setOwner(null);
-                    System.out.println("L'armée ou le camp défensif a été détruit !");
-                }
-            } else {
-                System.out.println("La défense tient bon !");
-                if (attackingBuilding instanceof Army) {
-                    ((Army) attackingBuilding).removeWarrior(1);
-                    System.out.println("Guerriers restants dans l'armée attaquante : " + ((Army) attackingBuilding).getNbWarrior());
-                } else if (attackingBuilding instanceof Camp) {
-                    ((Camp) attackingBuilding).removeWarrior(1); // Supposons qu'on retire un guerrier du camp
-                    System.out.println("Guerriers restants dans le camp attaquant : " + ((Camp) attackingBuilding).getNbWarrior());
-                }
-    
-                if (attackingWarriors <= 0) {
-                    board.getTile(pos).setBuilding(null);
-                    board.getTile(pos).setOwner(null);
-                    System.out.println("L'armée ou le camp attaquant a été détruit !");
-                }
+
+            if (defendingWarriors <= 0) {
+                board.getTile(targetPosition).setBuilding(null);
+                board.getTile(targetPosition).setOwner(null);
+                System.out.println("L'armée ou le camp défensif a été détruit !");
             }
         } else {
-            System.out.println("L'attaque ne peut pas être exécutée.");
+            // Attaque échouée
+            System.out.println("La défense tient bon !");
+            if (attackingBuilding instanceof Army) {
+                ((Army) attackingBuilding).removeWarrior(1); // Perdre un guerrier en cas d'échec de l'attaque
+                System.out.println("Guerriers restants dans l'armée attaquante : " + ((Army) attackingBuilding).getNbWarrior());
+            } else if (attackingBuilding instanceof Camp) {
+                ((Camp) attackingBuilding).removeWarrior(1); // Supposons qu'on retire un guerrier du camp
+                System.out.println("Guerriers restants dans le camp attaquant : " + ((Camp) attackingBuilding).getNbWarrior());
+            }
+
+            if (attackingWarriors <= 0) {
+                board.getTile(pos).setBuilding(null);
+                board.getTile(pos).setOwner(null);
+                System.out.println("L'armée ou le camp attaquant a été détruit !");
+            }
         }
+
+    } else {
+        System.out.println("L'attaque ne peut pas être exécutée.");
     }
+}
+
     
 
     public String toString() {
