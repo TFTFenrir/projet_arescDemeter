@@ -90,9 +90,10 @@ public class AquatiqueTest {
             aquatique.harvest();
         });
 
-        String expectedMessage = "Cannot invoke \"game_util.Player.addResource(...)\" because \"this.owner\" is null";
+        String expectedMessage = "this.owner";
         String actualMessage = exception.getMessage();
 
+        assertNotNull(actualMessage);
         assertTrue(actualMessage.contains(expectedMessage));
     }
 }

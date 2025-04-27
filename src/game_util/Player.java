@@ -284,7 +284,7 @@ public class Player{
      * Show all the building that the player possesses
      */
     public void showBuilding() {
-        System.out.println("Le joueur " + this.name + " possède les batîments suivantes :");
+        System.out.println("Le joueur " + this.name + " possède les bâtiments suivants :");
         for (Map.Entry<Building, Integer> entry : this.allBuildings.entrySet()) {
             System.out.println(entry.getKey().toString() + " : " + entry.getValue());
         }

@@ -192,7 +192,7 @@ public class Board{
         int index = 0;
         this.fillBoard(); // Fill the board with sea tiles
         while (index < tiles.length) {
-            int x = (int) (Math.random() * this.width);
+            int x = (int) (Math.random() * this.width); 
             int y = (int) (Math.random() * this.height);
             Position pos = new Position(x, y);
             // Check if the position is valid

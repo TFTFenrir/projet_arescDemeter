@@ -116,9 +116,14 @@ public class PlayerTest {
         player1.addResource(wood, 5);
         player1.showRessources();
         
-        assertEquals("Le joueur Player1 possède les ressources suivantes :\r\n" + //
-                        "Silver : 10\r\n" + //
-                        "Wood : 5", outContent.toString().trim());
+        String[] expectedLines = {
+            "Le joueur Player1 possède les ressources suivantes :",
+            "Silver : 10",
+            "Wood : 5"
+        };
+        String[] actualLines = outContent.toString().replace("\r", "").trim().split("\n");
+        
+        assertArrayEquals(expectedLines, actualLines);
 
     }
     @Test
@@ -146,14 +151,19 @@ public class PlayerTest {
     public void testShowBuilding() {
         ByteArrayOutputStream outContent = new ByteArrayOutputStream();
         System.setOut(new PrintStream(outContent));
-
+    
         player1.addBuilding(farm, 2);
         player1.showBuilding();
-
-        assertEquals("Le joueur Player1 possède les batîments suivantes :\r\n" + //
-                     "Farm : 2", outContent.toString().trim());
+    
+        String[] expectedLines = {
+            "Le joueur Player1 possède les bâtiments suivants :",
+            "Farm : 2"
+        };
+        String[] actualLines = outContent.toString().replace("\r", "").trim().split("\n");
+    
+        assertArrayEquals(expectedLines, actualLines);
     }
-
+    
     @Test
     public void testGetWarriorCount() {
         assertEquals(0, player1.getWarriorCount());
