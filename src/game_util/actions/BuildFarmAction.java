@@ -45,7 +45,6 @@ public class BuildFarmAction implements Actions {
         Farm farm = new Farm();
     
         if (!canBeExecuted(player, board)) {
-            // En production tu peux logger, ou lever une exception personnalisée si tu veux.
             System.out.println("Vous n'avez pas les ressources nécessaires pour construire une ferme.");
             return;
         }

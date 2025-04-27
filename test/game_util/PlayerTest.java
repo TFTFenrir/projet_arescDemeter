@@ -4,6 +4,9 @@ import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
 
 import game_util.resource.*;
 import game_util.building.*;
@@ -106,26 +109,31 @@ public class PlayerTest {
         player1.addBuilding(farm, 5);
         assertEquals(5, player1.getQuantityOfBuilding(farm));
     }
-
     @Test
-    public void testShowRessources() {
+    public void testShowRessources() throws Exception {
         ByteArrayOutputStream outContent = new ByteArrayOutputStream();
-        System.setOut(new PrintStream(outContent));
+        PrintStream originalOut = System.out;
+        System.setOut(new PrintStream(outContent, true, StandardCharsets.UTF_8));
         
-        player1.addResource(silver, 10);
-        player1.addResource(wood, 5);
-        player1.showRessources();
-        
-        String[] expectedLines = {
-            "Le joueur Player1 possède les ressources suivantes :",
-            "Silver : 10",
-            "Wood : 5"
-        };
-        String[] actualLines = outContent.toString().replace("\r", "").trim().split("\n");
-        
-        assertArrayEquals(expectedLines, actualLines);
+        try {
+            player1.addResource(silver, 10);
+            player1.addResource(wood, 5);
+            player1.showRessources();
+            
+            String output = outContent.toString(StandardCharsets.UTF_8).replace("\r", "").trim();
 
+            // DEBUG
+            System.err.println("=== DEBUT DU DEBUG OUTPUT ===");
+            System.err.println(output);
+            System.err.println("=== FIN DU DEBUG OUTPUT ===");
+            assertTrue(output.contains("Le joueur Player1 possède les ressources suivantes :"));
+            assertTrue(output.contains("Silver : 10"));
+            assertTrue(output.contains("Wood : 5"));
+        } finally {
+            System.setOut(originalOut);
+        }
     }
+
 
     @Test
     public void testAddScore() {

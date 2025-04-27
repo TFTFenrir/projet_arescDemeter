@@ -1,20 +1,15 @@
 package game_util.resource;
 
+import java.util.Objects;
+
 /**
  * Class to represent a resource in the game
  */
-public class Resource{
+public class Resource {
     
-    /**
-     * attribute of the class Resource
-     */
     protected String name;
 
-    /**
-     * Constructor of the class Resource
-     * @param name the name of the resource
-     */
-    public Resource(String name){
+    public Resource(String name) {
         this.name = name;
     }
 
@@ -24,12 +19,19 @@ public class Resource{
 
     @Override
     public boolean equals(Object obj) {
-        return this.getClass() == obj.getClass();
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Resource resource = (Resource) obj;
+        return Objects.equals(name, resource.name);
     }
     
     @Override
     public int hashCode() {
-        return this.getClass().hashCode();
+        return Objects.hash(name);
     }
     
+    @Override
+    public String toString() {
+        return "Resource{name='" + name + "'}";
+    }
 }

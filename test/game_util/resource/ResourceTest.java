@@ -13,27 +13,44 @@ public class ResourceTest {
 
     @BeforeEach
     public void before(){
-        wheat = new Wheat();
+        fish = new Resource("Fish");
         beef = new Resource("Beef");
         ore = new Ore();
-        beef2 = new Resource("Beef2");
+        wheat = new Wheat();
+        beef2 = new Resource("Beef");
     }
     
     @Test
     public void testConstructor(){
+        assertEquals("Fish", fish.getName());
         assertEquals("Beef", beef.getName());
+        assertEquals("Ore", ore.getName());
+        assertEquals("Wheat", wheat.getName());
     }
 
     @Test
     public void testGetName(){
+        assertEquals("Fish", fish.getName());
         assertEquals("Beef", beef.getName());
-        assertNotEquals("Beef", ore.getName());
+        assertEquals("Ore", ore.getName());
+        assertEquals("Wheat", wheat.getName());
     }
 
     @Test
     public void testEquals(){
-        assertTrue(beef2.equals(beef));
-        assertFalse(ore.equals(wheat));
+        assertTrue(fish.equals(fish));
+        assertFalse(fish.equals(beef));
+        assertFalse(fish.equals(null));
+        assertFalse(fish.equals(new Object()));
+        assertTrue(beef.equals(beef2));
+    }
+
+    @Test
+    public void testHashCode(){
+        assertEquals(fish.hashCode(), fish.hashCode());
+        assertNotEquals(fish.hashCode(), beef.hashCode());
+        assertNotEquals(fish.hashCode(), new Object().hashCode());
+        assertEquals(beef.hashCode(), beef2.hashCode());
     }
 
 }
