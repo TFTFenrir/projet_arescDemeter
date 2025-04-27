@@ -29,6 +29,7 @@ public class TradeWithPortAction implements Actions {
         for(Map.Entry<Building, Integer> entry : player.getAllBuildings().entrySet()){
             if (entry.getKey() instanceof Port){
                 hasPort = true;
+                
             }
         }
         for (Map.Entry<Resource, Integer> entry : player.getAllResources().entrySet()){
@@ -62,7 +63,7 @@ public class TradeWithPortAction implements Actions {
             boolean validTrade = false;
     
             do {
-                System.out.println("Entrez le nom de la ressource que vous voulez échanger (quantité >= 3) : ");
+                System.out.println("Entrez le nom de la ressource que vous voulez échanger (quantité >= 2) : ");
                 String resourceToTrade = scanner.nextLine().trim();
                 Resource resourceToTradeObj = null;
     
@@ -80,7 +81,7 @@ public class TradeWithPortAction implements Actions {
                 }
     
                 if (player.getQuantityOfResource(resourceToTradeObj) < 3) {
-                    System.out.println("Vous n'avez pas assez de cette ressource pour l'échanger (quantité requise >= 3).");
+                    System.out.println("Vous n'avez pas assez de cette ressource pour l'échanger (quantité requise >= 2).");
                     continue; // Redemande une ressource valide
                 }
     
@@ -102,7 +103,7 @@ public class TradeWithPortAction implements Actions {
                 }
     
                 // Effectue l'échange
-                player.exchangeRessources(resourceToTrade, resourceToReceive);
+                player.exchangeRessourcesWithPort(resourceToTrade, resourceToReceive);
                 validTrade = true;
                 System.out.println("Échange effectué avec succès : " + resourceToTrade + " contre " + resourceToReceive);
     

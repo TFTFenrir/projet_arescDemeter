@@ -1,5 +1,7 @@
 package game_util.actions;
 
+import java.util.Scanner;
+
 import game_util.*;
 import game_util.building.Port;
 import game_util.resource.*;
@@ -34,7 +36,7 @@ public class BuildPortAction implements Actions {
         Port port = new Port();
         return ((board.getTile(pos) instanceof Terrestrial) && board.getTile(pos).getOwner() == null) && 
                port.isAquaticTileNextTo(board, pos) && 
-               port.canBuildPortOnIsland(board, player);
+               port.canBuildPortOnIsland(board, player, pos);
     }
 
     /**
@@ -45,16 +47,23 @@ public class BuildPortAction implements Actions {
      */
     public void execute(Board board, Player player, Position pos) {
         Port port = new Port();
-        if (canBeExecuted(player,board) && canBeExecutedAt(board, pos, player)) {
-            player.removeResource(new Sheep(), 2);
-            player.removeResource(new Wood(), 1);
-            board.setTileOwner(pos, player);
-            board.setTileBuilding(pos, port);
-            player.addBuilding(port, 1);
-            System.out.println(player.getName() + " a construit un port à la position " + pos);
-        } else {
-            System.out.println("Impossible de construire un port à la position " + pos);
-        }
+        Position position = pos;
+        Scanner scanner = new Scanner(System.in);
+        do {
+            if (!canBeExecuted(player, board) || !canBeExecutedAt(board, position, player)) {
+                System.out.println("Position invalide pour construire un port. Veuillez choisir une autre position.");
+                int x = scanner.nextInt();
+                int y = scanner.nextInt();
+                position = new Position(x, y);
+            }
+        } while (!canBeExecuted(player, board) || !canBeExecutedAt(board, pos, player));
+
+        player.removeResource(new Sheep(), 2);
+        player.removeResource(new Wood(), 1);
+        board.setTileOwner(pos, player);
+        board.setTileBuilding(pos, port);
+        player.addBuilding(port, 1);
+        System.out.println(player.getName() + " a construit un port à la position " + pos);
     }
 
     /**

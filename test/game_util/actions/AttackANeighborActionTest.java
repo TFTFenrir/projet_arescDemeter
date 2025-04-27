@@ -36,6 +36,8 @@ public class AttackANeighborActionTest {
         Army defenderArmy = new Army();
         defenderArmy.setNbWarrior(3);
         board.setTileBuilding(defenderPos, defenderArmy);
+        player1.addBuilding(attackerArmy, 1);
+        player2.addBuilding(defenderArmy, 1);
     }
 
     @Test
@@ -75,6 +77,6 @@ public class AttackANeighborActionTest {
 
     @Test
     public void testToString() {
-        assertEquals("Attack a neighbor", action.toString());
+        assertEquals("Attaquer un voisin", action.toString());
     }
 }

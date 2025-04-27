@@ -31,6 +31,19 @@ public class Player{
         this.allBuildings = new HashMap<Building, Integer>();
     }
 
+
+
+    /**
+     * initialise the player with the all  resources at 0 
+     */
+    public void initialisePlayer(){
+        this.allResources.put(new Ore(), 0);
+        this.allResources.put(new Wood(), 0);
+        this.allResources.put(new Wheat(), 0);
+        this.allResources.put(new Sheep(), 0);
+        this.allResources.put(new Thief(), 0); 
+    } 
+
     /**
      * Give us the name of the player
      * @return the name of the player
@@ -312,16 +325,17 @@ public class Player{
      * change for the hashmap of the player with all the ressources created at the beginning
      */
     public Resource createResource(String name){
-        switch (name){
-            case "Ore":
+        String nameLower = name.toLowerCase();
+        switch (nameLower){
+            case "ore":
                 return new Ore();
-            case "Wood":
+            case "wood":
                 return new Wood();
-            case "Wheat":
+            case "wheat":
                 return new Wheat();
-            case "Sheep":
+            case "sheep":
                 return new Sheep();
-            case "Thief":
+            case "thief":
                 return new Thief();
             default:
                 return null;
@@ -336,7 +350,7 @@ public class Player{
     public void exchangeRessources(String resourceToTrade, String resourceToReceive) {
         Resource resourceToTradeObj = null;
         for (Resource r : this.allResources.keySet()) {
-            if (r.getName().equals(resourceToTrade)) {
+            if (r.getName().equalsIgnoreCase(resourceToTrade)) {
                 resourceToTradeObj = r;
                 break;
             }
@@ -379,7 +393,7 @@ public class Player{
             return;
         }
         for (Resource r : this.allResources.keySet()) {
-            if (r.getName().equals(resourceToTrade)) {
+            if (r.getName().equalsIgnoreCase(resourceToTrade)) {
                 resourceToTradeObj = r;
                 break;
             }

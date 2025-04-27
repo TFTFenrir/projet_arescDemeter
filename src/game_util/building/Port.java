@@ -72,20 +72,11 @@ public class Port extends Building{
     
     /**
      * Verify if the player already has a port on the board
-     * @param board the board of the game
      * @param player the player who wants to build the port
      * @return true if the player already has a port on the board, else false
     */
-    public boolean hasPort(Board board, Player player){
-        for (int i = 0; i < board.getWidth(); i++){
-            for (int j = 0; j < board.getHeight(); j++){
-                Tile tile = board.getTile(new Position(i,j));
-                if (tile != null && tile.getBuilding() instanceof Port && tile.getOwner() == player){
-                    return true;
-                }
-            }
-        }
-        return false;
+    public boolean hasPort(Player player){
+        return player.hasBuilding(new Port());
     }
 
     /**
@@ -97,17 +88,24 @@ public class Port extends Building{
      * @param player the player who wants to build the port
      * @return true if the player can build a port on an island, else false
      */
-    public boolean canBuildPortOnIsland(Board board, Player player){
+    public boolean canBuildPortOnIsland(Board board, Player player, Position pos){
         List<List<Position>> islands = board.getIslands();
         for (List<Position> island : islands){
-            for (Position pos : island){
-                Tile tile = board.getTile(pos);
-                if (tile.getOwner() == player){
+            if (island.contains(pos)){
+                boolean playerOwnsIsland = false;
+                for (Position position : island){
+                    Tile tile = board.getTile(position);
+                    if (tile.getOwner() == player){
+                        playerOwnsIsland = true;
+                        break;
+                    }
+                }
+                if (playerOwnsIsland){
                     return true;
                 }
             }
         }
-        return hasTwoBuildingsOnEveryIslands(board, player) && hasPort(board, player);
+        return hasTwoBuildingsOnEveryIslands(board, player) && hasPort(player);
     }
 
     /**
