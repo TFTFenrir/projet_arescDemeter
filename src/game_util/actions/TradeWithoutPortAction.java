@@ -88,6 +88,7 @@ public class TradeWithoutPortAction implements Actions {
                 System.out.println("Échange effectué avec succès : " + resourceToTrade + " contre " + resourceToReceive);
     
             } while (!validTrade);
+            scanner.close(); // Close the scanner after the trade is done
         }
     }
 

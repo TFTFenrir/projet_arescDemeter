@@ -68,8 +68,9 @@ public class PutWarriorInArmyOrInACampAction implements Actions {
         Scanner sc = new Scanner(System.in); // Scanner pour demander une nouvelle position
         boolean warriorRemoved = false; // Indique si un guerrier a été retiré des ressources du joueur
         
-        // Demande au joueur de fournir une position valide
-        do {
+        try {
+            // Demande au joueur de fournir une position valide
+            do {
             tile = board.getTile(pos);
         
             if (tile == null || tile.getBuilding() == null) {
@@ -149,9 +150,12 @@ public class PutWarriorInArmyOrInACampAction implements Actions {
                 int x = sc.nextInt();
                 int y = sc.nextInt();
                 pos = new Position(x, y); // Met à jour la position
-            }
-        } while (true); // Continue tant qu'une position valide n'est pas fournie
-    }
+                }
+            } while (true); // Continue tant qu'une position valide n'est pas fournie
+        } finally {
+            sc.close(); // Ferme le scanner après utilisation
+        }
+    } // Close the method block properly
 
     /**
      * display the action

@@ -50,6 +50,7 @@ public class BuildFarmAction implements Actions {
     // Vérifie si le joueur a les ressources nécessaires pour construire une ferme
     if (!canBeExecuted(player, board)) {
         System.out.println("Vous n'avez pas les ressources nécessaires pour construire une ferme.");
+        scanner.close();
         return;
     }
 
@@ -80,6 +81,7 @@ public class BuildFarmAction implements Actions {
     board.setTileBuilding(pos, farm); // Place la ferme sur la tuile
     player.addBuilding(farm, 1);
     System.out.println(player.getName() + " a construit une ferme à la position " + pos);
+    scanner.close(); // Ferme le scanner
 }
 
     /**

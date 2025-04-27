@@ -60,53 +60,54 @@ public class TradeWithPortAction implements Actions {
      */   
     public void execute(Board board, Player player, Position pos) {
         if (canBeExecuted(player, board) && canBeExecutedAt(board, pos, player)) {
-            Scanner scanner = new Scanner(System.in);
             boolean validTrade = false;
 
-            do {
-                System.out.println("Entrez le nom de la ressource que vous voulez échanger (quantité >= 2) : ");
-                String resourceToTrade = scanner.nextLine().trim();
-                Resource resourceToTradeObj = createResourceByName(resourceToTrade);
+            try (Scanner scanner = new Scanner(System.in)) {
+                do {
+                    System.out.println("Entrez le nom de la ressource que vous voulez échanger (quantité >= 2) : ");
+                    String resourceToTrade = scanner.nextLine().trim();
+                    Resource resourceToTradeObj = createResourceByName(resourceToTrade);
 
-                if (resourceToTradeObj == null) {
-                    System.out.println("La ressource spécifiée n'existe pas ou est mal orthographiée. Veuillez réessayer.");
-                    continue;
-                }
-
-                if (player.getQuantityOfResource(resourceToTradeObj) < 2) {
-                    System.out.println("Vous n'avez pas assez de cette ressource pour l'échanger (quantité requise >= 2).");
-                    continue;
-                }
-
-                // Vérifie si le joueur possède un port
-                boolean hasPort = false;
-                for (Map.Entry<Building, Integer> entry : player.getAllBuildings().entrySet()) {
-                    if (entry.getKey() instanceof Port) {
-                        hasPort = true;
-                        break;
+                    if (resourceToTradeObj == null) {
+                        System.out.println("La ressource spécifiée n'existe pas ou est mal orthographiée. Veuillez réessayer.");
+                        continue;
                     }
-                }
 
-                if (!hasPort) {
-                    System.out.println("Vous ne possédez pas de port pour effectuer cet échange.");
-                    return;
-                }
+                    if (player.getQuantityOfResource(resourceToTradeObj) < 2) {
+                        System.out.println("Vous n'avez pas assez de cette ressource pour l'échanger (quantité requise >= 2).");
+                        continue;
+                    }
 
-                System.out.println("Entrez le nom de la ressource que vous voulez recevoir : ");
-                String resourceToReceive = scanner.nextLine().trim();
-                Resource resourceToReceiveObj = createResourceByName(resourceToReceive);
+                    // Vérifie si le joueur possède un port
+                    boolean hasPort = false;
+                    for (Map.Entry<Building, Integer> entry : player.getAllBuildings().entrySet()) {
+                        if (entry.getKey() instanceof Port) {
+                            hasPort = true;
+                            break;
+                        }
+                    }
 
-                if (resourceToReceiveObj == null) {
-                    System.out.println("La ressource à recevoir n'existe pas ou est mal orthographiée. Veuillez réessayer.");
-                    continue;
-                }
+                    if (!hasPort) {
+                        System.out.println("Vous ne possédez pas de port pour effectuer cet échange.");
+                        return;
+                    }
 
-                // Effectue l'échange
-                player.exchangeRessources(resourceToTradeObj, resourceToReceiveObj);
-                validTrade = true;
-                System.out.println("Échange effectué avec succès : " + resourceToTrade + " contre " + resourceToReceive);
+                    System.out.println("Entrez le nom de la ressource que vous voulez recevoir : ");
+                    String resourceToReceive = scanner.nextLine().trim();
+                    Resource resourceToReceiveObj = createResourceByName(resourceToReceive);
 
-            } while (!validTrade);
+                    if (resourceToReceiveObj == null) {
+                        System.out.println("La ressource à recevoir n'existe pas ou est mal orthographiée. Veuillez réessayer.");
+                        continue;
+                    }
+
+                    // Effectue l'échange
+                    player.exchangeRessources(resourceToTradeObj, resourceToReceiveObj);
+                    validTrade = true;
+                    System.out.println("Échange effectué avec succès : " + resourceToTrade + " contre " + resourceToReceive);
+
+                } while (!validTrade);
+            }
         }
     }
 
