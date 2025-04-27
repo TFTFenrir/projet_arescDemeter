@@ -55,7 +55,7 @@ public class Demeter extends Game {
      * @param nbPlayers the number of players
      * @param nbThiefs the number of thiefs
      */
-    public Demeter(int width, int height, int nbPlayers, int nbThiefs){
+    public Demeter(int width, int height, int nbPlayers){
         super(width, height, nbPlayers);
         this.nbThiefs = nbThiefs;
         this.sc = new Scanner(System.in);

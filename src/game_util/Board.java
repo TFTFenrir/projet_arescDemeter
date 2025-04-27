@@ -25,7 +25,7 @@ public class Board{
      * @param size the size of the board
      * the board is a square
      */
-    public Board(int width) {
+    public Board(int width, int height) {
         this.width = width;
         this.height = height;
         this.board = new Tile[width][height];
