@@ -19,6 +19,7 @@ public class Board{
     protected int height;
     public Tile[][] board;
     public static final int[][] DIRECTION = { {-1, -1}, {-1, 0}, {-1, 1}, {0, 1}, {1, 1}, {1, 0}, {1, -1}, {0, -1} };
+    private List<List<Position>> islands = new ArrayList<>();
 
     /**
      * constructor of the class
@@ -475,13 +476,16 @@ public class Board{
         return islands;
     }
 
+    public void addIsland(List<Position> island) {
+        islands.add(island);
+    }
+
     /**
      * get the islands of the board that belong to a specific player
      * @param player the player whose islands we want to get
      * @return the islands of the board that belong to a specific player
      */
     public List<List<Position>> getIslandsByOwner(Player player){
-        List<List<Position>> islands = new ArrayList<>();
         boolean[][] visited = new boolean[this.width][this.height];
         for (int i = 0; i < this.width; i++){
             for (int j = 0; j < this.height; j++){
