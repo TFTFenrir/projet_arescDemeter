@@ -20,15 +20,7 @@ public class BuyThiefAction implements Actions{
     private static final int nbMinOreToBuyThief = 1;
     private static final int nbMinWoodToBuyThief = 1;
     private static final int nbMinWheatToBuyThief = 1;
-    private int nbThiefs;
-    
-    /**
-     * Set the number of thieves
-     * @param nbThiefs the number of thieves to set
-     */
-    public void setNbThiefs(int nbThiefs) {
-        this.nbThiefs = nbThiefs;
-    }
+
 
     /**
      * check if the player have the resources to do the action
@@ -36,12 +28,9 @@ public class BuyThiefAction implements Actions{
      * @return true if the action is possible, false otherwise
      */
     public boolean canBeExecuted(Player player, Board board) {
-        if (this.nbThiefs > 0) {
             return player.hasResource(new Ore(), nbMinOreToBuyThief) &&
                    player.hasResource(new Wood(), nbMinWoodToBuyThief) &&
                    player.hasResource(new Wheat(), nbMinWheatToBuyThief);
-        }
-        return false;
     }
 
      /**
@@ -74,7 +63,7 @@ public class BuyThiefAction implements Actions{
      * display the action
      */
     public String toString() {
-        return ("Acheter un voleur (1 ore, 1 bois, 1  wheat)");
+        return ("Acheter un voleur (1 ore, 1 wood, 1  wheat)");
     }
     
 }

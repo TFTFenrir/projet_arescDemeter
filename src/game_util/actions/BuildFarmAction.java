@@ -6,6 +6,7 @@ import game_util.resource.*;
 import game_util.tile.aquatique.Sea;
 import java.util.InputMismatchException;
 import java.util.Scanner;
+import game_util.tile.terrestre.*;
 
 /**
  * action to build a farm
@@ -35,7 +36,8 @@ public class BuildFarmAction implements Actions {
      * @return true if the action is possible, false otherwise
      */
     public boolean canBeExecutedAt(Board board, Position pos, Player player) {
-        return (!(board.getTile(pos) instanceof Sea) && board.getTile(pos).getOwner() == null);
+        Farm farm = new Farm();
+        return (board.getTile(pos) instanceof Terrestrial && board.getTile(pos).getOwner() == null && farm.canBuildFarmOnIsland(board, player, pos));
     }
 
     /**

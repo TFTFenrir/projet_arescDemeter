@@ -1,6 +1,7 @@
 package game_util.actions;
 
 import java.util.Map;
+import java.util.Scanner;
 
 import game_util.Board;
 import game_util.Player;
@@ -51,8 +52,9 @@ public class PlayThiefAction implements Actions{
     public void execute(Board board, Player player, Position pos) {
         Resource resource = null;
         String resourceToSteal = null;
-        try (java.util.Scanner scanner = new java.util.Scanner(System.in)) {
-            System.out.println("Quelle ressource voulez-vous voler ? (Options: Ore, Wood, Wheat)");
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Quelle ressource voulez-vous voler ? (Options: Ore, Wood, Wheat)");
+        while (true) {
             resourceToSteal = scanner.nextLine().trim();
 
             switch (resourceToSteal.toLowerCase()) {
@@ -66,9 +68,10 @@ public class PlayThiefAction implements Actions{
                     resource = new Wheat();
                     break;
                 default:
-                    System.out.println("Ressource invalide.");
-                    return;
+                    System.out.println("Ressource invalide. Veuillez entrer une ressource valide (Ore, Wood, Wheat).\n");
+                    continue;
             }
+            break;
         }
         int stolenCount = 0;
         if (player != null && resource != null) {
@@ -90,7 +93,7 @@ public class PlayThiefAction implements Actions{
             }
             player.addResource(resource, stolenCount);
             player.removeResource(new Thief(), 1);
-            System.out.println("Vous avez volé " + stolenCount + " " + resourceToSteal + "(s).");
+            System.out.println("Vous avez volé " + stolenCount + " " + resourceToSteal + "(s).\n");
         }
     }
 

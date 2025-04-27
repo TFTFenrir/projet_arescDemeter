@@ -104,7 +104,7 @@ public class Player{
      * @return presentation of the player
      */
     public String toString(){
-        return "Le joueur " + this.name + " possède " + this.countOfResource() + " ressources et " + this.countOfBuilding() + " buildings.";
+        return "Le joueur " + this.name + " possède " + this.countOfResource() + " ressources et " + this.countOfBuilding() + " buildings." + "et a un score de " + this.score + ".";
     }
 
     /** 

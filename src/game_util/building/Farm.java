@@ -1,8 +1,11 @@
 package game_util.building;
 
+import java.util.List;
+
 import game_util.*;
 import game_util.resource.Ore;
 import game_util.resource.Wood;
+import game_util.tile.Tile;
 import game_util.tile.aquatique.*;
 
 /**
@@ -46,6 +49,32 @@ public class Farm extends Building {
     public boolean canBuild(Player player) {
         return player.hasResource(new Ore(), nbMinToBuildFarmOre) &&
                player.hasResource(new Wood(), nbMinToBuildFarmWood);
+    }
+
+    /**
+     * verify if the player has a port or a building on the island
+     * @param board the board of the game
+     * @param player the player who wants to build the camp
+     * @return boolean if the player has two buildings on every islands
+     */
+    public boolean canBuildFarmOnIsland(Board board, Player player, Position pos){
+        List<List<Position>> islands = board.getIslands();
+        for (List<Position> island : islands){
+            if (island.contains(pos)){
+                boolean playerOwnsIsland = false;
+                for (Position position : island){
+                    Tile tile = board.getTile(position);
+                    if (tile.getOwner() == player){
+                        playerOwnsIsland = true;
+                        break;
+                    }
+                }
+                if (playerOwnsIsland){
+                    return true;
+                }
+            }
+        }
+        return player.hasBuilding(new Port());
     }
 
 }
