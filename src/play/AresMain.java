@@ -30,7 +30,7 @@ public class AresMain {
                 }
             } while (nbPlayers <= 1);
 
-            System.out.print("Entrez la taille du plateau : ");
+            System.out.print("Entrez la largeur du plateau : ");
             int width = 0;
             do { 
                 if (sc.hasNextInt()) {
@@ -44,7 +44,7 @@ public class AresMain {
                 }
             } while (width <= 1);
 
-            System.out.print("Entrez la taille du plateau : ");
+            System.out.print("Entrez la longueur du plateau : ");
             int height = 0;
             do { 
                 if (sc.hasNextInt()) {
