@@ -35,9 +35,7 @@ public class BuySecretWeaponActionTest {
 
     @Test
     public void testCanBeExecutedWithoutEnoughResources() {
-        player.addResource(new Ore(), 4); // Pas assez de minerai
-        player.addResource(new Wood(), 3);
-        player.addResource(new Wheat(), 2);
+        player.clearAllResources();
 
         assertFalse(action.canBeExecuted(player, board));
     }
@@ -64,20 +62,18 @@ public class BuySecretWeaponActionTest {
 
     @Test
     public void testExecuteFailureDueToResources() {
-        player.addResource(new Ore(), 4); // Pas assez de minerai
-        player.addResource(new Wood(), 3);
-        player.addResource(new Wheat(), 2);
+        player.clearAllResources();
 
         action.execute(board, player, null);
 
         assertEquals(0, player.getAllResources().getOrDefault(new SecretWeapon(), 0));
-        assertEquals(4, player.getAllResources().getOrDefault(new Ore(), 4));
-        assertEquals(3, player.getAllResources().getOrDefault(new Wood(), 3));
-        assertEquals(2, player.getAllResources().getOrDefault(new Wheat(), 2));
+        assertEquals(0, player.getAllResources().getOrDefault(new Ore(), 0));
+        assertEquals(0, player.getAllResources().getOrDefault(new Wood(), 0));
+        assertEquals(0, player.getAllResources().getOrDefault(new Wheat(), 0));
     }
 
     @Test
     public void testToString() {
-        assertEquals("Acheter une arme secrète (5 minerais, 3 bois, 2 blé)", action.toString());
+        assertEquals("Acheter une arme secrète (1 Ore, 1 Wood)", action.toString());
     }
 }
