@@ -142,6 +142,20 @@ public class Player{
     }
 
     /**
+     * Check if the player has a building
+     * @param building the building to check
+     * @return boollean true if the player has the building, false otherwise
+     */
+    public boolean hasBuilding(Building building) {
+        for (Map.Entry<Building, Integer> entry : this.allBuildings.entrySet()){
+            if (entry.getKey().getName().equals(building.getName())){
+                return true;
+            }
+        }
+        return false;
+    } 
+
+    /**
      * Get the quantity of a resource
      * @param resource the resource to get the quantity
      * @return the quantity of the resource
@@ -343,7 +357,7 @@ public class Player{
         this.addResource(resourceToReceiveObj, 1);
     
         System.out.println("Échange effectué : 3 " + resourceToTradeObj.getName() + " contre 1 " + resourceToReceiveObj.getName());
-        System.out.println("Ressources restantes : " + this.allResources.get(resourceToTradeObj) + " " + resourceToTradeObj.getName() + " et " + this.allResources.get(resourceToReceiveObj) + " " + resourceToReceiveObj.getName());
+        System.out.println("Ressources restantes : " + this.allResources.get(resourceToTradeObj) + " " + resourceToTradeObj.getName() + " et " + this.getQuantityOfResource(resourceToReceiveObj) + " " + resourceToReceiveObj.getName());
     }
 
     /**

@@ -23,7 +23,7 @@ public class PutWarriorInArmyOrInACampAction implements Actions {
      * @return true if the action is possible, false otherwise
      */
     public boolean canBeExecuted(Player player) {
-        return player.getWarriorCount() >= nbMinWarriorToHaveForAdding;
+        return player.getWarriorCount() >= nbMinWarriorToHaveForAdding && (player.hasBuilding(new Army()) || player.hasBuilding(new Camp()));
     }
 
     /**

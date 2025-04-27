@@ -4,6 +4,7 @@ import game_util.Board;
 import game_util.Player;
 import game_util.Position;
 import game_util.resource.Resource;
+import game_util.resource.Warrior;
 
 import java.util.Map;
 import java.util.Scanner;
@@ -25,7 +26,7 @@ public class TradeWithoutPortAction implements Actions {
      */
     public boolean canBeExecuted(Player player) {
         for (Map.Entry<Resource, Integer> entry : player.getAllResources().entrySet()){
-            if (entry.getValue() >= nbMinRessourcesToTradeWithoutAPort){
+            if (entry.getValue() >= nbMinRessourcesToTradeWithoutAPort && !(entry.getKey() instanceof Warrior)){
                 return true; // Return True if one of the resources can be trade
             }
         }
