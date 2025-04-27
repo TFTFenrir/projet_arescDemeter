@@ -55,11 +55,7 @@ public class Demeter extends Game {
      * @param nbPlayers the number of players
      * @param nbThiefs the number of thiefs
      */
-<<<<<<< HEAD
-    public Demeter(int width,int height, int nbPlayers, int nbThiefs){
-=======
     public Demeter(int width, int height, int nbPlayers, int nbThiefs){
->>>>>>> e000313799c1c09591b3d291f190a3b64b270614
         super(width, height, nbPlayers);
         this.nbThiefs = nbThiefs;
         this.sc = new Scanner(System.in);
@@ -295,12 +291,8 @@ public void startGame() {
                 pos = new Position(x, y);
 
                 if (x < 0 || x >= this.board.getWidth() || y < 0 || y >= this.board.getHeight()) {
-<<<<<<< HEAD
-                    System.out.println("Position invalide. Les coordonnées doivent être comprises entre 0 et " + (this.board.getWidth() - 1) + "pour la premire et entre 0 et "+ (this.board.getHeight() - 1) + ".");
-=======
                     System.out.println("Position invalide. Les coordonnées pour la largeur doivent être comprises entre 0 et " + (this.board.getWidth() - 1) + ".");
                     System.out.println("Position invalide. Les coordonnées pour la hauteur doivent être comprises entre 0 et " + (this.board.getHeight() - 1) + ".");
->>>>>>> e000313799c1c09591b3d291f190a3b64b270614
                     pos = null; // Réinitialiser la position
                 } else if (!actions[0].canBeExecutedAt(this.board, pos, this.players.get(i))) {
                     System.out.println("Cette action ne peut pas être exécutée à cette position. Veuillez entrer une position valide.");
@@ -332,12 +324,8 @@ public void startGame() {
                 pos = new Position(x, y);
 
                 if (x < 0 || x >= this.board.getWidth() || y < 0 || y >= this.board.getHeight()) {
-<<<<<<< HEAD
-                    System.out.println("Position invalide. Les coordonnées doivent être comprises entre 0 et " + (this.board.getWidth() - 1) + "pour la premire et entre 0 et "+ (this.board.getHeight() - 1) + ".");
-=======
                     System.out.println("Position invalide. Les coordonnées pour la largeur doivent être comprises entre 0 et " + (this.board.getWidth() - 1) + ".");
                     System.out.println("Position invalide. Les coordonnées pour la hauteur doivent être comprises entre 0 et " + (this.board.getHeight() - 1) + ".");
->>>>>>> e000313799c1c09591b3d291f190a3b64b270614
                     pos = null; // Réinitialiser la position
                 } else if (!actions[0].canBeExecutedAt(this.board, pos, this.players.get(i))) {
                     System.out.println("Cette action ne peut pas être exécutée à cette position. Veuillez entrer une position valide.");

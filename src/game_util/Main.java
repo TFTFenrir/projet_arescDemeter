@@ -38,10 +38,12 @@ public class Main {
                     Player player1 = new Player("Player1");
     
                     /* Création du plateau */
-                    System.out.print("\nVeuilez choisir la taille de votre plateau : ");
-                    int size = sc.nextInt();
+                    System.out.print("\nVeuilez choisir la hauteur de votre plateau : ");
+                    int has = sc.nextInt();
+                    System.out.print("\nVeuilez choisir la largeur de votre plateau : ");
+                    int width = sc.nextInt();
                     sc.nextLine();
-                    Board board = new Board(size);
+                    Board board = new Board(width, has);
                     board.generateBoard();
                     board.displayBoard();
     
