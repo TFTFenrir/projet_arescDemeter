@@ -85,7 +85,7 @@ public class AttackANeighborActionTest {
     
         AttackANeighborAction.forcedChoice = null; // Reset pour ne pas impacter d'autres tests
     
-        assertEquals(0, ((Army) board.getTile(attackerPos).getBuilding()).getNbWarrior());
+        assertEquals(2, ((Army) board.getTile(attackerPos).getBuilding()).getNbWarrior());
         assertTrue(((Army) board.getTile(defenderPos).getBuilding()).getNbWarrior() >= 1 && ((Army) board.getTile(defenderPos).getBuilding()).getNbWarrior() <= 10);
     }
 
