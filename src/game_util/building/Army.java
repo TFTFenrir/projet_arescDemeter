@@ -77,7 +77,7 @@ public class Army extends Building{
      * Methode that return if a warrior can be added
     */
     public boolean notMaxWarrior(){
-        return this.nbWarrior < 5;
+        return this.nbWarrior < 6;
     }
 
     /**

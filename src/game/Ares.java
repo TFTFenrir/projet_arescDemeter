@@ -86,9 +86,6 @@ public class Ares extends Game {
         
         System.out.print("### Au tour de " + player.getName() + " ###\n");
 
-        // Mettre à jour les bâtiments de la board
-        this.board.updateBuildings();
-
         // Récolter les ressources du joueur et les afficher
         player.harvest(this.board);
         player.showRessources();
@@ -133,8 +130,14 @@ public class Ares extends Game {
                 } else if (!action.canBeExecutedAt(this.board, pos, player)) {
                     System.out.println("Cette action ne peut pas être exécutée à cette position. Veuillez entrer une position valide.");
                 } else {
+                    action.execute(this.board, player, pos);
+
+                    // Mettre à jour les bâtiments de la board
+                    this.board.updateBuildings();
+
                     break;
                 }
+
             } while (!action.canBeExecutedAt(this.board, pos, player));
         } else {
             // Exécuter l'action sans position
@@ -190,8 +193,8 @@ public class Ares extends Game {
             score = this.board.getTilesByOwner(player).size();
         } else if (this.objective.equals("Construire 3 bâtiments")){
             score = player.countOfBuilding(); 
-        } else if (this.objective.equals("Capturer 2 îles")){
-            score = this.board.getIslandsByOwner(player).size();
+        // } else if (this.objective.equals("Capturer 2 îles")){
+        //     score = this.board.getIslandsByOwner(player).size();
         } else if (this.objective.equals("Avoir 20 guerriers installés")){
             score = this.board.countOfWarriorInCampOrInArmyByPlayer(player);
         }
@@ -216,10 +219,10 @@ public class Ares extends Game {
                 if (this.players.get(i).countOfBuilding() >= 3){
                     winner = this.players.get(i);
                 }
-            } else if (this.objective.equals("Capturer 2 îles")){
-                if (this.countIslandsOwnedByOnePlayer(this.players.get(i)) >= 2){
-                    winner = this.players.get(i);
-                }
+            // } else if (this.objective.equals("Capturer 2 îles")){
+            //     if (this.countIslandsOwnedByOnePlayer(this.players.get(i)) >= 2){
+            //         winner = this.players.get(i);
+            //     }
             } else if (this.objective.equals("Avoir 20 guerriers installés")){
                 if (this.board.countOfWarriorInCampOrInArmyByPlayer(this.players.get(i)) >= 20){
                     winner = this.players.get(i);
@@ -234,24 +237,24 @@ public class Ares extends Game {
      * @param player le joueur
      * @return le nombre d'iles appartenant à un seul joueur
      */
-    public int countIslandsOwnedByOnePlayer(Player player){
-        int count = 0;
-        for (List<Position> pos : this.board.getIslandsByOwner(player)){
-            boolean isOwnedByOther = false;
-            for (Position position : pos) {
-                if (this.board.getTile(position).getOwner() != player) {
-                    isOwnedByOther = true;
-                    break;
-                }
-            }
-            if (isOwnedByOther) {
-                continue; // Ignore cette île si elle est occupée par un autre joueur
-            } else {
-                count++;
-            }
-        }
-        return count;
-    }
+    // public int countIslandsOwnedByOnePlayer(Player player){
+    //     int count = 0;
+    //     for (List<Position> pos : this.board.getIslandsByOwner(player)){
+    //         boolean isOwnedByOther = false;
+    //         for (Position position : pos) {
+    //             if (this.board.getTile(position).getOwner() != player) {
+    //                 isOwnedByOther = true;
+    //                 break;
+    //             }
+    //         }
+    //         if (isOwnedByOther) {
+    //             continue; // Ignore cette île si elle est occupée par un autre joueur
+    //         } else {
+    //             count++;
+    //         }
+    //     }
+    //     return count;
+    // }
 
 
     public void startGame() {

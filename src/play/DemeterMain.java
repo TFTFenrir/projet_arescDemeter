@@ -13,7 +13,7 @@ public class DemeterMain {
         try (Scanner sc = new Scanner(System.in)) {
 
             System.out.println("\t\t┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓");
-            System.out.println("\t\t┃       Bienvenue dans le jeu Ares !         ┃");
+            System.out.println("\t\t┃      Bienvenue dans le jeu Demeter !       ┃");
             System.out.println("\t\t┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛");
 
             System.out.print("Entrez le nombre de joueurs : ");
