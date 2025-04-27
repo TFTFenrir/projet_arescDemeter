@@ -96,11 +96,14 @@ public class PlayThiefAction implements Actions{
                 System.out.println("Aucune ressource volée.");
             }
         }
+    
+        // Retirer le Thief, même s'il n'y a pas eu de vol
         if (player.getAllResources().getOrDefault(new Thief(), 0) > 0) {
             player.removeResource(new Thief(), 1);
-            System.out.println("Vous avez volé " + stolenCount + " " + resourceToSteal + "(s).\n");
+            System.out.println("Vous avez utilisé un voleur.\n");
         }
     }
+    
 
     /**
      * display the action

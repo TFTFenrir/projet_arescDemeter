@@ -54,7 +54,6 @@ public class PlayThiefActionTest {
 
     @Test
     public void testExecuteNoResourcesToSteal() {
-        player.addResource(new Thief(), 1); // Ajout d'un voleur au joueur
         victim.clearAllResources(); // Suppression de toutes les ressources du joueur victime
     
         // Simulation de l'entrée utilisateur : il va taper "Ore"
