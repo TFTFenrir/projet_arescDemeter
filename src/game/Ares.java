@@ -265,24 +265,34 @@ public class Ares extends Game {
             this.players.get(i).addResource(new Wood(), 1);
             this.players.get(i).addResource(new Sheep(), 1);
             this.players.get(i).addResource(new Wheat(), 1);
-            
+    
             System.out.println(this.players.get(i).getName() + ", Entrez la position où vous voulez construire votre 1ère armée (ligne, colonne): ");
             Position pos;
-            do {
-                int x = sc.nextInt();
-                int y = sc.nextInt();
-                pos = new Position(x, y);
-                if (!actions[0].canBeExecutedAt(this.board, pos, this.players.get(i))) {
-                    System.out.println("Position invalide. Veuillez entrer une position valide.");
+            while (true) {
+                try {
+                    int x = sc.nextInt();
+                    int y = sc.nextInt();
+                    pos = new Position(x, y);
+                    if (!actions[0].canBeExecutedAt(this.board, pos, this.players.get(i))) {
+                        System.out.println("Position invalide. Veuillez entrer une position valide.");
+                    } else {
+                        break; // Position valide, on sort de la boucle
+                    }
+                } catch (IndexOutOfBoundsException e) {
+                    System.out.println("Une erreur est survenue : " + e.getMessage());
+                    System.out.println("Veuillez entrer une position valide dans les limites du plateau.");
+                    sc.nextLine(); // Consomme l'entrée invalide
+                } catch (InputMismatchException e) {
+                    System.out.println("Entrée invalide. Veuillez entrer des entiers pour les coordonnées.");
+                    sc.nextLine(); // Consomme l'entrée invalide
                 }
-            } while (!actions[0].canBeExecutedAt(this.board, pos, this.players.get(i)));
+            }
     
             actions[0].execute(this.board, this.players.get(i), pos);
-            //board.setOwnerForIsland(pos, this.players.get(i));
             board.displayBoard();
         }
     
-        for (int i = this.nbPlayers -1; i >= 0; i--) {
+        for (int i = this.nbPlayers - 1; i >= 0; i--) {
             this.players.get(i).addResource(new Warrior(), 1);
             this.players.get(i).addResource(new Wood(), 1);
             this.players.get(i).addResource(new Sheep(), 1);
@@ -290,23 +300,33 @@ public class Ares extends Game {
     
             System.out.println(this.players.get(i).getName() + ", Entrez la position où vous voulez construire votre 2e armée : ");
             Position pos;
-            do {
-                int x = sc.nextInt();
-                int y = sc.nextInt();
-                pos = new Position(x, y);
-                if (!actions[0].canBeExecutedAt(this.board, pos, this.players.get(i))) {
-                    System.out.println("Position invalide. Veuillez entrer une position valide.");
+            while (true) {
+                try {
+                    int x = sc.nextInt();
+                    int y = sc.nextInt();
+                    pos = new Position(x, y);
+                    if (!actions[0].canBeExecutedAt(this.board, pos, this.players.get(i))) {
+                        System.out.println("Position invalide. Veuillez entrer une position valide.");
+                    } else {
+                        break; // Position valide, on sort de la boucle
+                    }
+                } catch (IndexOutOfBoundsException e) {
+                    System.out.println("Une erreur est survenue : " + e.getMessage());
+                    System.out.println("Veuillez entrer une position valide dans les limites du plateau.");
+                    sc.nextLine(); // Consomme l'entrée invalide
+                } catch (InputMismatchException e) {
+                    System.out.println("Entrée invalide. Veuillez entrer des entiers pour les coordonnées.");
+                    sc.nextLine(); // Consomme l'entrée invalide
                 }
-            } while (!actions[0].canBeExecutedAt(this.board, pos, this.players.get(i)));
+            }
     
             actions[0].execute(this.board, this.players.get(i), pos);
-            //board.setOwnerForIsland(pos, this.players.get(i));
             board.displayBoard();
         }
-
+    
         for (int i = 0; i < this.nbPlayers; i++) {
             this.players.get(i).addResource(new Warrior(), 30);
-        } 
+        }
     }
 
 
