@@ -36,15 +36,14 @@ public class PutWarriorInArmyOrInACampAction implements Actions {
     public boolean canBeExecutedAt(Board board, Position pos, Player player) {
         Tile tile = board.getTile(pos);
     
-        // Vérifie si la tuile est valide et contient une armée
-        if (tile == null || tile.getBuilding() == null || !(tile.getBuilding() instanceof Army)) {
+        // Vérifie si la tuile est valide et contient une armée ou un camp
+        if (tile == null || tile.getBuilding() == null || (!(tile.getBuilding() instanceof Army) &&  !(tile.getBuilding() instanceof Camp)) ) {
             System.out.println("La position spécifiée est invalide ou ne contient pas une armée.");
             return false; // La position est invalide ou ne contient pas une armée
         }
     
         // Vérifie si l'armée n'a pas atteint son maximum de guerriers
-        Army army = (Army) tile.getBuilding();
-        return army.notMaxWarrior(); // Suppose que `notMaxWarrior()` vérifie si l'armée peut accueillir plus de guerriers
+        return tile.getBuilding() instanceof Army ? ((Army) tile.getBuilding()).notMaxWarrior() : true; 
     }
 
     /**

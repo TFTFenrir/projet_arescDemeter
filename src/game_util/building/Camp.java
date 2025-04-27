@@ -18,6 +18,7 @@ public class Camp extends Building{
      */
     public Camp(){
         super(1,2,"Camp");
+        this.nbWarrior = 1;
     }
 
     /**
