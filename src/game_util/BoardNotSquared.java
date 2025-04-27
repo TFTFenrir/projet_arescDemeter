@@ -180,41 +180,46 @@ public class BoardNotSquared {
     public boolean generateBoard() {
         Tile[] tiles = this.generateListOfTilesTerrestrial();
         int index = 0;
-        this.fillBoard(); // First fill the board with Sea tiles
+        this.fillBoard(); // Remplir d'abord tout en mer
+    
         while (index < tiles.length) {
             int x = (int) (Math.random() * this.width);
             int y = (int) (Math.random() * this.height);
             Position pos = new Position(x, y);
-            // Check if the cell is already occupied by a terrestrial tile
-            if (this.board[x][y] instanceof Sea) { // Only replace sea tiles
-                this.board[x][y] = tiles[index++];
-                if (!(this.isValidPositionOfTile(pos))){ // If the placed tile has no neighbors
-                    // Find an available neighboring cell
-                    int attempts = 0;
+    
+            // Placer seulement sur une case Sea
+            if (this.board[x][y] instanceof Sea) {
+                this.board[x][y] = tiles[index];
+    
+                if (!this.isValidPositionOfTile(pos)) {
+                    // Si la case n'a pas de voisins, essayer de replacer la tuile ailleurs
                     boolean placed = false;
-                    while ((!placed && attempts < 8)) {
-                        int choiceDir = (int) (Math.random() * 8);
-                        int newX = x + DIRECTION[choiceDir][0];
-                        int newY = y + DIRECTION[choiceDir][1];
-                            if (newX >= 0 && newX < this.width && newY >= 0 && newY < this.height) {
-                                if (this.board[newX][newY] instanceof Sea) { // Check if it's a sea cell
-                                Tile tile = this.choiceTerrestrialTile();
-                                this.board[newX][newY] = tile;
-                                index++;   
+                    int attempts = 0;
+    
+                    while (!placed && attempts < 8) {
+                        int dir = (int) (Math.random() * 8);
+                        int newX = x + DIRECTION[dir][0];
+                        int newY = y + DIRECTION[dir][1];
+    
+                        if (newX >= 0 && newX < this.width && newY >= 0 && newY < this.height) {
+                            if (this.board[newX][newY] instanceof Sea) {
+                                this.board[newX][newY] = tiles[index];
+                                this.board[x][y] = new Sea(); // Remettre l'ancienne case en mer
                                 placed = true;
+                            }
                         }
+                        attempts++;
                     }
-                    attempts++;
+    
+                    if (!placed) {
+                        // Si on n'a pas réussi à replacer, laisser la tuile actuelle
+                    }
                 }
-                if (!placed) {
-                    this.board[x][y] = new Sea(); // Revert to sea if placement is impossible
-                    continue; // Resume the `while` without incrementing the index
-                }
+    
+                index++; // Incrémenter seulement après avoir utilisé UNE tuile
             }
-            index++;
         }
-    }
-    return true;
+        return true;
     }
 
     /**
