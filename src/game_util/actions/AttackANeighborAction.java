@@ -114,14 +114,27 @@ public class AttackANeighborAction implements Actions {
     */
     public void execute(Board board, Player player, Position pos) {
         if (canBeExecuted(player, board) && canBeExecutedAt(board, pos, player)) {
-            Army attackingArmy = (Army) board.getTile(pos).getBuilding();
-            int attackingWarriors = attackingArmy.getNbWarrior();
+            // Récupère l'entité attaquante (Army ou Camp)
+            Building attackingBuilding = board.getTile(pos).getBuilding();
+            int attackingWarriors = 0;
+    
+            // Vérifie si l'entité attaquante est une Army
+            if (attackingBuilding instanceof Army) {
+                attackingWarriors = ((Army) attackingBuilding).getNbWarrior();
+            } else if (attackingBuilding instanceof Camp) {
+                attackingWarriors = ((Camp) attackingBuilding).getNbWarrior(); // Supposons que Camp ait un nbWarrior aussi
+            }
+    
+            // Définit la portée de l'attaque
             int range = (int) (board.getWidth() * 0.4) < 1 ? 1 : (int) (board.getWidth() * 0.4);
     
             // Récupère les positions des voisins valides dans la portée
             List<Position> validTargets = new ArrayList<>();
             for (Position neighbor : board.getNeighborsWithinRange(pos, range)) {
-                if (board.getTile(neighbor) != null && board.getTile(neighbor).getBuilding() instanceof Army && board.getTile(neighbor).getOwner() != player) {
+                if (board.getTile(neighbor) != null 
+                    && board.getTile(neighbor).getBuilding() != null
+                    && (board.getTile(neighbor).getBuilding() instanceof Army || board.getTile(neighbor).getBuilding() instanceof Camp)
+                    && board.getTile(neighbor).getOwner() != player) {
                     validTargets.add(neighbor);
                 }
             }
@@ -137,6 +150,7 @@ public class AttackANeighborAction implements Actions {
                 System.out.println(i + " : " + validTargets.get(i));
             }
     
+            // Demande à l'utilisateur de sélectionner une position
             Scanner scanner = new Scanner(System.in);
             Position targetPosition = null;
             while (true) {
@@ -155,9 +169,15 @@ public class AttackANeighborAction implements Actions {
                 }
             }
     
-            // Récupère l'armée défensive
-            Army defendingArmy = (Army) board.getTile(targetPosition).getBuilding();
-            int defendingWarriors = defendingArmy.getNbWarrior();
+            // Récupère l'entité défensive (Army ou Camp)
+            Building defendingBuilding = board.getTile(targetPosition).getBuilding();
+            int defendingWarriors = 0;
+    
+            if (defendingBuilding instanceof Army) {
+                defendingWarriors = ((Army) defendingBuilding).getNbWarrior();
+            } else if (defendingBuilding instanceof Camp) {
+                defendingWarriors = ((Camp) defendingBuilding).getNbWarrior(); // Supposons que Camp ait un nbWarrior aussi
+            }
     
             // Détermine le nombre de dés pour l'attaque et la défense
             int attackingDice = attackingWarriors <= 3 ? 1 : (attackingWarriors <= 7 ? 2 : 3);
@@ -193,27 +213,40 @@ public class AttackANeighborAction implements Actions {
             // Résultat de l'attaque
             if (attackingSum > defendingSum) {
                 System.out.println("L'attaque réussit !");
-                defendingArmy.removeWarrior(1);
-                System.out.println("Guerriers restants dans l'armée défensive : " + defendingArmy.getNbWarrior());
-                if (defendingArmy.getNbWarrior() <= 0) {
+                if (defendingBuilding instanceof Army) {
+                    ((Army) defendingBuilding).removeWarrior(1);
+                    System.out.println("Guerriers restants dans l'armée défensive : " + ((Army) defendingBuilding).getNbWarrior());
+                } else if (defendingBuilding instanceof Camp) {
+                    ((Camp) defendingBuilding).removeWarrior(1); // Supposons qu'on retire un guerrier du camp
+                    System.out.println("Guerriers restants dans le camp défensif : " + ((Camp) defendingBuilding).getNbWarrior());
+                }
+    
+                if (defendingWarriors <= 0) {
                     board.getTile(targetPosition).setBuilding(null);
                     board.getTile(targetPosition).setOwner(null);
-                    System.out.println("L'armée défensive a été détruite !");
+                    System.out.println("L'armée ou le camp défensif a été détruit !");
                 }
             } else {
                 System.out.println("La défense tient bon !");
-                attackingArmy.removeWarrior(1);
-                System.out.println("Guerriers restants dans l'armée attaquante : " + attackingArmy.getNbWarrior());
-                if (attackingArmy.getNbWarrior() <= 0) {
+                if (attackingBuilding instanceof Army) {
+                    ((Army) attackingBuilding).removeWarrior(1);
+                    System.out.println("Guerriers restants dans l'armée attaquante : " + ((Army) attackingBuilding).getNbWarrior());
+                } else if (attackingBuilding instanceof Camp) {
+                    ((Camp) attackingBuilding).removeWarrior(1); // Supposons qu'on retire un guerrier du camp
+                    System.out.println("Guerriers restants dans le camp attaquant : " + ((Camp) attackingBuilding).getNbWarrior());
+                }
+    
+                if (attackingWarriors <= 0) {
                     board.getTile(pos).setBuilding(null);
                     board.getTile(pos).setOwner(null);
-                    System.out.println("L'armée attaquante a été détruite !");
+                    System.out.println("L'armée ou le camp attaquant a été détruit !");
                 }
             }
         } else {
             System.out.println("L'attaque ne peut pas être exécutée.");
         }
     }
+    
 
     public String toString() {
         return "Attaquer un voisin";

@@ -16,6 +16,7 @@ public class PutWarriorInArmyOrInACampAction implements Actions {
      * attributes of the class
      */
     private static final int nbMinWarriorToHaveForAdding = 1;
+    private static final int nbMaxWarriorInArmy = 5;
 
     /**
      * check if the player can put a warrior in the camp/army at a position given
@@ -36,15 +37,14 @@ public class PutWarriorInArmyOrInACampAction implements Actions {
     public boolean canBeExecutedAt(Board board, Position pos, Player player) {
         Tile tile = board.getTile(pos);
     
-        // Vérifie si la tuile est valide et contient une armée
-        if (tile == null || tile.getBuilding() == null || !(tile.getBuilding() instanceof Army)) {
+        // Vérifie si la tuile est valide et contient une armée ou un camp
+        if (tile == null || tile.getBuilding() == null || (!(tile.getBuilding() instanceof Army) &&  !(tile.getBuilding() instanceof Camp)) ) {
             System.out.println("La position spécifiée est invalide ou ne contient pas une armée.");
             return false; // La position est invalide ou ne contient pas une armée
         }
     
         // Vérifie si l'armée n'a pas atteint son maximum de guerriers
-        Army army = (Army) tile.getBuilding();
-        return army.notMaxWarrior(); // Suppose que `notMaxWarrior()` vérifie si l'armée peut accueillir plus de guerriers
+        return tile.getBuilding() instanceof Army ? ((Army) tile.getBuilding()).notMaxWarrior() : true; 
     }
 
     /**
@@ -57,6 +57,7 @@ public class PutWarriorInArmyOrInACampAction implements Actions {
     public void execute(Board board, Player player, Position pos) {
         Tile tile;
         Scanner sc = new Scanner(System.in); // Scanner pour demander une nouvelle position
+        boolean warriorRemoved = false; // Indique si un guerrier a été retiré des ressources du joueur
         
         // Demande au joueur de fournir une position valide
         do {
@@ -87,9 +88,19 @@ public class PutWarriorInArmyOrInACampAction implements Actions {
             
                 System.out.println("L'armée est à la position " + pos);
             
+                // Vérifie si l'armée a atteint le nombre maximum de guerriers
+                if (army.getNbWarrior() >= nbMaxWarriorInArmy) {
+                    System.out.println("L'armée a déjà atteint le nombre maximum de guerriers (" + nbMaxWarriorInArmy + ").");
+                    return; // Quitte la méthode si l'armée est pleine
+                }
+            
                 // Vérifie si le joueur a suffisamment de guerriers
-                if (player.hasResource(new Warrior(), 1)) {
+                if (!warriorRemoved && player.hasResource(new Warrior(), 1)) {
                     player.removeResource(new Warrior(), 1); // Retire un guerrier des ressources du joueur
+                    warriorRemoved = true; // Marque qu'un guerrier a été retiré
+                }
+                
+                if (warriorRemoved) {
                     army.addWarrior(1); // Ajoute un guerrier à l'armée
                     System.out.println("Un guerrier a été ajouté à l'armée à la position " + pos);
                     System.out.println("Il y a maintenant " + army.getNbWarrior() + " guerriers dans l'armée.");
@@ -106,8 +117,12 @@ public class PutWarriorInArmyOrInACampAction implements Actions {
                 System.out.println("Le camp est à la position " + pos);
             
                 // Vérifie si le joueur a suffisamment de guerriers
-                if (player.hasResource(new Warrior(), 1)) {
+                if (!warriorRemoved && player.hasResource(new Warrior(), 1)) {
                     player.removeResource(new Warrior(), 1); // Retire un guerrier des ressources du joueur
+                    warriorRemoved = true; // Marque qu'un guerrier a été retiré
+                }
+                
+                if (warriorRemoved) {
                     camp.addWarrior(1); // Ajoute un guerrier au camp
                     System.out.println("Un guerrier a été ajouté au camp à la position " + pos);
                     System.out.println("Il y a maintenant " + camp.getNbWarrior() + " guerriers dans le camp.");
@@ -120,6 +135,7 @@ public class PutWarriorInArmyOrInACampAction implements Actions {
             // Si le bâtiment n'est ni une armée ni un camp
             else {
                 System.out.println("La position ne contient ni une armée ni un camp. Veuillez entrer une position valide.");
+                player.addResource(new Warrior(), 1); // Récupère le guerrier retiré
                 System.out.print("Entrez une nouvelle position (ligne, colonne) : ");
                 int x = sc.nextInt();
                 int y = sc.nextInt();

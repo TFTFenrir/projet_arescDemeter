@@ -29,7 +29,7 @@ public class PutWarriorInArmyOrInACampActionTest {
         board.setTileBuilding(armyPosition, army);
 
         // Add warriors to the player
-        player.addResource(new Warrior(), 2);
+        player.addResource(new Warrior(), 10);
     }
 
     @Test
@@ -39,7 +39,7 @@ public class PutWarriorInArmyOrInACampActionTest {
 
     @Test
     public void testCanBeExecutedWithoutEnoughWarriors() {
-        player.removeResource(new Warrior(), 2); // Remove all warriors
+        player.removeResource(new Warrior(), 9); // Remove all but one warrior
         assertFalse(action.canBeExecuted(player, board));
     }
 
@@ -65,7 +65,7 @@ public class PutWarriorInArmyOrInACampActionTest {
         assertEquals(4, army.getNbWarrior());
 
         // Vérifie que le joueur a perdu un guerrier
-        assertEquals(1, player.getQuantityOfResource(new Warrior()));
+        assertEquals(9, player.getQuantityOfResource(new Warrior()));
     }
 
     @Test
@@ -79,7 +79,7 @@ public class PutWarriorInArmyOrInACampActionTest {
         assertEquals(Army.nbMaxForAnArmy, army.getNbWarrior());
 
         // Vérifie que le joueur n'a pas perdu de guerrier
-        assertEquals(2, player.getQuantityOfResource(new Warrior()));
+        assertEquals(10, player.getQuantityOfResource(new Warrior()));
     }
 
     @Test
@@ -90,12 +90,12 @@ public class PutWarriorInArmyOrInACampActionTest {
         action.execute(board, player, invalidPosition);
 
         // Vérifie que le joueur n'a pas perdu de guerrier
-        assertEquals(2, player.getQuantityOfResource(new Warrior()));
+        assertEquals(10, player.getQuantityOfResource(new Warrior()));
     }
 
     @Test
     public void testExecuteFailureDueToNotEnoughWarriors() {
-        player.removeResource(new Warrior(), 2); // Remove all warriors
+        player.removeResource(new Warrior(), 10); // Remove all warriors
 
         action.execute(board, player, armyPosition);
 

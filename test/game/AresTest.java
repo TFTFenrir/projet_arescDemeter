@@ -40,7 +40,7 @@ public class AresTest {
     public void testGetActions() {
         Actions[] actions = ares.getActions();
         assertNotNull(actions, "Le tableau d'actions ne doit pas être nul");
-        assertEquals(9, actions.length, "Il doit y avoir 9 actions disponibles");
+        assertEquals(10, actions.length, "Il doit y avoir 10 actions disponibles");
     }
 
     @Test
