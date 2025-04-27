@@ -10,8 +10,8 @@ import game_util.tile.aquatique.*;
  */
 public class Farm extends Building {
     
-    public static final int nbMinOreToBuildFarm = 1;
-    public static final int nbMinWoodToBuildFarm = 1;
+    public static final int nbMinToBuildFarmOre = 1;
+    public static final int nbMinToBuildFarmWood = 1;
     
     /**
      * The constructor of the class Farm
@@ -44,8 +44,8 @@ public class Farm extends Building {
      * @return boolean if the player can build the farm
      */
     public boolean canBuild(Player player) {
-        return player.hasResource(new Ore(), nbMinOreToBuildFarm) &&
-               player.hasResource(new Wood(), nbMinWoodToBuildFarm);
+        return player.hasResource(new Ore(), nbMinToBuildFarmOre) &&
+               player.hasResource(new Wood(), nbMinToBuildFarmWood);
     }
 
 }
