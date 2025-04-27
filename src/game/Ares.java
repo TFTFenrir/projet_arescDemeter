@@ -46,6 +46,8 @@ public class Ares extends Game {
     public Ares(int width, int height, int nbPlayers){
         super(width, height, nbPlayers);
         this.objective = null;
+        this.players = new ArrayList<>();
+        this.board = new Board(width, height);
     }
 
     /**
@@ -208,34 +210,32 @@ public class Ares extends Game {
      * method to know if a player is the winner
      * @return the winner
      */
-    public Player isWinner(){
+    public Player isWinner() {
         Player winner = null;
-        int boardSize = this.board.getWidth() * this.board.getHeight(); // Assuming the board is square, otherwise use board.getWidth() * board.getHeight()
-        int conquestGoal = boardSize * (1 / 9);
-        if (nbPlayers == 1){
-            return this.players.get(0);
-        } 
-        for (int i = 0; i < this.nbPlayers; i++){
-            if (this.objective.equals("Conquérir " + conquestGoal + " cases")){
-                if (this.board.getTilesByOwner(this.players.get(i)).size() >= conquestGoal){
-                    winner = this.players.get(i);
+        if (this.objective == null) {
+            this.objective = this.chooseObjective();
+        }
+        int boardSize = this.board.getWidth() * this.board.getHeight();
+        int conquestGoal = (int)(boardSize * (1.0 / 9));
+        
+        for (Player player : this.players) { // version plus propre
+            if (this.objective.equals("Conquérir " + conquestGoal + " cases")) {
+                if (this.board.getTilesByOwner(player).size() >= conquestGoal) {
+                    winner = player;
                 }
-            } else if (this.objective.equals("Construire 3 bâtiments")){
-                if (this.players.get(i).countOfBuilding() >= 3){
-                    winner = this.players.get(i);
+            } else if (this.objective.equals("Construire 3 bâtiments")) {
+                if (player.countOfBuilding() >= 3) {
+                    winner = player;
                 }
-            // } else if (this.objective.equals("Capturer 2 îles")){
-            //     if (this.countIslandsOwnedByOnePlayer(this.players.get(i)) >= 2){
-            //         winner = this.players.get(i);
-            //     }
-            } else if (this.objective.equals("Avoir 20 guerriers installés")){
-                if (this.board.countOfWarriorInCampOrInArmyByPlayer(this.players.get(i)) >= 20){
-                    winner = this.players.get(i);
+            } else if (this.objective.equals("Avoir 20 guerriers installés")) {
+                if (this.board.countOfWarriorInCampOrInArmyByPlayer(player) >= 20) {
+                    winner = player;
                 }
             }
         }
         return winner;
     }
+    
 
     /** 
      * méthpde pour compter le nombre d'iles appartenant à un seul jouer, c'est à dire qu'aucun dautre joueur ne doit être sur l'île

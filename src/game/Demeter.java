@@ -76,6 +76,10 @@ public class Demeter extends Game {
         return this.actions;
     }
 
+    public void addPlayer(Player player) {
+        this.players.add(player);
+    }
+
     /**
      * Build a farm on the board
      * @param player the player who wants to build the farm

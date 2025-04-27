@@ -11,6 +11,8 @@ import game_util.resource.Ore;
 import game_util.resource.Thief;
 import game_util.resource.Wheat;
 import game_util.resource.Wood;
+import game_util.tile.Tile;
+import game_util.tile.terrestre.Field;
 
 
 public class DemeterTest {
@@ -27,7 +29,7 @@ public class DemeterTest {
         int width = 5;
         int height = 5;
         int nbPlayers = 2;
-        demeter = new Demeter(width,height, nbPlayers,nbThiefs);
+        demeter = new Demeter(width, height, nbPlayers, nbThiefs);
         player = new Player("Player1");
         this.board = new Board(width,height);
         this.board.generateBoard();
@@ -66,22 +68,26 @@ public class DemeterTest {
     }
 
 
-    @Test
-    public void testPlayATurn() {
-        Position pos = new Position(0, 0);
-        player.addResource(new Ore(), 1);
-        player.addResource(new Wood(), 1);
+@Test
+public void testPlayATurn() {
+    Position pos = new Position(0, 0);
 
+    // Initialiser la case (très important)
+    demeter.getBoard().putTile(pos, new Field());
 
-        demeter.buildFarm(player, pos);
+    player.addResource(new Ore(), 1);
+    player.addResource(new Wood(), 1);
 
+    demeter.buildFarm(player, pos);
 
-        assertNotNull(player.getAllBuildings(), "Le joueur devrait avoir une ferme construite.");
-    }
+    assertNotNull(player.getAllBuildings(), "Le joueur devrait avoir une ferme construite.");
+}
+
 
 
     @Test
     public void testIsWinner() {
+        demeter.addPlayer(player);
         player.addScore(12);
         assertEquals(player, demeter.isWinner(), "Le joueur devrait être déclaré gagnant avec 12 points.");
     }
