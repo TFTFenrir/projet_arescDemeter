@@ -23,6 +23,14 @@ public class BuyThiefAction implements Actions{
     private int nbThiefs;
     
     /**
+     * Set the number of thieves
+     * @param nbThiefs the number of thieves to set
+     */
+    public void setNbThiefs(int nbThiefs) {
+        this.nbThiefs = nbThiefs;
+    }
+
+    /**
      * check if the player have the resources to do the action
      * @param player the player who wants to do the action
      * @return true if the action is possible, false otherwise
