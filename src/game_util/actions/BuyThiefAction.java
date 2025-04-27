@@ -20,6 +20,7 @@ public class BuyThiefAction implements Actions{
     private static final int nbMinOreToBuyThief = 1;
     private static final int nbMinWoodToBuyThief = 1;
     private static final int nbMinWheatToBuyThief = 1;
+    private int nbThief = 0;
 
 
     /**
@@ -63,7 +64,11 @@ public class BuyThiefAction implements Actions{
      * display the action
      */
     public String toString() {
-        return ("Acheter un voleur (1 ore, 1 wood, 1  wheat)");
+        return ("Acheter un voleur (1 ore, 1 bois, 1  wheat)");
+    }
+
+    public void setNbThiefs(int nbThief) {
+        this.nbThief = nbThief;
     }
     
 }

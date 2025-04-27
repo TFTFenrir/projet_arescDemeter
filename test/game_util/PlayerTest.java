@@ -61,7 +61,7 @@ public class PlayerTest {
 
     @Test
     public void testToString(){
-        assertEquals("Le joueur Player1 possède 0 ressources et 0 buildings.", player1.toString());
+        assertEquals("Le joueur Player1 possède 0 ressources et 0 buildings.et a un score de 0.", player1.toString());
     }
 
     @Test
