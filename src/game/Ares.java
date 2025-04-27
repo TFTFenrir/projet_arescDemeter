@@ -47,7 +47,6 @@ public class Ares extends Game {
         super(width, height, nbPlayers);
         this.objective = null;
         this.players = new ArrayList<>();
-        this.board = new Board(width, height);
     }
 
     /**

@@ -265,11 +265,11 @@ public class Demeter extends Game {
         score += player.getAllBuildings().keySet().stream().filter(building -> building instanceof Farm).count();
         score += player.getAllBuildings().keySet().stream().filter(building -> building instanceof Exploitation).count() * 2;
         if (this.board.getIslandsByOwner(player).size() == 2) {
-            score += 2;
+            score += 1;
         } else if (this.board.getIslandsByOwner(player).size() > 2) {
-            score += 4;
+            score += 2;
         }
-        player.addScore(score);
+        player.addScore(score - player.getScore());
     }
 
     /**

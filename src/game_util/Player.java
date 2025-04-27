@@ -238,6 +238,7 @@ public class Player{
         for (Map.Entry<Building, Integer> entry : this.allBuildings.entrySet()) {
             Building currentBuilding = entry.getKey(); // Le bâtiment actuel
             Integer currentQuantity = entry.getValue(); // La quantité du bâtiment actuel
+
             // Vérifie si le nom du bâtiment correspond à celui que l'on veut supprimer
             if (currentBuilding.getName().equals(building.getName())) {
                 // Si la quantité à supprimer est inférieure à ou égale à la quantité actuelle
@@ -445,23 +446,6 @@ public class Player{
         this.removeResource(new Wheat(), 1);
         this.removeResource(new Wood(), 1);
         this.addResource(new SecretWeapon(), 1);
-    }
-
-    /**
-     * clear all the resources of the player
-     */
-    public void clearAllResources(){
-        for (Map.Entry<Resource, Integer> entry : this.allResources.entrySet()){
-            entry.setValue(0);
-        }
-    }
-    /**
-     * clear all the buildings of the player
-     */
-    public void clearAllBuildings(){
-        for (Map.Entry<Building, Integer> entry : this.allBuildings.entrySet()){
-            entry.setValue(0);
-        }
     }
 }
 
