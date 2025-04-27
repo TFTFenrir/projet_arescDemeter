@@ -1,4 +1,4 @@
-package game;
+package listchooser.src.game;
 
 public class Player {
 

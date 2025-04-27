@@ -1,4 +1,5 @@
-package elements;
+package listchooser.src.elements;
+
 public abstract class Elements {
 	
 	public void doSomething() {

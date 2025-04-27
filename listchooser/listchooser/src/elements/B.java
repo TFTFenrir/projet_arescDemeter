@@ -1,4 +1,4 @@
-package elements;
+package listchooser.src.elements;
 
 public class B extends Elements {
 
