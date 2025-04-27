@@ -123,9 +123,6 @@ public class PlayerTest {
             String output = outContent.toString(StandardCharsets.UTF_8).replace("\r", "").trim();
 
             // DEBUG
-            System.err.println("=== DEBUT DU DEBUG OUTPUT ===");
-            System.err.println(output);
-            System.err.println("=== FIN DU DEBUG OUTPUT ===");
             assertTrue(output.contains("Le joueur Player1 possède les ressources suivantes :"));
             assertTrue(output.contains("Silver : 10"));
             assertTrue(output.contains("Wood : 5"));
