@@ -213,8 +213,11 @@ public class Ares extends Game {
      */
     public Player isWinner(){
         Player winner = null;
+        if (this.objective == null) {
+            this.objective = this.chooseObjective(); // Ensure objective is initialized
+        }
         int boardSize = this.board.getWidth() * this.board.getHeight(); // Assuming the board is square, otherwise use board.getWidth() * board.getHeight()
-        int conquestGoal = boardSize * (1 / 9);
+        int conquestGoal = boardSize / 9; // Corrected division
         
         for (int i = 0; i < this.nbPlayers; i++){
             if (this.objective.equals("Conquérir " + conquestGoal + " cases")){

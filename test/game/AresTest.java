@@ -11,14 +11,16 @@ public class AresTest {
     private Ares ares;
     private Player player;
     public Board board;
+    private Player player2;
 
     @BeforeEach
     public void setUp() {
         int height = 5;
         int width = 5;
         int nbPlayers = 2;
-        ares = new Ares(width,height, nbPlayers);
+        ares = new Ares(width, height, nbPlayers);
         player = new Player("Player1");
+        player2 = new Player("Player2");
         this.board = new Board(width,height);
         this.board.generateBoard();
     }
@@ -35,7 +37,7 @@ public class AresTest {
     public void testGetActions() {
         Actions[] actions = ares.getActions();
         assertNotNull(actions, "Le tableau d'actions ne doit pas être nul");
-        assertEquals(8, actions.length, "Il doit y avoir 8 actions disponibles");
+        assertEquals(9, actions.length, "Il doit y avoir 9 actions disponibles");
     }
 
     @Test
