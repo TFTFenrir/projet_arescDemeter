@@ -1,6 +1,7 @@
 package game_util.actions;
 
 import game_util.*;
+import game_util.Player;
 import game_util.resource.*;
 /**
  * class to represent the action of adding 5 warriors to the stock
@@ -43,14 +44,14 @@ public class Add5WarriorToTheStockAction implements Actions {
      * @param pos the position where the action will be done
      */
     public void execute(Board board, Player player, Position pos) {
-        if (canBeExecuted(player, board) && canBeExecutedAt(board, pos, player)) {
-            player.removeResource(new Ore(), nbMinToAdd5WarriorOre);
-            player.removeResource(new Wheat(), nbMinToAdd5WarriorWheat);
-            player.removeResource(new Sheep(), nbMinToAdd5WarriorSheep);
+        if (canBeExecuted(player, board)) {
+            player.removeResource(new Ore(), 2);
+            player.removeResource(new Wheat(), 1);
+            player.removeResource(new Sheep(), 2);
             player.addResource(new Warrior(), 5);
-            System.out.println(player.getName() + " a ajouté 5 guerriers à son stock !");
+            System.out.println(player.getName() + " a ajouté 5 guerriers au stock !");
         } else {
-            System.out.println(player.getName() + " n'a pas assez de ressources pour ajouter 5 guerriers à son stock stock !");
+            System.out.println(player.getName() + " n'a pas assez de ressources pour ajouter 5 guerriers au stock !");
         }
     }
 

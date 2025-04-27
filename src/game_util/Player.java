@@ -446,5 +446,22 @@ public class Player{
         this.removeResource(new Wood(), 1);
         this.addResource(new SecretWeapon(), 1);
     }
+
+    /**
+     * clear all the resources of the player
+     */
+    public void clearAllResources(){
+        for (Map.Entry<Resource, Integer> entry : this.allResources.entrySet()){
+            entry.setValue(0);
+        }
+    }
+    /**
+     * clear all the buildings of the player
+     */
+    public void clearAllBuildings(){
+        for (Map.Entry<Building, Integer> entry : this.allBuildings.entrySet()){
+            entry.setValue(0);
+        }
+    }
 }
 
