@@ -59,6 +59,6 @@ public class BuySecretWeaponAction implements Actions {
      * display the action
      */
     public String toString() {
-        return ("Acheter une arme secrète (1 minerai, 1 bois)");
+        return ("Acheter une arme secrète (1 Ore, 1 Wood)");
     }
 }

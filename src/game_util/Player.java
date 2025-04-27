@@ -104,7 +104,7 @@ public class Player{
      * @return presentation of the player
      */
     public String toString(){
-        return "Le joueur " + this.name + " possède " + this.countOfResource() + " ressources et " + this.countOfBuilding() + " buildings.";
+        return "Le joueur " + this.name + " possède " + this.countOfResource() + " ressources et " + this.countOfBuilding() + " buildings." + "et a un score de " + this.score + ".";
     }
 
     /** 
@@ -238,6 +238,7 @@ public class Player{
         for (Map.Entry<Building, Integer> entry : this.allBuildings.entrySet()) {
             Building currentBuilding = entry.getKey(); // Le bâtiment actuel
             Integer currentQuantity = entry.getValue(); // La quantité du bâtiment actuel
+
             // Vérifie si le nom du bâtiment correspond à celui que l'on veut supprimer
             if (currentBuilding.getName().equals(building.getName())) {
                 // Si la quantité à supprimer est inférieure à ou égale à la quantité actuelle
@@ -363,31 +364,22 @@ public class Player{
      * @param resourceToTrade The name of the resource to trade (must have at least 3 units).
      * @param resourceToReceive The name of the resource to receive.
     */
-    public void exchangeRessources(String resourceToTrade, String resourceToReceive) {
-        Resource resourceToTradeObj = null;
-        for (Resource r : this.allResources.keySet()) {
-            if (r.getName().equalsIgnoreCase(resourceToTrade)) {
-                resourceToTradeObj = r;
-                break;
-            }
-        }
-        
-        if (resourceToTradeObj == null || this.allResources.get(resourceToTradeObj) < 3 || "Warrior".equals(resourceToTrade)) {
+    public void exchangeRessources(Resource resourceToTrade, Resource resourceToReceive) {
+        if (resourceToTrade == null || this.allResources.getOrDefault(resourceToTrade, 0) < 3 || "Warrior".equalsIgnoreCase(resourceToTrade.getName())) {
             System.out.println("Échange impossible : Ressource invalide ou quantité insuffisante.");
             return;
         }
-    
-        Resource resourceToReceiveObj = createResource(resourceToReceive);
-        if (resourceToReceiveObj == null) {
+
+        if (resourceToReceive == null) {
             System.out.println("Échange impossible : Ressource à recevoir invalide.");
             return;
         }
-    
-        this.removeResource(resourceToTradeObj, 3);
-        this.addResource(resourceToReceiveObj, 1);
-    
-        System.out.println("Échange effectué : 3 " + resourceToTradeObj.getName() + " contre 1 " + resourceToReceiveObj.getName());
-        System.out.println("Ressources restantes : " + this.allResources.get(resourceToTradeObj) + " " + resourceToTradeObj.getName() + " et " + this.getQuantityOfResource(resourceToReceiveObj) + " " + resourceToReceiveObj.getName());
+
+        this.removeResource(resourceToTrade, 3);
+        this.addResource(resourceToReceive, 1);
+
+        System.out.println("Échange effectué : 3 " + resourceToTrade.getName() + " contre 1 " + resourceToReceive.getName());
+        System.out.println("Ressources restantes : " + this.allResources.get(resourceToTrade) + " " + resourceToTrade.getName() + " et " + this.getQuantityOfResource(resourceToReceive) + " " + resourceToReceive.getName());
     }
 
     /**
@@ -448,20 +440,16 @@ public class Player{
     }
 
     /**
-     * clear all the resources of the player
+     * clear the resources of the player
      */
     public void clearAllResources(){
-        for (Map.Entry<Resource, Integer> entry : this.allResources.entrySet()){
-            entry.setValue(0);
-        }
+        this.allResources.clear();
     }
     /**
-     * clear all the buildings of the player
+     * clear the buildings of the player
      */
-    public void clearAllBuildings(){
-        for (Map.Entry<Building, Integer> entry : this.allBuildings.entrySet()){
-            entry.setValue(0);
-        }
+    public void clearBuildings(){
+        this.allBuildings.clear();
     }
 
     public void setName(String name) {

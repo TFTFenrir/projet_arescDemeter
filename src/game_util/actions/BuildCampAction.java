@@ -99,6 +99,7 @@ public class BuildCampAction implements Actions {
     } else {
         System.out.println("Impossible d'améliorer l'armée en camp à la position " + chosenPosition);
     }
+    scanner.close(); // Ferme le scanner après utilisation
 }
 
     /**

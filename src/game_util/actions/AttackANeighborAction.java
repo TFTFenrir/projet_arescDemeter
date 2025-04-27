@@ -168,6 +168,7 @@ public class AttackANeighborAction implements Actions {
                     scanner.nextLine(); // Consomme l'entrée invalide
                 }
             }
+            scanner.close(); // Ferme le scanner après utilisation
     
             // Récupère l'entité défensive (Army ou Camp)
             Building defendingBuilding = board.getTile(targetPosition).getBuilding();

@@ -11,13 +11,4 @@ public class SecretWeapon extends Resource {
     public SecretWeapon(){
         super("SecretWeapon");
     }
-    @Override
-    public boolean equals(Object obj) {
-        return obj instanceof SecretWeapon;
-    }
-
-    @Override
-    public int hashCode() {
-        return getClass().getName().hashCode();
-    }
 }

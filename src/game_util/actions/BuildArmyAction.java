@@ -32,8 +32,9 @@ public class BuildArmyAction implements Actions {
      * @return boolean if the army can be built
      */
     public boolean canBeExecutedAt(Board board, Position pos, Player player) {
+        Army army = new Army();
         return (board.getTile(pos) instanceof Terrestrial) && (board.getTile(pos).getOwner() == null || board.getTile(pos).getOwner() == player) &&
-               (board.getTile(pos).getBuilding() == null);
+               (board.getTile(pos).getBuilding() == null) && army.canBuildArmyOnIsland(board, player, pos);
     }
 
     /**
@@ -49,6 +50,7 @@ public class BuildArmyAction implements Actions {
         // Vérifie si le joueur a les ressources nécessaires pour construire une armée
     if (!canBeExecuted(player, board)) {
         System.out.println("Vous n'avez pas les ressources nécessaires pour construire une armée ");
+        scanner.close(); // Ensure scanner is closed before returning
         return;
     }
 
@@ -81,6 +83,7 @@ public class BuildArmyAction implements Actions {
         board.setTileBuilding(pos, army); // Place l'armée sur la tuile
         player.addBuilding(army, 1);
         System.out.println(player.getName() + " a construit une armée à la position " + pos);
+        scanner.close(); // Ferme le scanner
     }
 
     /**

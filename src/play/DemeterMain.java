@@ -95,7 +95,6 @@ public class DemeterMain {
         while (demeter.isWinner() == null) {
             for (Player player : demeter.getPlayers()) {
                 demeter.playATurn(player);
-                board.displayBoard();
                 demeter.calculateScore(player);
                 demeter.checkWinner();
             }

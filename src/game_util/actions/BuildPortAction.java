@@ -64,6 +64,7 @@ public class BuildPortAction implements Actions {
         board.setTileBuilding(pos, port);
         player.addBuilding(port, 1);
         System.out.println(player.getName() + " a construit un port à la position " + pos);
+        scanner.close(); // Close the scanner to avoid resource leaks
     }
 
     /**

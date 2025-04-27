@@ -6,6 +6,7 @@ import game_util.resource.*;
 import game_util.tile.aquatique.Sea;
 import java.util.InputMismatchException;
 import java.util.Scanner;
+import game_util.tile.terrestre.*;
 
 /**
  * action to build a farm
@@ -35,7 +36,8 @@ public class BuildFarmAction implements Actions {
      * @return true if the action is possible, false otherwise
      */
     public boolean canBeExecutedAt(Board board, Position pos, Player player) {
-        return (!(board.getTile(pos) instanceof Sea) && board.getTile(pos).getOwner() == null);
+        Farm farm = new Farm();
+        return (board.getTile(pos) instanceof Terrestrial && board.getTile(pos).getOwner() == null && farm.canBuildFarmOnIsland(board, player, pos));
     }
 
     /**
@@ -50,6 +52,7 @@ public class BuildFarmAction implements Actions {
     // Vérifie si le joueur a les ressources nécessaires pour construire une ferme
     if (!canBeExecuted(player, board)) {
         System.out.println("Vous n'avez pas les ressources nécessaires pour construire une ferme.");
+        scanner.close();
         return;
     }
 
@@ -80,6 +83,7 @@ public class BuildFarmAction implements Actions {
     board.setTileBuilding(pos, farm); // Place la ferme sur la tuile
     player.addBuilding(farm, 1);
     System.out.println(player.getName() + " a construit une ferme à la position " + pos);
+    scanner.close(); // Ferme le scanner
 }
 
     /**

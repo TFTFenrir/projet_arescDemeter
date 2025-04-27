@@ -1,8 +1,8 @@
-package listchooser;
+package listchooser.src.listchooser;
 
 import java.util.List;
 
-import listchooser.util.Input;
+import listchooser.src.listchooser.util.Input;
 
 public class InteractiveListChooser<T> implements ListChooser<T> {
 

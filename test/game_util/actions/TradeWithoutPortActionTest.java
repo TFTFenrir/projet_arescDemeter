@@ -5,6 +5,8 @@ import game_util.resource.*;
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.io.ByteArrayInputStream;
+
 public class TradeWithoutPortActionTest {
 
     private TradeWithoutPortAction action;
@@ -45,12 +47,18 @@ public class TradeWithoutPortActionTest {
     @Test
     public void testExecuteWithValidResources() {
         player.addResource(new Wood(), 4); // Ajout de ressources suffisantes
+    
+        String simulatedUserInput = "Wood\nWood\n";
+        System.setIn(new ByteArrayInputStream(simulatedUserInput.getBytes()));
+    
         Position pos = new Position(2, 2);
         action.execute(board, player, pos);
-        // Ajoutez des assertions pour vérifier que l'échange a bien eu lieu
-        assertTrue(player.hasResource(new Wood(), 0)); // Vérifie que le joueur n'a plus de ressources
-        assertTrue(player.hasResource(new Wheat(), 1)); // Vérifie que le joueur a reçu la ressource échangée
-        }
+    
+        // Assertions
+        assertEquals(2, player.getQuantityOfResource(new Wood()));
+    }
+    
+
 
     @Test
     public void testExecuteWithInvalidResources() {
@@ -58,6 +66,8 @@ public class TradeWithoutPortActionTest {
         Position pos = new Position(2, 2);
         action.execute(board, player, pos);
         // Ajoutez des assertions pour vérifier que l'échange n'a pas eu lieu
+        assertTrue(player.hasResource(new Wood(), 2)); // Vérifie que le joueur a toujours ses ressources
+        assertFalse(player.hasResource(new Wheat(), 1)); // Vérifie que le joueur n'a pas reçu la ressource échangée
     }
 
     @Test

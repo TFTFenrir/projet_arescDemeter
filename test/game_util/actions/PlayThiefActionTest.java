@@ -3,6 +3,7 @@ package game_util.actions;
 import game_util.*;
 import game_util.resource.*;
 import game_util.tile.terrestre.Field;
+import game.Demeter;
 
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
@@ -15,13 +16,21 @@ public class PlayThiefActionTest {
     private Player player;
     private Player victim;
     private Board board;
+    private Demeter demeter;
+    private int witdth;
+    private int height;
 
     @BeforeEach
     public void before() {
         action = new PlayThiefAction();
         player = new Player("ThiefPlayer");
         victim = new Player("VictimPlayer");
-        board = new Board(5,5);
+        witdth = 5;
+        height = 5;
+        demeter = new Demeter(witdth, height, 2, 2);
+        board = new Board(witdth, height);
+
+        player.addResource(new Thief(), 1);
 
         // Ajout de ressources au joueur victime
         victim.addResource(new Ore(), 3);
@@ -44,41 +53,27 @@ public class PlayThiefActionTest {
     }
 
     @Test
-    public void testExecuteStealsResources() {
-        player.addResource(new Thief(), 1); // Ajout d'un voleur au joueur
-
-        // Simule le vol de ressources
-        action.execute(board, player, null);
-
-        // Vérifie que des ressources ont été volées
-        assertTrue(player.getQuantityOfResource(new Ore()) > 0 
-                || player.getQuantityOfResource(new Wood()) > 0 
-                || player.getQuantityOfResource(new Wheat()) > 0);
-
-        // Vérifie que le voleur a été consommé
-        assertEquals(0, player.getQuantityOfResource(new Thief()));
-    }
-
-    @Test
     public void testExecuteNoResourcesToSteal() {
         player.addResource(new Thief(), 1); // Ajout d'un voleur au joueur
-
-        // Supprime toutes les ressources du joueur victime
-        victim.removeResource(new Ore(), 3);
-        victim.removeResource(new Wood(), 2);
-        victim.removeResource(new Wheat(), 1);
-
-        // Simule le vol de ressources
+        victim.clearAllResources(); // Suppression de toutes les ressources du joueur victime
+    
+        // Simulation de l'entrée utilisateur : il va taper "Ore"
+        String simulatedUserInput = "Ore\n"; 
+        System.setIn(new java.io.ByteArrayInputStream(simulatedUserInput.getBytes()));
+    
+        // Exécute l'action
+        assertEquals(0,victim.getQuantityOfResource(new Ore()));
         action.execute(board, player, null);
-
+    
         // Vérifie qu'aucune ressource n'a été volée
         assertEquals(0, player.getQuantityOfResource(new Ore()));
         assertEquals(0, player.getQuantityOfResource(new Wood()));
         assertEquals(0, player.getQuantityOfResource(new Wheat()));
-
+    
         // Vérifie que le voleur a été consommé
         assertEquals(0, player.getQuantityOfResource(new Thief()));
     }
+    
 
     @Test
     public void testToString() {

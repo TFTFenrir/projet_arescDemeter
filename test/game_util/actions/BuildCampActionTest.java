@@ -32,9 +32,9 @@ public class BuildCampActionTest {
         army = new Army();
         camp = new Camp();
 
-        board.putTile(pos, new Field()); // on met une case constructible
-        board.setTileBuilding(pos, army); // on met une armée
-        board.setTileOwner(pos, player);  // on attribue la case au joueur
+        board.putTile(pos, new Field());
+        board.setTileBuilding(pos, army);
+        board.setTileOwner(pos, player); 
     }
 
     @Test

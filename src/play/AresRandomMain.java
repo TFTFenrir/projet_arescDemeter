@@ -1,105 +1,90 @@
 package play;
 
-import game.Game;
+import game.Ares;
 import game_util.Player;
-import game_util.actions.Actions;
-import game_util.Board;
 import game_util.Position;
-import listchooser.RandomListChooser;
-import listchooser.ListChooser;
+import game_util.actions.Actions;
+import listchooser.src.listchooser.RandomListChooser;
 
-import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class AresRandomMain {
 
     public static void main(String[] args) {
-        try {
-            // Initialisation des paramètres du jeu
-            int width = 10; // Largeur du plateau
-            int height = 10; // Hauteur du plateau
-            int nbPlayers = 4; // Nombre de joueurs
+        // Initialisation du jeu
+        int width = 10; // largeur du plateau
+        int height = 10; // hauteur du plateau
+        int nbPlayers = 2; // nombre de joueurs
+        Ares game = new Ares(width, height, nbPlayers);
 
-            // Création de la partie
-            Game game = new Game(width, height, nbPlayers);
+        // Initialisation des joueurs
+        for (int i = 0; i < nbPlayers; i++) {
+            Player player = new Player("Player " + (i + 1));
+            game.getPlayers().add(player);
+        }
 
-            // Création des choix aléatoires
-            ListChooser<Actions> randomActionChooser = new RandomListChooser<>();
-            ListChooser<Position> randomPositionChooser = new RandomListChooser<>();
+        // Génération du plateau
+        game.getBoard().generateBoard();
+        game.getBoard().displayBoard();
 
-            // Nommer les joueurs automatiquement
-            for (int i = 0; i < nbPlayers; i++) {
-                game.getPlayers().get(i).setName("Joueur_" + (i + 1));
-            }
+        // Début du jeu
+        game.startGame();
 
-            // Objectif
-            System.out.println("Voici l'objectif du jeu : ");
-            System.out.println(game.getObjective());
+        // Boucle principale du jeu
+        while (game.isWinner() == null) {
+            for (Player player : game.getPlayers()) {
+                System.out.println("\n### Tour de " + player.getName() + " ###");
 
-            // Plateau
-            Board board = game.getBoard();
-            board.generateBoard();
-            System.out.println("Voici le plateau de jeu : ");
-            board.displayBoard();
+                // Récolte des ressources
+                player.harvest(game.getBoard());
+                player.showRessources();
 
-            System.out.println("\t\t┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓");
-            System.out.println("\t\t┃             Le jeu commence !              ┃");
-            System.out.println("\t\t┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛");
+                // Affichage des actions possibles
+                game.displayActions(player);
 
-            game.startGame();
+                // Choix aléatoire d'une action
+                RandomListChooser<Actions> actionChooser = new RandomListChooser<>();
+                Actions[] availableActions = game.getActions();
+                List<Actions> actionList = Arrays.asList(availableActions);
+                Actions chosenAction = actionChooser.choose("Choisissez une action aléatoire :", actionList);
+                if (chosenAction == null) continue;
 
-            // Liste d'actions disponibles (exemple)
-            List<Actions> actions = new ArrayList<>();
-            actions.add(new Actions("Construire une armée"));
-            actions.add(new Actions("Construire une ferme"));
-            actions.add(new Actions("Explorer une région"));
+                // Exécution de l'action
+                if (chosenAction.canBeExecuted(player, game.getBoard())) {
+                    if (chosenAction.canBeExecutedAt(game.getBoard(), null, player)) {
+                        // Si l'action nécessite une position
+                        RandomListChooser<Position> positionChooser = new RandomListChooser<>();
+                        List<Position> validPositions = game.getBoard().getTilesByOwner(player);
 
-            // Génération des positions disponibles
-            List<Position> positions = new ArrayList<>();
-            for (int x = 0; x < width; x++) {
-                for (int y = 0; y < height; y++) {
-                    positions.add(new Position(x, y));
-                }
-            }
+                        // Vérification si des positions valides existent
+                        if (validPositions.isEmpty()) {
+                            System.out.println("Aucune position valide disponible pour cette action.");
+                            continue;
+                        }
 
-            // Boucle principale du jeu
-            while (game.isWinner() == null) {
-                for (Player player : game.getPlayers()) {
-                    System.out.println("\n### Tour de " + player.getName() + " ###");
-
-                    // Récolte des ressources
-                    player.harvest(board);
-
-                    // Choix aléatoire d'une action
-                    Actions action = randomActionChooser.choose("Choisissez une action aléatoire :", actions);
-                    System.out.println(player.getName() + " choisit l'action : " + action);
-
-                    // Choix aléatoire d'une position
-                    Position randomPosition = randomPositionChooser.choose("Choisissez une position aléatoire :", positions);
-                    System.out.println(player.getName() + " choisit la position : " + randomPosition);
-
-                    // Exécute l'action avec ou sans position
-                    action.execute(board, player, randomPosition);
-
-                    // Affiche le plateau après l'action
-                    board.displayBoard();
-
-                    // Calcul du score du joueur
-                    game.calculateScore(player);
-
-                    // Vérifie si un joueur a gagné
-                    game.checkWinner();
-                    if (game.isWinner() != null) {
-                        break;
+                        Position chosenPosition = positionChooser.choose("Choisissez une position aléatoire :", validPositions);
+                        if (chosenPosition != null) {
+                            chosenAction.execute(game.getBoard(), player, chosenPosition);
+                        } else {
+                            System.out.println("Aucune position choisie. Action annulée.");
+                        }
+                    } else {
+                        // Exécution sans position
+                        chosenAction.execute(game.getBoard(), player, null);
                     }
                 }
+
+                // Mise à jour du plateau
+                game.getBoard().updateBuildings();
+                game.getBoard().displayBoard();
             }
+        }
 
-            // Affiche le gagnant
-            System.out.println("\n### Le gagnant est : " + game.isWinner().getName() + " ###");
-
-        } catch (Exception e) {
-            System.out.println("Une erreur est survenue : " + e.getMessage());
+        // Affichage du gagnant
+        Player winner = game.isWinner();
+        if (winner != null) {
+            System.out.println("\nLe gagnant est : " + winner.getName());
         }
     }
 }

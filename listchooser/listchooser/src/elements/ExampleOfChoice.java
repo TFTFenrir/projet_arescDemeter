@@ -1,10 +1,12 @@
-package elements;
+package listchooser.src.elements;
 import java.util.ArrayList;
 import java.util.List;
 
-import listchooser.InteractiveListChooser;
-import listchooser.ListChooser;
-import listchooser.RandomListChooser;
+import listchooser.src.listchooser.InteractiveListChooser;
+import listchooser.src.listchooser.ListChooser;
+import listchooser.src.listchooser.RandomListChooser;
+
+
 
 public class ExampleOfChoice {
 

@@ -1,9 +1,8 @@
-package game;
+package listchooser.src.game;
 
-
-import listchooser.InteractiveListChooser;
-import listchooser.ListChooser;
-import listchooser.RandomListChooser;
+import listchooser.src.listchooser.InteractiveListChooser;
+import listchooser.src.listchooser.ListChooser;
+import listchooser.src.listchooser.RandomListChooser;
 
 public class Game {
 
