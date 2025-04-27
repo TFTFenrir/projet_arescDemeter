@@ -18,8 +18,8 @@ public class AttackANeighborAction implements Actions {
      * @return true if the action is possible, false otherwise
      */
     public boolean canBeExecuted(Player player, Board board) {
-        boolean hasCamp = player.hasBuilding(new Army());
-        boolean hasArmy = player.hasBuilding(new Camp());
+        boolean hasCamp = player.hasBuilding(new Camp());
+        boolean hasArmy = player.hasBuilding(new Army());
         if (!(hasCamp) && !(hasArmy)) {
 
             return false;
