@@ -83,6 +83,8 @@ public class DemeterMain {
         System.out.println("Voici le plateau de jeu : ");
         board.displayBoard();
 
+        demeter.displayObjective();
+
         System.out.println("\t\t┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓");
         System.out.println("\t\t┃             Le jeu commence !              ┃");
         System.out.println("\t\t┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛");

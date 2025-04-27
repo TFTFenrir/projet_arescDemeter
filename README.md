@@ -345,9 +345,20 @@ Il nous reste à replacer toutes les méthodes pour mettre en forme l'interface 
 
 ## Livrable 4
 
+![Livrable 4 (Projet final)](UML/UML_Projet.png)
+
 ### Atteinte des objectifs
 
+A ce stade, nous avons terminé le jeu Arès et Demeter pour la manière interactive. 
+
+Concernant les choix de programmation, comme précisé dans le livrable 3, nous avons décidez de changer la représentation de nos actions en privilégiant une interface. Cela permet ainsi de respecter la norme OCP. De plus, cela factorise le code du projet lors de l'utilisation de ces dernières. 
+Ensuite, nous avons également rédiger les tests qui leurs sont associées tout en respectant la consigne donnée, c'est-à-dire utiliser les tests Input lorsque c'est possible.
+A propos des différents Main's, nous avons écrit comme dit précédemment ceux de Ares et Demeter interactive. Cependant, pour respecter au mieux la consigne lue dans le portail nous avons fait 4 Main's :
+    - le 
+
 ### Difficultés restant à résoudre
+
+La principale difficulté que nous avons rencontrés est l'implémentation des versions random. En effet, après de multiples essais pour implémenter la version random de ces jeux, nous n'avons pas réussi à le faire. Nous allons laissé les fichiers prouvant notre avancement concernant le rendu attendu 
 
 # Journal de bord
 

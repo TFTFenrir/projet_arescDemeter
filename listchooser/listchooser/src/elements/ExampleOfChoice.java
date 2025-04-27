@@ -14,21 +14,19 @@ public class ExampleOfChoice {
 			List<Elements> l = new ArrayList<>();
 			l.add(new A());
 			l.add(new B());
+			l.add(new C());
 			l.add(new D());
+			l.add(new E());
+			l.add(new F());
+			l.add(new G());
+			l.add(new H());	
+			l.add(new I());
+			l.add(new J());
 			Elements chosenElement = lc.choose("Which element do you choose ?", l);
 			System.out.println("You've chosen : " + chosenElement);
 			if (chosenElement != null) chosenElement.doSomething();
 		}
 		
-		{
-			List<Elements> l = new ArrayList<>();
-			l.add(new A());
-			l.add(new D());
-			l.add(new C());
-			Elements chosenElement = lc.choose("Which element do you choose ?", l);
-			System.out.println("You've chosen : " + chosenElement);
-			if (chosenElement != null) chosenElement.doSomething();
-		}
 	}
 	
 	public static void main (String args[]) {

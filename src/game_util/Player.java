@@ -463,5 +463,10 @@ public class Player{
             entry.setValue(0);
         }
     }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
 }
 

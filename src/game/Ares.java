@@ -174,11 +174,10 @@ public class Ares extends Game {
 
         int boardWidth = this.board.getWidth();
         int boardHeight = this.board.getHeight();
-        int conquestGoal = (int) ((Math.pow((boardHeight * boardWidth), 2)) * (1 / 9.0));
+        int conquestGoal = (int) ((boardHeight * boardWidth) * (1 / 9.0));
 
         objectives.add("Conquérir " + conquestGoal + " cases");
         objectives.add("Construire 3 bâtiments");
-        objectives.add("Capturer 2 îles");
         objectives.add("Avoir 20 guerriers installés");
 
         int alea = (int) (Math.random() * objectives.size());
@@ -198,8 +197,6 @@ public class Ares extends Game {
             score = this.board.getTilesByOwner(player).size();
         } else if (this.objective.equals("Construire 3 bâtiments")){
             score = player.countOfBuilding(); 
-        // } else if (this.objective.equals("Capturer 2 îles")){
-        //     score = this.board.getIslandsByOwner(player).size();
         } else if (this.objective.equals("Avoir 20 guerriers installés")){
             score = this.board.countOfWarriorInCampOrInArmyByPlayer(player);
         }
@@ -218,7 +215,7 @@ public class Ares extends Game {
         int boardSize = this.board.getWidth() * this.board.getHeight();
         int conquestGoal = (int)(boardSize * (1.0 / 9));
         
-        for (Player player : this.players) { // version plus propre
+        for (Player player : this.players) { 
             if (this.objective.equals("Conquérir " + conquestGoal + " cases")) {
                 if (this.board.getTilesByOwner(player).size() >= conquestGoal) {
                     winner = player;

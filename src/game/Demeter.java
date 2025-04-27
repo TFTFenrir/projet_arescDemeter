@@ -345,19 +345,34 @@ public void startGame() {
     }
 }
     
-
-    /**
-     * method to display the actions possible for a player
-     * @param player the player who plays
-     */
-    public void displayActions(Player player) {
-        System.out.println("Actions possibles :");
-        int numAction = 0;
-        for (Actions action : actions) {
-            if (action.canBeExecuted(player,this.board)) {
-                System.out.println(numAction + " : " + action.toString());
-            }
-            numAction++;
+/**
+ * method to display the actions possible for a player
+ * @param player the player who plays
+ */
+public void displayActions(Player player) {
+    System.out.println("Actions possibles :");
+    int numAction = 0;
+    for (Actions action : actions) {
+        if (action.canBeExecuted(player,this.board)) {
+            System.out.println(numAction + " : " + action.toString());
         }
+        numAction++;
     }
+}
+
+/**
+ * Display the objective of the game
+ */
+public void displayObjective() {
+    System.out.println("\t\t┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓");
+    System.out.println("\t\t┃              Objectif du jeu               ┃");
+    System.out.println("\t\t┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛");
+    System.out.println("\tL'objectif du jeu est d'atteindre 12 points.");
+    System.out.println("\tUn joueur peut gagner des points de victoire en construisant des fermes et des exploitations,");
+    System.out.println("\tet en contrôlant des îles.");
+    System.out.println("\tChaque ferme vaut 1 point, chaque exploitation vaut 2 points,");
+    System.out.println("\tEnsuite, chaque joueur sur 2 îles différentes vaut 1 points bonus");
+    System.out.println("\tet chaque joueur sur plus de 2 îles différentes vaut 2 points bonus.");
+    }
+    
 }
