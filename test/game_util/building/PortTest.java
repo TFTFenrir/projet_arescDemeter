@@ -120,7 +120,7 @@ public class PortTest {
         board.setTileOwner(pos2, player);
         board.setTileBuilding(pos1, army);
         board.setTileBuilding(pos2, port);
-        assertTrue(port.hasPort(board, player));
+        assertTrue(port.hasPort(player));
     }
 
     @Test 
@@ -133,7 +133,7 @@ public class PortTest {
         board.setTileOwner(pos2, player);
         board.setTileBuilding(pos1, army);
         board.setTileBuilding(pos2, farm);
-        assertFalse(port.hasPort(board, player));
+        assertFalse(port.hasPort(player));
     }
 
     @Test
@@ -194,7 +194,7 @@ public class PortTest {
         board.setTileBuilding(pos2, farm);
 
         // Ajout des assertions pour chaque condition
-        assertTrue(port.canBuildPortOnIsland(board, player), "canBuildPortOnIsland failed");
+        assertTrue(port.canBuildPortOnIsland(board, player, pos1), "canBuildPortOnIsland failed");
         assertTrue(port.canBuild(player), "canBuildPortWithResources failed");
         assertTrue(port.isAquaticTileNextTo(board, pos3), "isAquaticTileNextTo failed");
         assertTrue(port.canBuildAt(board, pos3), "canBuildAt failed");
@@ -229,7 +229,7 @@ public class PortTest {
         board.setTileBuilding(pos2, farm);
 
         // Add assertions for each condition
-        assertTrue(port.canBuildPortOnIsland(board, player), "canBuildPortOnIsland failed");
+        assertTrue(port.canBuildPortOnIsland(board, player, pos1), "canBuildPortOnIsland failed");
         assertTrue(port.canBuild(player), "canBuildPortWithResources failed");
         assertTrue(port.isAquaticTileNextTo(board, pos3), "isAquaticTileNextTo failed");
         assertTrue(port.canBuildAt(board, pos3), "canBuildAt failed");
@@ -255,7 +255,7 @@ public class PortTest {
         board.putTile(pos8, sea);
 
         // Add assertions for each condition
-        assertTrue(port.canBuildPortOnIsland(board, player), "canBuildPortOnIsland failed");
+        assertTrue(port.canBuildPortOnIsland(board, player, pos5), "canBuildPortOnIsland failed");
         assertTrue(port.canBuild(player), "canBuildPortWithResources failed");
         assertTrue(port.isAquaticTileNextTo(board, pos5), "isAquaticTileNextTo failed");
         assertTrue(port.canBuildAt(board, pos5), "canBuildAt failed");
@@ -287,7 +287,7 @@ public class PortTest {
         player.addResource(sheep, 2);
 
         // Vérifie que le port peut être construit sur l'île
-        assertTrue(port.canBuildPortOnIsland(board, player));
+        assertTrue(port.canBuildPortOnIsland(board, player, pos1));
     }
 
     @Test

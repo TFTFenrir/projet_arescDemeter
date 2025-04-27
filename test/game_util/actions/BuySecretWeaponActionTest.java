@@ -48,16 +48,14 @@ public class BuySecretWeaponActionTest {
 
     @Test
     public void testExecuteSuccess() {
-        player.addResource(new Ore(), 5);
-        player.addResource(new Wood(), 3);
-        player.addResource(new Wheat(), 2);
+        player.addResource(new Ore(),1);
+        player.addResource(new Wood(), 1);
 
         action.execute(board, player, null);
 
         assertEquals(1, player.getAllResources().getOrDefault(new SecretWeapon(), 1));
         assertEquals(0, player.getAllResources().getOrDefault(new Ore(), 0));
         assertEquals(0, player.getAllResources().getOrDefault(new Wood(), 0));
-        assertEquals(0, player.getAllResources().getOrDefault(new Wheat(), 0));
     }
 
     @Test

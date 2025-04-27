@@ -126,6 +126,7 @@ public class PlayerTest {
         assertArrayEquals(expectedLines, actualLines);
 
     }
+
     @Test
     public void testAddScore() {
         assertEquals(0, player1.getScore());
@@ -183,10 +184,10 @@ public class PlayerTest {
 
     @Test
     public void testExchangeRessources() {
-        player1.addResource(silver, 3);
+        player1.addResource(new Ore(), 3);
         player1.exchangeRessources(new Ore(), new Wood());
 
-        assertEquals(0, player1.getQuantityOfResource(silver));
+        assertEquals(0, player1.getQuantityOfResource(new Ore()));
         assertEquals(1, player1.getQuantityOfResource(new Wood()));
     }
 
