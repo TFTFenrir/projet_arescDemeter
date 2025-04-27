@@ -26,6 +26,7 @@ public class Ares extends Game {
     protected Actions tradeWithoutPortActions = new TradeWithoutPortAction();
     protected Actions tradeWithPortActions = new TradeWithPortAction();
     protected Actions NothingAction = new NothingAction();
+    private Scanner sc;
     // ------------------------------------------------------------------
     protected Actions[] actions = {
         buildArmyActions,
@@ -47,6 +48,7 @@ public class Ares extends Game {
         super(width, height, nbPlayers);
         this.objective = null;
         this.players = new ArrayList<>();
+        this.sc = new Scanner(System.in);
     }
 
     /**
@@ -173,10 +175,11 @@ public class Ares extends Game {
 
         int boardWidth = this.board.getWidth();
         int boardHeight = this.board.getHeight();
-        int conquestGoal = (int) ((boardHeight * boardWidth) * (1 / 9.0));
+        int conquestGoal = (int) ((Math.pow((boardHeight * boardWidth), 2)) * (1 / 9.0));
 
         objectives.add("Conquérir " + conquestGoal + " cases");
         objectives.add("Construire 3 bâtiments");
+        objectives.add("Capturer 2 îles");
         objectives.add("Avoir 20 guerriers installés");
 
         int alea = (int) (Math.random() * objectives.size());
@@ -196,6 +199,8 @@ public class Ares extends Game {
             score = this.board.getTilesByOwner(player).size();
         } else if (this.objective.equals("Construire 3 bâtiments")){
             score = player.countOfBuilding(); 
+        // } else if (this.objective.equals("Capturer 2 îles")){
+        //     score = this.board.getIslandsByOwner(player).size();
         } else if (this.objective.equals("Avoir 20 guerriers installés")){
             score = this.board.countOfWarriorInCampOrInArmyByPlayer(player);
         }
@@ -214,7 +219,7 @@ public class Ares extends Game {
         int boardSize = this.board.getWidth() * this.board.getHeight();
         int conquestGoal = (int)(boardSize * (1.0 / 9));
         
-        for (Player player : this.players) { 
+        for (Player player : this.players) { // version plus propre
             if (this.objective.equals("Conquérir " + conquestGoal + " cases")) {
                 if (this.board.getTilesByOwner(player).size() >= conquestGoal) {
                     winner = player;
@@ -259,7 +264,6 @@ public class Ares extends Game {
 
 
     public void startGame() {
-        Scanner sc = new Scanner(System.in);
         for (int i = 0; i < this.nbPlayers; i++) {
             this.players.get(i).addResource(new Warrior(), 1);
             this.players.get(i).addResource(new Wood(), 1);
@@ -271,10 +275,10 @@ public class Ares extends Game {
             Position pos;
             while (true) {
                 try {
-                    int x = sc.nextInt();
-                    int y = sc.nextInt();
+                    int x = this.sc.nextInt();
+                    int y = this.sc.nextInt();
                     pos = new Position(x, y);
-                    if (!actions[0].canBeExecutedAt(this.board, pos, this.players.get(i))) {
+                    if (!this.actions[0].canBeExecutedAt(this.board, pos, this.players.get(i))) {
                         System.out.println("Position invalide. Veuillez entrer une position valide.");
                     } else {
                         break; // Position valide, on sort de la boucle
@@ -282,14 +286,14 @@ public class Ares extends Game {
                 } catch (IndexOutOfBoundsException e) {
                     System.out.println("Une erreur est survenue : " + e.getMessage());
                     System.out.println("Veuillez entrer une position valide dans les limites du plateau.");
-                    sc.nextLine(); // Consomme l'entrée invalide
+                    this.sc.nextLine(); // Consomme l'entrée invalide
                 } catch (InputMismatchException e) {
                     System.out.println("Entrée invalide. Veuillez entrer des entiers pour les coordonnées.");
-                    sc.nextLine(); // Consomme l'entrée invalide
+                    this.sc.nextLine(); // Consomme l'entrée invalide
                 }
             }
     
-            actions[0].execute(this.board, this.players.get(i), pos);
+            this.actions[0].execute(this.board, this.players.get(i), pos);
             board.displayBoard();
         }
     
@@ -303,10 +307,10 @@ public class Ares extends Game {
             Position pos;
             while (true) {
                 try {
-                    int x = sc.nextInt();
-                    int y = sc.nextInt();
+                    int x = this.sc.nextInt();
+                    int y = this.sc.nextInt();
                     pos = new Position(x, y);
-                    if (!actions[0].canBeExecutedAt(this.board, pos, this.players.get(i))) {
+                    if (!this.actions[0].canBeExecutedAt(this.board, pos, this.players.get(i))) {
                         System.out.println("Position invalide. Veuillez entrer une position valide.");
                     } else {
                         break; // Position valide, on sort de la boucle
@@ -314,14 +318,14 @@ public class Ares extends Game {
                 } catch (IndexOutOfBoundsException e) {
                     System.out.println("Une erreur est survenue : " + e.getMessage());
                     System.out.println("Veuillez entrer une position valide dans les limites du plateau.");
-                    sc.nextLine(); // Consomme l'entrée invalide
+                    this.sc.nextLine(); // Consomme l'entrée invalide
                 } catch (InputMismatchException e) {
                     System.out.println("Entrée invalide. Veuillez entrer des entiers pour les coordonnées.");
-                    sc.nextLine(); // Consomme l'entrée invalide
+                    this.sc.nextLine(); // Consomme l'entrée invalide
                 }
             }
     
-            actions[0].execute(this.board, this.players.get(i), pos);
+            this.actions[0].execute(this.board, this.players.get(i), pos);
             players.get(i).removeBuilding(new Port(), 1);
             board.displayBoard();
         }

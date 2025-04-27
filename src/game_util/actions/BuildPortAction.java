@@ -1,11 +1,10 @@
 package game_util.actions;
 
-import java.util.Scanner;
-
 import game_util.*;
 import game_util.building.Port;
 import game_util.resource.*;
 import game_util.tile.terrestre.Terrestrial;
+import java.util.Scanner;
 
 /**
  * action to build a port
@@ -64,7 +63,6 @@ public class BuildPortAction implements Actions {
         board.setTileBuilding(pos, port);
         player.addBuilding(port, 1);
         System.out.println(player.getName() + " a construit un port à la position " + pos);
-        scanner.close(); // Close the scanner to avoid resource leaks
     }
 
     /**

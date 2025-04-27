@@ -14,6 +14,7 @@ cls :
 	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/*.java -d classes
 
 tests :
+	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/*.java -d classes 
 	javac -classpath junit-console.jar:classes test/game_util/*.java test/game/*.java test/game_util/actions/*.java test/game_util/building/*.java test/game_util/resource/*.java  -d classes
 	java -jar junit-console.jar -classpath test:classes -scan-classpath
 

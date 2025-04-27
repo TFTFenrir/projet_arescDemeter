@@ -4,10 +4,9 @@ import game_util.Board;
 import game_util.Player;
 import game_util.Position;
 import game_util.building.*;
-import game_util.resource.Resource;
+import game_util.resource.*;
 import java.util.Map;
 import java.util.Scanner;
-import game_util.resource.*;
 
 /**
  * class to represent the action of trade resources with a port
@@ -119,6 +118,8 @@ public class TradeWithPortAction implements Actions {
                 return new Wheat();
             case "ore":
                 return new Ore();
+            case "sheep":
+                return new Sheep();
             // Ajouter d'autres ressources ici si besoin
             default:
                 return null;

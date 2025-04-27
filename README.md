@@ -346,20 +346,31 @@ Il nous reste à replacer toutes les méthodes pour mettre en forme l'interface 
 
 ## Livrable 4
 
-![Livrable 4 (Projet final)](UML/UML_Projet.png)
+![Building (Projet final)](UML/Building.png)
+![Game (Projet final)](UML/Game.png)
+![Player-Board (Projet final)](UML/Player-Board.png)
+![Resource (Projet final)](UML/Resource.png)
+![Tile-Position (Projet final)](UML/Tile-Position.png)
+![Actions (Projet final)](UML/Actions.png)
 
 ### Atteinte des objectifs
 
 A ce stade, nous avons terminé le jeu Arès et Demeter pour la manière interactive. 
 
-Concernant les choix de programmation, comme précisé dans le livrable 3, nous avons décidez de changer la représentation de nos actions en privilégiant une interface. Cela permet ainsi de respecter la norme OCP. De plus, cela factorise le code du projet lors de l'utilisation de ces dernières. 
+Concernant les choix de programmation, comme précisé dans le livrable 3, nous avons décidez de changer la représentation de nos actions en privilégiant une interface. Cela permet ainsi de respecter la norme OCP. De plus, cela factorise le code du projet lors de l'utilisation de ces dernières.
+
 Ensuite, nous avons également rédiger les tests qui leurs sont associées tout en respectant la consigne donnée, c'est-à-dire utiliser les tests Input lorsque c'est possible.
-A propos des différents Main's, nous avons écrit comme dit précédemment ceux de Ares et Demeter interactive. Cependant, pour respecter au mieux la consigne lue dans le portail nous avons fait 4 Main's :
-    - le 
+
+En ce qui concerne la modélisation de Ares et Demeter en tant que tel, nous avons choisi de rédiger une classe Game pour placer les choses qu'une game de Ares et qu'une game de Demeter ont en commun. Les classes Ares et Demeter héritent donc de cette dernière. On aurait pu placer la liste d'actions avec les actions que les jeux partagent dans Game, mais nous avons préféré initialiser la totalité des actions dans chaque jeu respectif pour adapter au mieux les extensions éventuelles à notre code, autrement dit le respect du principe OCP.
+
+A propos des différents fihciers Main, nous avons écrit comme dit précédemment ceux de Ares et Demeter interactive. Cependant, pour respecter au mieux la consigne lue dans le portail nous avons fait 6 fichiers Main :
+    - AresMain et DemeterMain, qui permettent de jouer une partie en mode interactive en entrant la largeur et la hauteur de la Board, le nombre de joueurs, etc, une fois "l'application" lancé, ce sont les fichiers main que l'on a rédigé en premier
+    - AresConsoleMain et DemeterConsoleMain, les 2 fichiers permettant d'entrer directement la taille de la board avec le nombre de joueurs directement dans le terminal, tel que c'est demandé pour le rendu ("Ces jar s’exécuteront de manière interactive. Typiquement, pour lancer ARES sur un plateau 10x14 avec 4 joueurs : java -jar jar/ares.jar 10 14 4")
+    - AresRandomMain et DemeterRandomMain, les fichiers executant les versions implémentant le randomListChooser qui nous est fourni, malheuresement non fonctionnel
 
 ### Difficultés restant à résoudre
 
-La principale difficulté que nous avons rencontrés est l'implémentation des versions random. En effet, après de multiples essais pour implémenter la version random de ces jeux, nous n'avons pas réussi à le faire. Nous allons laissé les fichiers prouvant notre avancement concernant le rendu attendu 
+La principale difficulté restante à résoudre pour que notre projet soit complètement conforme aux attentes du rendu final que nous avons rencontré est l'implémentation des versions random. En effet, après de multiples essais pour implémenter la version random de ces jeux, nous n'avons pas réussi à le faire. Nous allons laissé les fichiers prouvant notre avancement concernant le rendu attendu 
 
 # Journal de bord
 

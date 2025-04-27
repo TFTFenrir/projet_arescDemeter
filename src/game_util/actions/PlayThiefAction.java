@@ -1,16 +1,16 @@
 package game_util.actions;
 
-import java.util.Map;
-import java.util.Scanner;
-
 import game_util.Board;
 import game_util.Player;
 import game_util.Position;
 import game_util.resource.Ore;
 import game_util.resource.Resource;
+import game_util.resource.Sheep;
 import game_util.resource.Thief;
 import game_util.resource.Wheat;
 import game_util.resource.Wood;
+import java.util.Map;
+import java.util.Scanner;
 
 /**
  * action to play a thief
@@ -67,8 +67,12 @@ public class PlayThiefAction implements Actions{
                 case "wheat":
                     resource = new Wheat();
                     break;
+                case "sheep":
+                    resource = new Sheep();
+                    break;
+
                 default:
-                    System.out.println("Ressource invalide. Veuillez entrer une ressource valide (Ore, Wood, Wheat).\n");
+                    System.out.println("Ressource invalide. Veuillez entrer une ressource valide (Ore, Wood, Wheat, Sheep).\n");
                     continue;
             }
             break;
@@ -96,14 +100,11 @@ public class PlayThiefAction implements Actions{
                 System.out.println("Aucune ressource volée.");
             }
         }
-    
-        // Retirer le Thief, même s'il n'y a pas eu de vol
         if (player.getAllResources().getOrDefault(new Thief(), 0) > 0) {
             player.removeResource(new Thief(), 1);
-            System.out.println("Vous avez utilisé un voleur.\n");
+            System.out.println("Vous avez volé " + stolenCount + " " + resourceToSteal + "(s).\n");
         }
     }
-    
 
     /**
      * display the action

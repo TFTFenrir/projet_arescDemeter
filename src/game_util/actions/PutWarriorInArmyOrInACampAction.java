@@ -153,7 +153,6 @@ public class PutWarriorInArmyOrInACampAction implements Actions {
                 }
             } while (true); // Continue tant qu'une position valide n'est pas fournie
         } finally {
-            sc.close(); // Ferme le scanner après utilisation
         }
     } // Close the method block properly
 

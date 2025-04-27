@@ -112,8 +112,18 @@ public class Player{
      * @param resource the resource to add
      * @param quantity the quantity of the resource
      */
-    public void addResource(Resource resource, int amount) {
-        this.allResources.put(resource, this.allResources.getOrDefault(resource, 0) + amount);
+    public void addResource(Resource resource, int quantity){
+        boolean ajout = false;
+        for (Map.Entry<Resource, Integer> entry : this.allResources.entrySet()){
+            if (entry.getKey().getName().equals(resource.getName())){
+                entry.setValue(entry.getValue() + quantity);
+                ajout = true;
+                break;
+            }
+        }
+        if (!(ajout)){
+            this.allResources.put(resource, quantity);
+        }
     }
 
     /**
@@ -294,7 +304,7 @@ public class Player{
      * Show all the resources that the player possesses
      */
     public void showRessources() {
-        System.out.println("Le joueur " + name + " possède les ressources suivantes :");
+        System.out.println("Le joueur " + this.name + " possède les ressources suivantes :");
         for (Map.Entry<Resource, Integer> entry : this.allResources.entrySet()) {
             System.out.println(entry.getKey().getName() + " : " + entry.getValue());
         }
@@ -441,10 +451,5 @@ public class Player{
     public void clearBuildings(){
         this.allBuildings.clear();
     }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
 }
 

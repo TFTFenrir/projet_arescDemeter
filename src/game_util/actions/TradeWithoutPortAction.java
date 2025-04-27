@@ -5,10 +5,10 @@ import game_util.Player;
 import game_util.Position;
 import game_util.resource.Ore;
 import game_util.resource.Resource;
+import game_util.resource.Sheep;
 import game_util.resource.Warrior;
 import game_util.resource.Wheat;
 import game_util.resource.Wood;
-
 import java.util.Map;
 import java.util.Scanner;
 
@@ -88,7 +88,6 @@ public class TradeWithoutPortAction implements Actions {
                 System.out.println("Échange effectué avec succès : " + resourceToTrade + " contre " + resourceToReceive);
     
             } while (!validTrade);
-            scanner.close(); // Close the scanner after the trade is done
         }
     }
 
@@ -100,6 +99,8 @@ public class TradeWithoutPortAction implements Actions {
                 return new Wheat();
             case "ore":
                 return new Ore();
+            case "sheep":
+                return new Sheep();
             // Ajouter d'autres ressources ici si besoin
             default:
                 return null;
