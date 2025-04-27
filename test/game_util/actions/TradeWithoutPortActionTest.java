@@ -15,7 +15,7 @@ public class TradeWithoutPortActionTest {
     public void before() {
         action = new TradeWithoutPortAction();
         player = new Player("TestPlayer");
-        board = new Board(5);
+        board = new Board(5,5);
     }
 
     @Test

@@ -21,7 +21,11 @@ public class ArmyTest {
     public void before() {
         army = new Army();
         player = new Player("TestPlayer");
+<<<<<<< HEAD
         board = new Board(5, 5);
+=======
+        board = new Board(5,5);
+>>>>>>> dd86a4b16c20aa59c492190add76ab10e361310e
         position = new Position(2, 2);
         forestTile = new Forest();
         board.putTile(position, forestTile);

@@ -24,7 +24,7 @@ public class BuildCampActionTest {
     @BeforeEach
     public void before() {
         action = new BuildCampAction();
-        board = new Board(3);
+        board = new Board(3,3);
         player = new Player("player1");
         pos = new Position(1, 1);
         wood = new Wood();

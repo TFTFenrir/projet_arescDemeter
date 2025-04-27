@@ -29,7 +29,7 @@ public class PortTest {
     @BeforeEach
     public void before() {
         port = new Port();
-        board = new Board(10);
+        board = new Board(10,10);
         player = new Player("player");
         forest = new Forest();
         mountain = new Mountain();
@@ -68,7 +68,7 @@ public class PortTest {
     @Test 
     public void hasTwoBuildingsOnSameIsland(){
         Port port = new Port();
-        Board board = new Board(10);
+        Board board = new Board(10,10);
         Player player = new Player("player");
         Forest forest = new Forest();
         Mountain mountain = new Mountain();

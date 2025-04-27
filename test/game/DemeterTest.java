@@ -24,11 +24,12 @@ public class DemeterTest {
 
     @BeforeEach
     public void setUp() {
-        int size = 5;
+        int width = 5;
+        int height = 5;
         int nbPlayers = 2;
-        demeter = new Demeter(size, nbPlayers,nbThiefs);
+        demeter = new Demeter(width,height, nbPlayers,nbThiefs);
         player = new Player("Player1");
-        this.board = new Board(size);
+        this.board = new Board(width,height);
         this.board.generateBoard();
     }
 

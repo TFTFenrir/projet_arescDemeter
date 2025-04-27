@@ -16,7 +16,7 @@ public class TradeWithPortActionTest {
     public void setup() {
         action = new TradeWithPortAction();
         player = new Player("TestPlayer");
-        board = new Board(5);
+        board = new Board(5,5);
 
         // Ajout d'un port au joueur
         Port port = new Port();

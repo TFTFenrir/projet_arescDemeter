@@ -18,7 +18,7 @@ public class PutWarriorInArmyOrInACampActionTest {
     public void before() {
         action = new PutWarriorInArmyOrInACampAction();
         player = new Player("TestPlayer");
-        board = new Board(5);
+        board = new Board(5,5);
 
         // Setup army
         armyPosition = new Position(2, 2);

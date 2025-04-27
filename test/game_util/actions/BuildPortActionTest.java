@@ -29,7 +29,7 @@ public class BuildPortActionTest {
     @BeforeEach
     public void before(){
         action = new BuildPortAction();
-        board = new Board(5);
+        board = new Board(5,5);
         player = new Player("TestPlayer");
         pos = new Position(2, 2);
         wood = new Wood();
