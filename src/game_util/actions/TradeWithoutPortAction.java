@@ -50,14 +50,29 @@ public class TradeWithoutPortAction implements Actions {
      * @param pos the position where the action will be done
      */
     public void execute(Board board, Player player, Position pos) {
-        if (canBeExecuted(player) && canBeExecutedAt(board, pos, player)) {  
-            try (Scanner scanner = new Scanner(System.in)) {
+        if (canBeExecuted(player) && canBeExecutedAt(board, pos, player)) {
+            Scanner scanner = new Scanner(System.in);
+            boolean validTrade = false;
+            do {
                 System.out.println("Entrez le nom de la ressource que vous voulez échanger (quantité >= 3) : ");
                 String resourceToTrade = scanner.nextLine().trim();
                 System.out.println("Entrez le nom de la ressource que vous voulez recevoir : ");
                 String resourceToReceive = scanner.nextLine().trim();
+                Resource resourceToTradeObj = null;
+                for (Resource r : player.getAllResources().keySet()) {
+                    if (r.getName().equals(resourceToTrade)) {
+                        resourceToTradeObj = r;
+                        break;
+                    }
+                }
+                if (player.getQuantityOfResource(resourceToTradeObj) >= 3){ 
                 player.exchangeRessources(resourceToTrade, resourceToReceive);
-            }
+                validTrade = true;
+                } else {
+                    System.out.println("Vous n'avez pas assez de ressources à échanger.");
+                    System.out.println("Veuillez entrer une autre ressource à échanger.");
+                } 
+            } while (!validTrade);
         }
     }
 

@@ -40,9 +40,12 @@ public class AttackANeighborAction implements Actions {
 
        int range = 0;
        if (board.getTile(pos).getBuilding() instanceof Army) {
-           range = (int) (board.getSize() * 0.2);
+           range = board.getHeight() > board.getWidth() ? (int) (board.getHeight() * 0.1) : (int) (board.getWidth() * 0.1);
        } else if (board.getTile(pos).getBuilding() instanceof Camp) {
-           range = (int) (board.getSize() * 0.4);
+           range = board.getHeight() > board.getWidth() ? (int) (board.getHeight() * 0.2) : (int) (board.getWidth() * 0.2);
+       }
+       if (range == 0){
+        range = 1;
        }
 
        boolean hasValidNeighbor = false;
@@ -83,10 +86,10 @@ public class AttackANeighborAction implements Actions {
         if (canBeExecuted(player) && canBeExecutedAt(board, pos, player)) {
             Army attackingArmy = (Army) board.getTile(pos).getBuilding();
             int attackingWarriors = attackingArmy.getNbWarrior();
-
+            int range =  (int) (board.getWidth() * 0.4) < 1 ? 1 : (int) (board.getWidth() * 0.4);
             Position targetPosition = null;
-            for (Position neighbor : board.getNeighborsWithinRange(pos, (int) (board.getSize() * 0.4))) {
-                if (board.getTile(neighbor) != null && board.getTile(neighbor).getBuilding() instanceof Army) {
+            for (Position neighbor : board.getNeighborsWithinRange(pos, range)) {
+                if (board.getTile(neighbor) != null && board.getTile(neighbor).getBuilding() instanceof Army && board.getTile(neighbor).getOwner() != player) {
                     targetPosition = neighbor;
                     break;
                 }
@@ -123,6 +126,7 @@ public class AttackANeighborAction implements Actions {
                 System.out.println("Guerriers restants dans l'armée défensive : " + defendingArmy.getNbWarrior());
                 if (defendingArmy.getNbWarrior() <= 0) {
                     board.getTile(targetPosition).setBuilding(null);
+                    board.getTile(targetPosition).setOwner(null);
                     System.out.println("L'armée défensive a été détruite !");
                 }
             } else {
@@ -131,6 +135,7 @@ public class AttackANeighborAction implements Actions {
                 System.out.println("Guerriers restants dans l'armée attaquante : " + attackingArmy.getNbWarrior());
                 if (attackingArmy.getNbWarrior() <= 0) {
                     board.getTile(pos).setBuilding(null);
+                    board.getTile(pos).setOwner(null);
                     System.out.println("L'armée attaquante a été détruite !");
                 }
             }
