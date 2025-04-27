@@ -36,15 +36,24 @@ public class PutWarriorInArmyOrInACampAction implements Actions {
      */
     public boolean canBeExecutedAt(Board board, Position pos, Player player) {
         Tile tile = board.getTile(pos);
-    
-        // Vérifie si la tuile est valide et contient une armée ou un camp
-        if (tile == null || tile.getBuilding() == null || (!(tile.getBuilding() instanceof Army) &&  !(tile.getBuilding() instanceof Camp)) ) {
-            System.out.println("La position spécifiée est invalide ou ne contient pas une armée.");
-            return false; // La position est invalide ou ne contient pas une armée
+
+        // Vérifie si la tuile est valide et contient un bâtiment (armée ou camp)
+        if (tile == null || tile.getBuilding() == null || (!(tile.getBuilding() instanceof Army) && !(tile.getBuilding() instanceof Camp))) {
+            System.out.println("La position spécifiée est invalide ou ne contient pas une armée ou un camp.");
+            return false; // La position est invalide ou ne contient pas un bâtiment approprié
         }
-    
-        // Vérifie si l'armée n'a pas atteint son maximum de guerriers
-        return tile.getBuilding() instanceof Army ? ((Army) tile.getBuilding()).notMaxWarrior() : true; 
+
+        // Vérifie si le bâtiment est une armée et si elle n'a pas atteint son maximum de guerriers
+        if (tile.getBuilding() instanceof Army) {
+            Army army = (Army) tile.getBuilding();
+            if (army.getNbWarrior() >= nbMaxWarriorInArmy) {
+                System.out.println("L'armée à cette position a déjà atteint le nombre maximum de guerriers (" + nbMaxWarriorInArmy + ").");
+                return false; // L'armée est pleine
+            }
+        }
+
+        // Si c'est un camp, aucune limite de guerriers n'est spécifiée, donc l'action est possible
+        return true;
     }
 
     /**
@@ -59,8 +68,9 @@ public class PutWarriorInArmyOrInACampAction implements Actions {
         Scanner sc = new Scanner(System.in); // Scanner pour demander une nouvelle position
         boolean warriorRemoved = false; // Indique si un guerrier a été retiré des ressources du joueur
         
-        // Demande au joueur de fournir une position valide
-        do {
+        try {
+            // Demande au joueur de fournir une position valide
+            do {
             tile = board.getTile(pos);
         
             if (tile == null || tile.getBuilding() == null) {
@@ -140,9 +150,12 @@ public class PutWarriorInArmyOrInACampAction implements Actions {
                 int x = sc.nextInt();
                 int y = sc.nextInt();
                 pos = new Position(x, y); // Met à jour la position
-            }
-        } while (true); // Continue tant qu'une position valide n'est pas fournie
-    }
+                }
+            } while (true); // Continue tant qu'une position valide n'est pas fournie
+        } finally {
+            sc.close(); // Ferme le scanner après utilisation
+        }
+    } // Close the method block properly
 
     /**
      * display the action

@@ -1,4 +1,4 @@
-package listchooser;
+package listchooser.src.listchooser;
 
 import java.util.List;
 import java.util.Random;

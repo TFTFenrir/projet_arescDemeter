@@ -1,4 +1,4 @@
-package listchooser.util;
+package listchooser.src.listchooser.util;
 
 
 import java.util.Scanner;
