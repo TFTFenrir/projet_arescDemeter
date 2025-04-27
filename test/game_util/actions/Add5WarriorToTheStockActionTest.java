@@ -92,10 +92,8 @@ public class Add5WarriorToTheStockActionTest {
 
     @Test
     public void testExecuteNotEnoughResources() {
-        player.addResource(ore, 1);
-        player.addResource(wheat, 1);
-        player.addResource(sheep, 1);
 
+        player.clearAllResources();
         ByteArrayOutputStream outContent = new ByteArrayOutputStream();
         PrintStream originalOut = System.out;
         System.setOut(new PrintStream(outContent));

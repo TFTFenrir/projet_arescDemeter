@@ -192,7 +192,7 @@ public class Ares extends Game {
     public void calculateScore(Player player){
         int score = 0;
         int boardSize = this.board.getWidth() * this.board.getHeight(); // Assuming the board is square, otherwise use board.getWidth() * board.getHeight()
-        int conquestGoal = (int) ((Math.pow(boardSize, 2)) * (1 / 9));
+        int conquestGoal = (int) (boardSize) * (1 / 9);
 
         if (this.objective.equals("Conquérir " + conquestGoal + " cases")){
             score = this.board.getTilesByOwner(player).size();

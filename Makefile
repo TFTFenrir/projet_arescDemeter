@@ -57,11 +57,11 @@ demeter_random.jar : classes
 
 #Version attendue pour les jar :
 
-ares.jar :
+aresConsole.jar :
 	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/*.java -d classes
 	java -classpath classes play.AresConsoleMain
 	jar cvfe ares.jar play.AresConsoleMain -C classes .
-	java -jar ares.jar
+	java -jar ares.jar 10 14 4
 
 demeter.jar :
 	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/*.java -d classes

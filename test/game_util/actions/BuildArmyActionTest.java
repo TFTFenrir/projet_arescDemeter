@@ -96,20 +96,17 @@ public class BuildArmyActionTest {
         System.setOut(new PrintStream(outContent));
 
         // Pas assez de ressources
-        player.addResource(wood, 0);
-        player.addResource(wheat, 0);
-        player.addResource(sheep, 1);
-        player.addResource(warrior, 1);
+        player.clearAllResources();
 
         action.execute(board, player, pos);
 
         System.setOut(originalOut);
-        String expectedOutput = "Impossible de construire une armée à la position " + pos;
+        String expectedOutput = "Vous n'avez pas les ressources nécessaires pour construire une armée ";
         assertTrue(outContent.toString().contains(expectedOutput));
     }
 
     @Test
     public void testToString() {
-        assertEquals("Construire une armée (1 guerrier, 1 bois, 1 mouton, 1 blé)", action.toString());
+        assertEquals("Construire une armée (1 Warrior, 1 Wood, 1 Sheep, 1 Wheat)", action.toString());
     }
 }

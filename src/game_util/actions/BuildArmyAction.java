@@ -47,10 +47,10 @@ public class BuildArmyAction implements Actions {
         Scanner scanner = new Scanner(System.in);
         
         // Vérifie si le joueur a les ressources nécessaires pour construire une armée
-        if (!canBeExecuted(player, board)) {
-            System.out.println("Vous n'avez pas les ressources nécessaires pour construire une armée.");
-            return;
-        }
+    if (!canBeExecuted(player, board)) {
+        System.out.println("Vous n'avez pas les ressources nécessaires pour construire une armée ");
+        return;
+    }
 
         boolean validPosition = false;
 
