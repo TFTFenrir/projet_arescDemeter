@@ -18,8 +18,8 @@ public abstract class Game {
     /**
      * constructor of some game
      */
-    public Game(int size, int nbPlayers){
-        this.board = new Board(size);
+    public Game(int width, int height, int nbPlayers){
+        this.board = new Board(width, height);
         this.nbPlayers = nbPlayers;
         this.players = new ArrayList<Player>();
     }
@@ -114,11 +114,13 @@ public abstract class Game {
      */
     public void startGame(){
         Scanner sc = new Scanner(System.in);
-        System.out.println("Enter the size of the board : ");
-        int size = sc.nextInt();
+        System.out.println("Entrez la largeur de la board : ");
+        int width = sc.nextInt();
+        System.out.println("Entrez la hauteur de la board : ");
+        int height = sc.nextInt();
         System.out.println("Enter the number of players : ");
         int nbPlayers = sc.nextInt();
-        this.board = new Board(size);
+        this.board = new Board(width, height);
         this.nbPlayers = nbPlayers;
         namePlayers(nbPlayers);
         sc.close();
