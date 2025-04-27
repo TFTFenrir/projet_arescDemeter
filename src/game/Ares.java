@@ -120,7 +120,7 @@ public class Ares extends Game {
         } while (action == null || !action.canBeExecuted(player,this.board));
     
         // Si l'action nécessite une position
-        if (actionNumber <= 5) {
+        if (actionNumber <= 5 && actionNumber != 1) {
             Position pos;
             do {
                 System.out.println("Entrez la position où vous voulez " + action.toString() + " : ");

@@ -41,8 +41,7 @@ public class Player{
         this.allResources.put(new Wood(), 0);
         this.allResources.put(new Wheat(), 0);
         this.allResources.put(new Sheep(), 0);
-        this.allResources.put(new Thief(), 0); 
-    } 
+    }
 
     /**
      * Give us the name of the player
@@ -234,16 +233,33 @@ public class Player{
      * @param building the building to remove
      * @param quantity the quantity of the building
      */
-    public void removeBuilding(Building building, int quantity){
-        for (Map.Entry<Building, Integer> entry : this.allBuildings.entrySet()){
-            if (entry.getKey().getName() == building.getName()){
-                entry.setValue(entry.getValue() - quantity);
+    public void removeBuilding(Building building, int quantity) {
+        // Parcours de chaque entrée dans la map des bâtiments
+        for (Map.Entry<Building, Integer> entry : this.allBuildings.entrySet()) {
+            Building currentBuilding = entry.getKey(); // Le bâtiment actuel
+            Integer currentQuantity = entry.getValue(); // La quantité du bâtiment actuel
+            // Vérifie si le nom du bâtiment correspond à celui que l'on veut supprimer
+            if (currentBuilding.getName().equals(building.getName())) {
+                // Si la quantité à supprimer est inférieure à ou égale à la quantité actuelle
+                if (currentQuantity >= quantity) {
+                    // Réduit la quantité du bâtiment
+                    entry.setValue(currentQuantity - quantity);
+    
+                    // Si la quantité tombe à 0 ou moins, on enlève complètement le bâtiment
+                    if (currentQuantity - quantity <= 0) {
+                        this.allBuildings.remove(currentBuilding);
+                        System.out.println("Le bâtiment " + building.getName() + " a été complètement supprimé.");
+                    }
+                }else{
+                    this.allBuildings.remove(currentBuilding);
+                        System.out.println("Le bâtiment " + building.getName() + " a été complètement supprimé.");
+                }   
+                return; 
             }
         }
-        if (this.allBuildings.get(building) <= 0){
-            this.allBuildings.remove(building);
-        }
+        System.out.println("Bâtiment " + building.getName() + " non trouvé.");
     }
+    
 
     /**
      * say if the player can trade his resources
