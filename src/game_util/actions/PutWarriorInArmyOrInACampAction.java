@@ -35,10 +35,7 @@ public class PutWarriorInArmyOrInACampAction implements Actions {
     public boolean canBeExecutedAt(Board board, Position pos, Player player) {
         // return ((Army)board.getTile(pos).getBuilding()).notMaxWarrior();
         Tile tile = board.getTile(pos);
-        if (tile == null || tile.getBuilding() == null || !(tile.getBuilding() instanceof Army)) {
-            return false; // Vérifie si le bâtiment est null ou non une instance d'Army
-        }
-        return ((Army) tile.getBuilding()).notMaxWarrior();
+        return (tile.getBuilding() instanceof Army);
     }
 
     /**
@@ -50,8 +47,9 @@ public class PutWarriorInArmyOrInACampAction implements Actions {
      */   
     public void execute(Board board, Player player, Position pos) {
         if (canBeExecuted(player) && canBeExecutedAt(board, pos, player)) {
-            ((Army)board.getTile(pos).getBuilding()).addWarrior(1);
-            player.removeResource(new Warrior(),1);     
+            // Remove the resources from the player
+            player.removeResource(new Warrior(), 1);
+            ((Army)board.getTile(pos).getBuilding()).addWarrior(1);    
             System.out.println( "Le soldat a bien été ajouté");
         } else {
             System.out.println("Impossible de mettre un guerrier dans une armée ou dans un camp à la position " + pos);
