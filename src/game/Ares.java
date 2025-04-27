@@ -168,8 +168,9 @@ public class Ares extends Game {
     public String chooseObjective() {
         List<String> objectives = new ArrayList<>();
 
-        int boardSize = board.getSize();
-        int conquestGoal = (int) ((Math.pow(boardSize, 2)) * (1 / 9.0));
+        int boardWidth = this.board.getWidth();
+        int boardHeight = this.board.getHeight();
+        int conquestGoal = (int) ((Math.pow((boardHeight * boardWidth), 2)) * (1 / 9.0));
 
         objectives.add("Conquérir " + conquestGoal + " cases");
         objectives.add("Construire 3 bâtiments");
@@ -186,7 +187,7 @@ public class Ares extends Game {
      */
     public void calculateScore(Player player){
         int score = 0;
-        int boardSize = this.board.getSize();
+        int boardSize = this.board.getWidth() * this.board.getHeight(); // Assuming the board is square, otherwise use board.getWidth() * board.getHeight()
         int conquestGoal = (int) ((Math.pow(boardSize, 2)) * (1 / 9));
 
         if (this.objective.equals("Conquérir " + conquestGoal + " cases")){
@@ -207,7 +208,7 @@ public class Ares extends Game {
      */
     public Player isWinner(){
         Player winner = null;
-        int boardSize = this.board.getSize();
+        int boardSize = this.board.getWidth() * this.board.getHeight(); // Assuming the board is square, otherwise use board.getWidth() * board.getHeight()
         int conquestGoal = (int) ((Math.pow(boardSize, 2)) * (1 / 9));
         
         for (int i = 0; i < this.nbPlayers; i++){
@@ -340,7 +341,8 @@ public class Ares extends Game {
      * Method to check if a position is in range of a warrior
      */
     public boolean isInRangeOfWarrior(Player player, Position pos_warrior, Position pos_ennemie) {
-        int range = (int) (this.board.getSize() * 0.2); //If you want to change the range of the warrior, change this value
+        int boardSize = this.board.getWidth() * this.board.getHeight(); // Assuming the board is square, otherwise use board.getWidth() * board.getHeight()
+        int range = (int) (boardSize * 0.2); //If you want to change the range of the warrior, change this value
         int distance = (int) Math.sqrt(Math.pow(pos_warrior.getX() - pos_ennemie.getX(), 2) + Math.pow(pos_warrior.getY() - pos_ennemie.getY(), 2));
         if (distance <= range) {
             return true;
@@ -354,7 +356,8 @@ public class Ares extends Game {
      * Method to check if a position is in range of an army
      */
     public boolean isInRangeOfArmy(Player player, Position pos_army, Position pos_ennemie) {
-        int range = (int) (this.board.getSize() * 0.4); //If you want to change the range of the army, change this value
+        int boardSize = this.board.getWidth() * this.board.getHeight(); // Assuming the board is square, otherwise use board.getWidth() * board.getHeight()
+        int range = (int) (boardSize * 0.4); //If you want to change the range of the army, change this value
         int distance = (int) Math.sqrt(Math.pow(pos_army.getX() - pos_ennemie.getX(), 2) + Math.pow(pos_army.getY() - pos_ennemie.getY(), 2));
         if (distance <= range) {
             return true;

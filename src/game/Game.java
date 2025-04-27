@@ -19,7 +19,7 @@ public abstract class Game {
      * constructor of some game
      */
     public Game(int width, int height, int nbPlayers){
-        this.board = new Board(width, height);
+        this.board = new Board(width);
         this.nbPlayers = nbPlayers;
         this.players = new ArrayList<Player>();
     }
@@ -120,7 +120,7 @@ public abstract class Game {
         int height = sc.nextInt();
         System.out.println("Enter the number of players : ");
         int nbPlayers = sc.nextInt();
-        this.board = new Board(width, height);
+        this.board = new Board(width);
         this.nbPlayers = nbPlayers;
         namePlayers(nbPlayers);
         sc.close();
