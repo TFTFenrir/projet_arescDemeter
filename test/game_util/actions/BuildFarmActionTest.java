@@ -28,12 +28,12 @@ public class BuildFarmActionTest {
     public void testCanBeExecuted() {
         player.addResource(new Wood(), 1);
         player.addResource(new Ore(), 1);
-        assertTrue(action.canBeExecuted(player));
+        assertTrue(action.canBeExecuted(player, board));
     }
 
     @Test
     public void testCannotBeExecutedDueToLackOfResources() {
-        assertFalse(action.canBeExecuted(player));
+        assertFalse(action.canBeExecuted(player, board));
     }
 
     @Test

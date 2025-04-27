@@ -26,13 +26,13 @@ public class TradeWithPortActionTest {
     @Test
     public void testCanBeExecutedWithEnoughResources() {
         player.addResource(new Wood(), 3); // Ajout de ressources suffisantes
-        assertTrue(action.canBeExecuted(player));
+        assertTrue(action.canBeExecuted(player, board));
     }
 
     @Test
     public void testCanBeExecutedWithoutEnoughResources() {
         player.addResource(new Wood(), 1); // Pas assez de ressources
-        assertFalse(action.canBeExecuted(player));
+        assertFalse(action.canBeExecuted(player, board));
     }
 
     @Test

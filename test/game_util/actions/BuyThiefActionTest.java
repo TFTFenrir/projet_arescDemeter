@@ -35,7 +35,7 @@ public class BuyThiefActionTest {
         player.addResource(wheat, 1);
         player.addResource(thief, 1); // Ajout d'un voleur pour le test
 
-        assertTrue(action.canBeExecuted(player));
+        assertTrue(action.canBeExecuted(player, board));
     }
 
     @Test
@@ -44,7 +44,7 @@ public class BuyThiefActionTest {
         player.addResource(new Wood(), 1);
         player.addResource(new Wheat(), 1);
 
-        assertFalse(action.canBeExecuted(player));
+        assertFalse(action.canBeExecuted(player, board));
     }
 
     @Test

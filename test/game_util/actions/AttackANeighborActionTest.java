@@ -40,7 +40,7 @@ public class AttackANeighborActionTest {
 
     @Test
     public void testCanBeExecuted() {
-        assertTrue(action.canBeExecuted(player1));
+        assertTrue(action.canBeExecuted(player1, board));
     }
 
     @Test

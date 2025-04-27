@@ -30,7 +30,7 @@ public class BuySecretWeaponActionTest {
         player.addResource(wheat, 100);
         assertEquals(100, player.getQuantityOfResource(wheat)); //getAllResources().get(wheat));
 
-        assertTrue(action.canBeExecuted(player));
+        assertTrue(action.canBeExecuted(player, board));
     }
 
     @Test
@@ -39,7 +39,7 @@ public class BuySecretWeaponActionTest {
         player.addResource(new Wood(), 3);
         player.addResource(new Wheat(), 2);
 
-        assertFalse(action.canBeExecuted(player));
+        assertFalse(action.canBeExecuted(player, board));
     }
 
     @Test

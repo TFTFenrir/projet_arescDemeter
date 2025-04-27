@@ -48,14 +48,14 @@ public class BuildPortActionTest {
     public void testCanBeExecuted() {
         player.addResource(wood, 1);
         player.addResource(sheep, 2);
-        assertTrue(action.canBeExecuted(player));
+        assertTrue(action.canBeExecuted(player, board));
     }
 
     @Test
     public void testCannotBeExecutedDueToLackOfResources() {
         player.addResource(wood, 0); // Pas assez de bois
         player.addResource(sheep, 2); // Assez de moutons
-        assertFalse(action.canBeExecuted(player));
+        assertFalse(action.canBeExecuted(player, board));
     }
 
     @Test
