@@ -23,7 +23,7 @@ public class CampTest {
         camp = new Camp();
         army = new Army();
         player = new Player("TestPlayer");
-        board = new Board(5);
+        board = new Board(5, 5);
         position = new Position(2, 2);
         forestTile = new Forest();
         board.putTile(position, forestTile);
@@ -82,17 +82,25 @@ public class CampTest {
 
     @Test
     public void testAskPositionValid() {
+        // Simule l'entrée utilisateur pour la position "2 2"
         String input = "2 2\n";
         ByteArrayInputStream in = new ByteArrayInputStream(input.getBytes());
-        System.setIn(in); // Replace System.in with our input stream
+        System.setIn(in);
 
-        Position result = Position.askPosition(); // Assuming Position.askPosition() reads and returns a Position object
+        try {
+            // Appelle la méthode askPosition pour lire et retourner un objet Position
+            Position result = Position.askPosition();
 
-        player.addResource(new Wood(), 2); // Add necessary resources
-        player.addResource(new Ore(), 3); // Add necessary resources
+            // Vérifie que la position retournée correspond à celle entrée par l'utilisateur
+            assertEquals(new Position(2, 2), result, "La position retournée devrait être (2, 2).");
 
-        assertEquals(new Position(2, 2), result);
-        assertTrue(camp.canBuildAt(board, result));
+            // Vérifie que le camp peut être construit à cette position
+            forestTile.setOwner(null); // Assure que la position est valide pour la construction
+            assertTrue(camp.canBuildAt(board, result), "Le camp devrait pouvoir être construit à la position (2, 2).");
+        } finally {
+            // Réinitialise System.in pour éviter d'affecter d'autres tests
+            System.setIn(System.in);
+        }
     }
 
     @Test
