@@ -1,10 +1,10 @@
 package game_util.actions;
-import game_util.building.*;
-import game_util.resource.Warrior;
-import game_util.tile.Tile;
 import game_util.Board;
 import game_util.Player;
 import game_util.Position;
+import game_util.building.*;
+import game_util.resource.Warrior;
+import game_util.tile.Tile;
 
 /**
  * class to represent the action of putting a warrior in an army or in a camp
@@ -52,7 +52,7 @@ public class PutWarriorInArmyOrInACampAction implements Actions {
         if (canBeExecuted(player) && canBeExecutedAt(board, pos, player)) {
             ((Army)board.getTile(pos).getBuilding()).addWarrior(1);
             player.removeResource(new Warrior(),1);     
-            System.out.println( "Le soldat a bien été ajouter");
+            System.out.println( "Le soldat a bien été ajouté");
         } else {
             System.out.println("Impossible de mettre un guerrier dans une armée ou dans un camp à la position " + pos);
         }

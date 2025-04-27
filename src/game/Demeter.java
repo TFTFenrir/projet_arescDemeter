@@ -7,12 +7,15 @@ import game_util.actions.BuildExploitationAction;
 import game_util.actions.BuildFarmAction;
 import game_util.actions.BuildPortAction;
 import game_util.actions.BuyThiefAction;
+import game_util.actions.NothingAction;
 import game_util.actions.PlayThiefAction;
 import game_util.actions.TradeWithPortAction;
 import game_util.actions.TradeWithoutPortAction;
 import game_util.building.Exploitation;
 import game_util.building.Farm;
 import game_util.resource.*;
+import java.util.InputMismatchException;
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 /**
  * class to represent the game Demeter
@@ -31,6 +34,7 @@ public class Demeter extends Game {
     protected Actions playThiefAction = new PlayThiefAction();
     protected Actions buyThiefAction = new BuyThiefAction();
     protected Actions buildExploitationAction = new BuildExploitationAction();
+    protected Actions NothingActions = new NothingAction();
     protected Scanner sc = new Scanner(System.in);
     // ------------------------------------------------------------------
     protected Actions[] actions = {
@@ -41,6 +45,7 @@ public class Demeter extends Game {
         tradeWithoutPortAction,
         playThiefAction,
         buyThiefAction,
+        NothingActions
     };
     
 
@@ -148,48 +153,86 @@ public class Demeter extends Game {
     }
 
     /**
-     * method to play a turn
-     * @param player the player who plays
-     * @param n the number of the turn
-     * The method displays the player who plays and the actions possible
-     */
-    public void playATurn(Player player){
-        this.board.displayBoard();
-        System.out.println("###   " + player.getName() + " joue  ###");
-        // Recolt the resources
-        player.harvest(this.board);
-        player.showRessources();      
-        // Display the actions possible
-        this.displayActions(player);
-        // Choose an action
-        System.out.println("Entrez le numéro de l'action que vous voulez faire : ");
-        int actionNumber = this.sc.nextInt();
-        // Executer l'action
-        if (actionNumber >= 0 && actionNumber < actions.length){
-            Actions action = this.actions[actionNumber];
-            if (action.canBeExecuted(player)){
-                if (actionNumber <= 2){
-                    System.out.println("Entrez la position où vous voulez " + action.toString() + " : ");
-                    int x = this.sc.nextInt();
-                    int y = this.sc.nextInt();
-                    Position pos = new Position(x, y);
-                    if (action.canBeExecutedAt(this.board, pos, player)){
-                        action.execute(this.board, player, pos);
-                    } 
-                    else {
-                        System.out.println("Cette action ne peut pas être exécutée à cette position");
-                    }
-                } 
-                Position pos2 = new Position(0, 0); 
-                action.execute(this.board, player, pos2);
-            } 
-            else {
-                System.out.println("Cette action ne peut pas être exécutée");
-            }
+    * method to play a turn
+    * @param player the player who plays
+    * The method displays the player who plays and the actions possible
+    */
+    public void playATurn(Player player) {
+       this.board.displayBoard();
+       System.out.println("###   " + player.getName() + " joue  ###");
 
-        }
-    }
+       // Récolter les ressources et les afficher
+       player.harvest(this.board);
+       player.showRessources();
 
+       // Afficher les actions possibles
+       this.displayActions(player);
+
+       Actions action = null;
+       int actionNumber = -1;
+
+       // Redemander une action tant qu'elle ne peut pas être exécutée
+       do {
+           try {
+               System.out.print("Entrez le numéro de l'action que vous voulez faire : ");
+               if (this.sc.hasNextInt()) {
+                   actionNumber = this.sc.nextInt();
+
+                   if (actionNumber >= 0 && actionNumber < actions.length) {
+                       action = this.actions[actionNumber];
+                       if (!action.canBeExecuted(player)) {
+                           System.out.println("Cette action ne peut pas être exécutée. Veuillez en choisir une autre.");
+                           action = null; // Réinitialiser l'action
+                       }
+                   } else {
+                       System.out.println("Numéro d'action invalide. Veuillez entrer un numéro valide.");
+                   }
+               } else {
+                   System.out.println("Entrée invalide. Veuillez entrer un numéro d'action.");
+                   this.sc.next(); // Consommer l'entrée invalide
+               }
+           } catch (NoSuchElementException e) {
+               System.out.println("Erreur : aucune entrée disponible. Veuillez réessayer.");
+               this.sc = new Scanner(System.in); // Réinitialiser le scanner si nécessaire
+           }
+       } while (action == null);
+
+       // Si l'action nécessite une position
+       if (actionNumber <= 2) { // Supposons que les actions nécessitant une position sont les 3 premières
+           Position pos = null;
+           do {
+               try {
+                   System.out.println("Entrez la position où vous voulez " + action.toString() + " : ");
+                   if (this.sc.hasNextInt()) {
+                       int x = this.sc.nextInt();
+                       int y = this.sc.nextInt();
+                       pos = new Position(x, y);
+
+                       if (x < 0 || x >= this.board.getSize() || y < 0 || y >= this.board.getSize()) {
+                           System.out.println("Position invalide. Les coordonnées doivent être comprises entre 0 et " + (this.board.getSize() - 1) + ".");
+                           pos = null; // Réinitialiser la position
+                       } else if (!action.canBeExecutedAt(this.board, pos, player)) {
+                           System.out.println("Cette action ne peut pas être exécutée à cette position. Veuillez entrer une position valide.");
+                           pos = null; // Réinitialiser la position
+                       }
+                   } else {
+                       System.out.println("Entrée invalide. Veuillez entrer des coordonnées valides.");
+                       this.sc.next(); // Consommer l'entrée invalide
+                   }
+               } catch (NoSuchElementException e) {
+                   System.out.println("Erreur : aucune entrée disponible. Veuillez réessayer.");
+                   this.sc = new Scanner(System.in); // Réinitialiser le scanner si nécessaire
+               }
+           } while (pos == null);
+
+           // Exécuter l'action avec la position
+           action.execute(this.board, player, pos);
+       } else {
+           // Exécuter l'action sans position
+           Position defaultPos = new Position(0, 0); // Position par défaut
+           action.execute(this.board, player, defaultPos);
+       }
+    }   
        
 
     /**
@@ -226,34 +269,75 @@ public class Demeter extends Game {
     }
 
     /**
-     * Start the game
-     */
-    public void startGame(){
-        Scanner sc = new Scanner(System.in);
-        // Turn 1 : From player 0 to player n-1
-        for (int i = 0; i < this.nbPlayers; i++) {
-            this.players.get(i).addResource(new Ore(), 1);
-            this.players.get(i).addResource(new Wood(), 1);
-            System.out.println(this.players.get(i).getName() + ", entrez la position où vous voulez construire votre ferme : ");
-            int x = sc.nextInt();
-            int y = sc.nextInt();
-            Position pos = new Position(x, y);
-            actions[0].execute(this.board, this.players.get(i), pos);
-            this.board.displayBoard();
-        }
-        // Turn 2 : From player n-1 to player 0
-        for (int i = this.nbPlayers - 1; i >= 0; i--) {
-            this.players.get(i).addResource(new Ore(), 1);
-            this.players.get(i).addResource(new Wood(), 1);
-            System.out.println(this.players.get(i).getName() + ", entrez la position où vous voulez construire votre ferme : ");
-            int x = sc.nextInt();
-            int y = sc.nextInt();
-            Position pos = new Position(x, y);
-            actions[0].execute(this.board, this.players.get(i), pos);
-            this.board.displayBoard();
-        }
-        sc.close();
-    } 
+ * Start the game
+ */
+public void startGame() {
+    Scanner sc = new Scanner(System.in);
+
+    // Tour 1 : Du joueur 0 au joueur n-1
+    for (int i = 0; i < this.nbPlayers; i++) {
+        this.players.get(i).addResource(new Ore(), 1);
+        this.players.get(i).addResource(new Wood(), 1);
+
+        System.out.println(this.players.get(i).getName() + ", entrez la position où vous voulez construire votre ferme : ");
+        Position pos = null;
+
+        do {
+            try {
+                System.out.print("Entrez les coordonnées (ligne, colonne) : ");
+                int x = sc.nextInt();
+                int y = sc.nextInt();
+                pos = new Position(x, y);
+
+                if (x < 0 || x >= this.board.getSize() || y < 0 || y >= this.board.getSize()) {
+                    System.out.println("Position invalide. Les coordonnées doivent être comprises entre 0 et " + (this.board.getSize() - 1) + ".");
+                    pos = null; // Réinitialiser la position
+                } else if (!actions[0].canBeExecutedAt(this.board, pos, this.players.get(i))) {
+                    System.out.println("Cette action ne peut pas être exécutée à cette position. Veuillez entrer une position valide.");
+                    pos = null; // Réinitialiser la position
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("Entrée invalide. Veuillez entrer des coordonnées valides.");
+                sc.next(); // Consommer l'entrée invalide
+            }
+        } while (pos == null);
+
+        actions[0].execute(this.board, this.players.get(i), pos);
+        this.board.displayBoard();
+    }
+
+    // Tour 2 : Du joueur n-1 au joueur 0
+    for (int i = this.nbPlayers - 1; i >= 0; i--) {
+        this.players.get(i).addResource(new Ore(), 1);
+        this.players.get(i).addResource(new Wood(), 1);
+
+        System.out.println(this.players.get(i).getName() + ", entrez la position où vous voulez construire votre ferme : ");
+        Position pos = null;
+
+        do {
+            try {
+                System.out.print("Entrez les coordonnées (ligne, colonne) : ");
+                int x = sc.nextInt();
+                int y = sc.nextInt();
+                pos = new Position(x, y);
+
+                if (x < 0 || x >= this.board.getSize() || y < 0 || y >= this.board.getSize()) {
+                    System.out.println("Position invalide. Les coordonnées doivent être comprises entre 0 et " + (this.board.getSize() - 1) + ".");
+                    pos = null; // Réinitialiser la position
+                } else if (!actions[0].canBeExecutedAt(this.board, pos, this.players.get(i))) {
+                    System.out.println("Cette action ne peut pas être exécutée à cette position. Veuillez entrer une position valide.");
+                    pos = null; // Réinitialiser la position
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("Entrée invalide. Veuillez entrer des coordonnées valides.");
+                sc.next(); // Consommer l'entrée invalide
+            }
+        } while (pos == null);
+
+        actions[0].execute(this.board, this.players.get(i), pos);
+        this.board.displayBoard();
+    }
+}
     
 
     /**

@@ -213,7 +213,7 @@ public class Ares extends Game {
                     winner = this.players.get(i);
                 }
             } else if (this.objective.equals("Capturer 2 îles")){
-                if (this.board.getIslandsByOwner(this.players.get(i)).size() >= 2){
+                if (this.countIslandsOwnedByOnePlayer(this.players.get(i)) >= 2){
                     winner = this.players.get(i);
                 }
             } else if (this.objective.equals("Avoir 20 guerriers installés")){
@@ -224,6 +224,31 @@ public class Ares extends Game {
         }
         return winner;
     }
+
+    /** 
+     * méthpde pour compter le nombre d'iles appartenant à un seul jouer, c'est à dire qu'aucun dautre joueur ne doit être sur l'île
+     * @param player le joueur
+     * @return le nombre d'iles appartenant à un seul joueur
+     */
+    public int countIslandsOwnedByOnePlayer(Player player){
+        int count = 0;
+        for (List<Position> pos : this.board.getIslandsByOwner(player)){
+            boolean isOwnedByOther = false;
+            for (Position position : pos) {
+                if (this.board.getTile(position).getOwner() != player) {
+                    isOwnedByOther = true;
+                    break;
+                }
+            }
+            if (isOwnedByOther) {
+                continue; // Ignore cette île si elle est occupée par un autre joueur
+            } else {
+                count++;
+            }
+        }
+        return count;
+    }
+
 
     public void startGame() {
         Scanner sc = new Scanner(System.in);
@@ -245,7 +270,7 @@ public class Ares extends Game {
             } while (!actions[0].canBeExecutedAt(this.board, pos, this.players.get(i)));
     
             actions[0].execute(this.board, this.players.get(i), pos);
-            board.setOwnerForAllTilesOfAnIsland(players.get(i));
+            //board.setOwnerForIsland(pos, this.players.get(i));
             board.displayBoard();
         }
     
@@ -255,7 +280,7 @@ public class Ares extends Game {
             this.players.get(i).addResource(new Sheep(), 1);
             this.players.get(i).addResource(new Wheat(), 1);
     
-            System.out.println("| " + this.players.get(i).getName() + " | Entrez la position où vous voulez construire votre 2e armée : ");
+            System.out.println(this.players.get(i).getName() + ", Entrez la position où vous voulez construire votre 2e armée : ");
             Position pos;
             do {
                 int x = sc.nextInt();
@@ -267,9 +292,13 @@ public class Ares extends Game {
             } while (!actions[0].canBeExecutedAt(this.board, pos, this.players.get(i)));
     
             actions[0].execute(this.board, this.players.get(i), pos);
-            board.setOwnerForAllTilesOfAnIsland(players.get(i));
+            //board.setOwnerForIsland(pos, this.players.get(i));
             board.displayBoard();
         }
+
+        for (int i = 0; i < this.nbPlayers; i++) {
+            this.players.get(i).addResource(new Warrior(), 30);
+        } 
     }
 
 
@@ -488,9 +517,5 @@ public class Ares extends Game {
             throw new ClassCastException("Le building du joueur n'est pas valide");
         }
     }
-
-    /**
-     * method to 
-     */
 
 }

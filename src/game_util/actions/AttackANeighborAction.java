@@ -18,44 +18,67 @@ public class AttackANeighborAction implements Actions {
     } 
 
     /**
-     * check if the player can do the action at a position given
-     * @param board the board of the game
-     * @param pos the position where the action will be done
-     * @param player the player who wants to do the action
-     * @return true if the player can do the action, false otherwise
-     */
+    * Check if the player can do the action at a position given
+    * @param board the board of the game
+    * @param pos the position where the action will be done
+    * @param player the player who wants to do the action
+    * @return true if the player can do the action, false otherwise
+    */
     public boolean canBeExecutedAt(Board board, Position pos, Player player) {
-        if (board.getTile(pos) == null) {
-            return false;
-        }
-        if (board.getTile(pos).getOwner() == null) {
-            return false;
-        }
-        if (!(board.getTile(pos).getBuilding() instanceof Army) && !(board.getTile(pos).getBuilding() instanceof Camp)) {
-            return false;
-        }
-        int range = 0;
-        if (board.getTile(pos).getBuilding() instanceof Army) {
-            range = (int) (board.getSize() * 0.2);
-        } else if (board.getTile(pos).getBuilding() instanceof Camp) {
-            range = (int) (board.getSize() * 0.4);
-        }
-        for (Position neighbor : board.getNeighborsWithinRange(pos, range)) {
-            if (board.getTile(neighbor) == null) {
-                continue;
-            }
-            if (board.getTile(neighbor) != null && board.getTile(neighbor).getBuilding() instanceof Army || board.getTile(neighbor).getBuilding() instanceof Camp) {
-            return true;
-            }
-        }
-        return false;
-    }
+       if (board.getTile(pos) == null) {
+           System.out.println("La position spécifiée est invalide (aucune tuile à cette position).");
+           return false;
+       }
+       if (board.getTile(pos).getOwner() == null) {
+           System.out.println("La tuile spécifiée n'a pas de propriétaire.");
+           return false;
+       }
+       if (!(board.getTile(pos).getBuilding() instanceof Army) && !(board.getTile(pos).getBuilding() instanceof Camp)) {
+           System.out.println("La tuile spécifiée ne contient ni une armée ni un camp.");
+           return false;
+       }
+
+       int range = 0;
+       if (board.getTile(pos).getBuilding() instanceof Army) {
+           range = (int) (board.getSize() * 0.2);
+       } else if (board.getTile(pos).getBuilding() instanceof Camp) {
+           range = (int) (board.getSize() * 0.4);
+       }
+
+       boolean hasValidNeighbor = false;
+       for (Position neighbor : board.getNeighborsWithinRange(pos, range)) {
+           if (neighbor.getX() < 0 || neighbor.getX() >= board.getSize() || 
+               neighbor.getY() < 0 || neighbor.getY() >= board.getSize()) {
+               continue; // Ignore les positions hors limites
+           }
+           if (board.getTile(neighbor) != null && 
+               (board.getTile(neighbor).getBuilding() instanceof Army || 
+                board.getTile(neighbor).getBuilding() instanceof Camp)) {
+               hasValidNeighbor = true;
+               break;
+           }
+       }
+
+       if (!hasValidNeighbor) {
+           System.out.println("Aucun voisin valide à attaquer dans la portée spécifiée.");
+           return false;
+       }
+
+       return true;
+    }   
+
     /**
      * do the action, what is build something on the board
      * @param board the board of the game
      * @param player the player who wants to do the action
      * @param pos the position where the action will be done
      */
+    /**
+ * do the action, what is build something on the board
+ * @param board the board of the game
+ * @param player the player who wants to do the action
+ * @param pos the position where the action will be done
+ */
     public void execute(Board board, Player player, Position pos) {
         if (canBeExecuted(player) && canBeExecutedAt(board, pos, player)) {
             Army attackingArmy = (Army) board.getTile(pos).getBuilding();
@@ -70,6 +93,7 @@ public class AttackANeighborAction implements Actions {
             }
 
             if (targetPosition == null) {
+                System.out.println("Aucun voisin valide à attaquer.");
                 return;
             }
 
@@ -90,17 +114,28 @@ public class AttackANeighborAction implements Actions {
                 defendingSum += (int) (Math.random() * 6) + 1;
             }
 
+            System.out.println("Attaque : " + attackingSum + " (avec " + attackingDice + " dés)");
+            System.out.println("Défense : " + defendingSum + " (avec " + defendingDice + " dés)");
+
             if (attackingSum > defendingSum) {
+                System.out.println("L'attaque réussit !");
                 defendingArmy.removeWarrior(1);
+                System.out.println("Guerriers restants dans l'armée défensive : " + defendingArmy.getNbWarrior());
                 if (defendingArmy.getNbWarrior() <= 0) {
                     board.getTile(targetPosition).setBuilding(null);
+                    System.out.println("L'armée défensive a été détruite !");
                 }
             } else {
+                System.out.println("La défense tient bon !");
                 attackingArmy.removeWarrior(1);
+                System.out.println("Guerriers restants dans l'armée attaquante : " + attackingArmy.getNbWarrior());
                 if (attackingArmy.getNbWarrior() <= 0) {
                     board.getTile(pos).setBuilding(null);
+                    System.out.println("L'armée attaquante a été détruite !");
                 }
             }
+        } else {
+            System.out.println("L'attaque ne peut pas être exécutée.");
         }
     }
 

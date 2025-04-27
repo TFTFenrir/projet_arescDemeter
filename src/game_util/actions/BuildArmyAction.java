@@ -30,7 +30,8 @@ public class BuildArmyAction implements Actions {
      * @return boolean if the army can be built
      */
     public boolean canBeExecutedAt(Board board, Position pos, Player player) {
-        return (board.getTile(pos) instanceof Terrestrial) && board.getTile(pos).getOwner() == null;
+        return (board.getTile(pos) instanceof Terrestrial) && (board.getTile(pos).getOwner() == null || board.getTile(pos).getOwner() == player) &&
+               (board.getTile(pos).getBuilding() == null);
     }
 
     /**
@@ -51,7 +52,7 @@ public class BuildArmyAction implements Actions {
             board.setTileBuilding(pos, army);
             player.addBuilding(army, 1);
             System.out.println(player.getName() + " a construit une armée à la position " + pos);
-            board.setOwnerForAllTilesOfAnIsland(player);
+            //board.setOwnerForIsland(pos, player);
         }
         else{
             System.out.println("Impossible de construire une armée à la position " + pos);

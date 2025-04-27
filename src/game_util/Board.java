@@ -263,20 +263,6 @@ public class Board{
     }
 
     /**
-     * get the owner of a tile
-     * @param pos the position of the tile
-     * @return the owner of the tile
-     */
-    public void setOwnerForAllTilesOfAnIsland(Player player) {
-        List<List<Position>> island = this.getIslandsByOwner(player);
-        for (List<Position> positions : island) {
-            for (Position pos : positions) {
-                this.setTileOwner(pos, player);
-            }
-        }
-    }
-
-    /**
      * set the building of a tile
      * @param pos the position of the tile
      * @param building the building to put on the tile
@@ -494,26 +480,28 @@ public class Board{
         return count;
     }
 
-        /**
-     * get the list of neighbors of a tile at a specific position
-     * @param pos the position of the tile
-     * @return the list of neighbors of a tile at a specific position
-     */
+    /**
+    * get the list of neighbors of a tile at a specific position
+    * @param pos the position of the tile
+    * @param range the range within which to find neighbors
+    * @return the list of neighbors of a tile at a specific position
+    */
     public List<Position> getNeighborsWithinRange(Position pos, int range) {
-        List<Position> neighbors = new ArrayList<>();
-        for (int i = -range; i <= range; i++) {
-            for (int j = -range; j <= range; j++) {
-                if (i == 0 && j == 0) {
-                    continue;
-                }
-                Position neighbor = new Position(pos.getX() + i, pos.getY() + j);
-                if (this.isValidPositionOfTile(neighbor)) {
-                    neighbors.add(neighbor);
-                }
-            }
-        }
-        return neighbors;
-    }
+       List<Position> neighbors = new ArrayList<>();
+       for (int i = -range; i <= range; i++) {
+           for (int j = -range; j <= range; j++) {
+               if (i == 0 && j == 0) {
+                   continue;
+               }
+               int newX = pos.getX() + i;
+               int newY = pos.getY() + j;
+               if (newX >= 0 && newX < this.getSize() && newY >= 0 && newY < this.getSize()) {
+                   neighbors.add(new Position(newX, newY));
+               }
+           }
+       }
+       return neighbors;
+    }   
 
     /**
      * Get the list of players in the game
@@ -531,5 +519,26 @@ public class Board{
         }
         return new ArrayList<>(players);
     }
+
+    // /**
+    // * Attribue le propriétaire d'une tuile à toutes les tuiles de la même île.
+    // * @param pos La position de la tuile de référence.
+    // * @param player Le joueur à attribuer comme propriétaire.
+    // */
+    // public void setOwnerForIsland(Position pos, Player player) {
+    //    // Obtenir toutes les îles
+    //    List<List<Position>> islands = this.getIslands();
+
+    //    // Trouver l'île contenant la position donnée
+    //    for (List<Position> island : islands) {
+    //        if (island.contains(pos)) {
+    //            // Attribuer le propriétaire à toutes les tuiles de l'île
+    //            for (Position tilePos : island) {
+    //                this.setTileOwner(tilePos, player);
+    //            }
+    //            break;
+    //        }
+    //    }
+    // }   
 
 }

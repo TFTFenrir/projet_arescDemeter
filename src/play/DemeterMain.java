@@ -14,13 +14,13 @@ public class DemeterMain {
         System.out.println("Bienvenue dans Demeter !");
         System.out.println("-------------------------");
 
-        System.out.println("Entrez le nombre de joueurs : ");
+        System.out.print("Entrez le nombre de joueurs : ");
         int nbPlayers = sc.nextInt();
 
-        System.out.println("Entrez le nombre de voleurs : ");
+        System.out.print("Entrez le nombre de voleurs : ");
         int nbThieves = sc.nextInt();
 
-        System.out.println("Entrez la taille du plateau : ");
+        System.out.print("Entrez la taille du plateau : ");
         int size = sc.nextInt();
 
         // Création de la partie (Demeter a son propre Scanner)
@@ -43,7 +43,6 @@ public class DemeterMain {
                 demeter.checkWinner();
             }
         }
-
         sc.close(); 
     }
 }
