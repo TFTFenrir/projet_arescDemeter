@@ -18,22 +18,17 @@ public class Resource{
         this.name = name;
     }
 
-    /**
-     * give us the name of the resource
-     * @return the name of the resource
-     */
-    public String getName(){
-        return this.name;
+    public String getName() {
+        return name;
     }
 
-    /** verify if two resources are equals
-     * @param o the other object 
-     * @return return true if o is a resource with same name
-     */
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Resource)) return false;
-        Resource other = (Resource) o;
-        return this.getName().equals(other.getName());
+    @Override
+    public boolean equals(Object obj) {
+        return this.getClass() == obj.getClass();
+    }
+    
+    @Override
+    public int hashCode() {
+        return this.getClass().hashCode();
     }
 }
