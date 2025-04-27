@@ -4,7 +4,6 @@ import game_util.*;
 import game_util.building.*;
 import game_util.resource.*;
 import java.util.ArrayList;
-import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
@@ -74,27 +73,23 @@ public class BuildCampAction implements Actions {
         System.out.println(i + " : " + validPositions.get(i));
     }
 
-    // Demande au joueur de choisir une position
-    Scanner scanner = new Scanner(System.in);
+    // Fermeture du scanner après utilisation
+    Scanner scanner = new Scanner(System.in) ;
     Position chosenPosition = null;
     while (true) {
-        try {
-            System.out.print("Entrez le numéro de la position où vous voulez construire un camp : ");
-            int choice = scanner.nextInt();
-            if (choice >= 0 && choice < validPositions.size()) {
-                chosenPosition = validPositions.get(choice);
-                break;
-            } else {
-                System.out.println("Numéro invalide. Veuillez entrer un numéro valide.");
-            }
-        } catch (InputMismatchException e) {
-            System.out.println("Entrée invalide. Veuillez entrer un numéro.");
-            scanner.nextLine(); // Consomme l'entrée invalide
+        System.out.print("Entrez le numéro de la position où vous voulez construire un camp : ");
+        int choice = scanner.nextInt();
+        if (choice >= 0 && choice < validPositions.size()) {
+            chosenPosition = validPositions.get(choice);
+            break;
+        } else {
+            System.out.println("Entrée invalide. Veuillez entrer un numéro valide.");
+            scanner.nextLine();
         }
     }
-
+    System.out.println("Vous avez choisi la position : " + chosenPosition);
     // Vérifie si le joueur peut construire un camp à la position choisie
-    if (canBeExecuted(player, board) && canBeExecutedAt(board, chosenPosition, player)) {
+    if (canBeExecuted(player, board)  && canBeExecutedAt(board, chosenPosition, player)) {
         player.removeResource(new Wood(), Camp.nbMinToBuildCampWood);
         player.removeResource(new Ore(), Camp.nbMinToBuildCampOre);
         player.addBuilding(camp, 1);
