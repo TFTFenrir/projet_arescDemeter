@@ -73,7 +73,7 @@ public class DemeterMain {
 
 
         // Création de la partie (Demeter a son propre Scanner)
-        Demeter demeter = new Demeter(width,height, nbPlayers, nbThieves);
+        Demeter demeter = new Demeter(width, height, nbPlayers, nbThieves);
 
         demeter.namePlayers(nbPlayers);
 
