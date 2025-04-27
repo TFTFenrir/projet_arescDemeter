@@ -282,7 +282,6 @@ public void startGame() {
     for (int i = 0; i < this.nbPlayers; i++) {
         this.players.get(i).addResource(new Ore(), 1);
         this.players.get(i).addResource(new Wood(), 1);
-
         System.out.println(this.players.get(i).getName() + ", entrez la position où vous voulez construire votre ferme : ");
         Position pos = null;
 

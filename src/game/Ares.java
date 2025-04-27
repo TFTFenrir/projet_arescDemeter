@@ -268,6 +268,7 @@ public class Ares extends Game {
             this.players.get(i).addResource(new Wood(), 1);
             this.players.get(i).addResource(new Sheep(), 1);
             this.players.get(i).addResource(new Wheat(), 1);
+            this.players.get(i).addBuilding(new Port(), 1);
     
             System.out.println(this.players.get(i).getName() + ", Entrez la position où vous voulez construire votre 1ère armée (ligne, colonne): ");
             Position pos;
@@ -324,6 +325,7 @@ public class Ares extends Game {
             }
     
             actions[0].execute(this.board, this.players.get(i), pos);
+            players.get(i).removeBuilding(new Port(), 1);
             board.displayBoard();
         }
     

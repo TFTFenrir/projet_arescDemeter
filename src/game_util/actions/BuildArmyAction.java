@@ -32,8 +32,9 @@ public class BuildArmyAction implements Actions {
      * @return boolean if the army can be built
      */
     public boolean canBeExecutedAt(Board board, Position pos, Player player) {
+        Army army = new Army();
         return (board.getTile(pos) instanceof Terrestrial) && (board.getTile(pos).getOwner() == null || board.getTile(pos).getOwner() == player) &&
-               (board.getTile(pos).getBuilding() == null);
+               (board.getTile(pos).getBuilding() == null) && army.canBuildArmyOnIsland(board, player, pos);
     }
 
     /**
