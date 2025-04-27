@@ -1,4 +1,5 @@
 package game;
+
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 import game_util.*;
@@ -11,7 +12,6 @@ public class AresTest {
     private Ares ares;
     private Player player;
     public Board board;
-    private Player player2;
 
     @BeforeEach
     public void setUp() {
@@ -20,9 +20,12 @@ public class AresTest {
         int nbPlayers = 2;
         ares = new Ares(width, height, nbPlayers);
         player = new Player("Player1");
-        player2 = new Player("Player2");
-        this.board = new Board(width,height);
+        this.board = new Board(width, height);
         this.board.generateBoard();
+
+        ares.board = this.board;         // important : synchroniser les boards
+        ares.players.add(player);         // important : rattacher le joueur au jeu
+        ares.setObjective(ares.chooseObjective());  // important : éviter les NPE sur objective
     }
 
     @Test
@@ -129,6 +132,6 @@ public class AresTest {
     @Test
     public void testIsWinner() {
         Player winner = ares.isWinner();
-        assertNull(winner, "Initialement, il ne doit pas y avoir de gagnant");
+        assertNull(winner, "Au début de la partie, il ne doit pas y avoir de gagnant car aucune condition de victoire ne peut être remplie.");
     }
 }
