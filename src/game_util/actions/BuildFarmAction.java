@@ -4,6 +4,8 @@ import game_util.*;
 import game_util.building.*;
 import game_util.resource.*;
 import game_util.tile.aquatique.Sea;
+import java.util.InputMismatchException;
+import java.util.Scanner;
 
 /**
  * action to build a farm
@@ -42,18 +44,43 @@ public class BuildFarmAction implements Actions {
      * @param pos the position of the farm
      */
     public void execute(Board board, Player player, Position pos) {
-        Farm farm = new Farm();
-        if (canBeExecuted(player,board) && canBeExecutedAt(board, pos, player)) {
-            player.removeResource(new Wood() , 1);
-            player.removeResource(new Ore(), 1);
-            board.setTileOwner(pos, player);
-            board.setTileBuilding(pos, farm);
-            player.addBuilding(farm, 1);
-            System.out.println(player.getName() + " a construit une ferme à la position " + pos);
-        } else {
-            System.out.println("Impossible de construire une ferme à la position " + pos);
-        }
+    Farm farm = new Farm();
+    Scanner scanner = new Scanner(System.in);
+
+    // Vérifie si le joueur a les ressources nécessaires pour construire une ferme
+    if (!canBeExecuted(player, board)) {
+        System.out.println("Vous n'avez pas les ressources nécessaires pour construire une ferme.");
+        return;
     }
+
+    boolean validPosition = false;
+
+    // Boucle pour redemander une position valide
+    do {
+        if (canBeExecutedAt(board, pos, player)) {
+            validPosition = true; // La position est valide
+        } else {
+            System.out.println("La position " + pos + " n'est pas valide pour construire une ferme.");
+            System.out.println("Veuillez entrer une nouvelle position (ligne, colonne) : ");
+            try {
+                int x = scanner.nextInt();
+                int y = scanner.nextInt();
+                pos = new Position(x, y);
+            } catch (InputMismatchException e) {
+                System.out.println("Entrée invalide. Veuillez entrer des coordonnées valides (entiers).");
+                scanner.nextLine(); // Consomme l'entrée invalide
+            }
+        }
+    } while (!validPosition);
+
+    // Si la position est valide, construit la ferme
+    player.removeResource(new Wood(), 1);
+    player.removeResource(new Ore(), 1);
+    board.setTileOwner(pos, player); // Définit le propriétaire de la tuile
+    board.setTileBuilding(pos, farm); // Place la ferme sur la tuile
+    player.addBuilding(farm, 1);
+    System.out.println(player.getName() + " a construit une ferme à la position " + pos);
+}
 
     /**
      * display the action

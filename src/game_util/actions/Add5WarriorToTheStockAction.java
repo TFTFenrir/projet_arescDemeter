@@ -48,9 +48,9 @@ public class Add5WarriorToTheStockAction implements Actions {
             player.removeResource(new Wheat(), nbMinToAdd5WarriorWheat);
             player.removeResource(new Sheep(), nbMinToAdd5WarriorSheep);
             player.addResource(new Warrior(), 5);
-            System.out.println(player.getName() + " a ajouté 5 guerriers au stock !");
+            System.out.println(player.getName() + " a ajouté 5 guerriers à son stock !");
         } else {
-            System.out.println(player.getName() + " n'a pas assez de ressources pour ajouter 5 guerriers au stock !");
+            System.out.println(player.getName() + " n'a pas assez de ressources pour ajouter 5 guerriers à son stock stock !");
         }
     }
 

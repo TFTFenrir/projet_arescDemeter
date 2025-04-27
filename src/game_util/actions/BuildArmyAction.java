@@ -4,6 +4,8 @@ import game_util.*;
 import game_util.building.*;
 import game_util.resource.*;
 import game_util.tile.terrestre.Terrestrial;
+import java.util.InputMismatchException;
+import java.util.Scanner;
 
 /**
  * Action to build an army
@@ -42,21 +44,43 @@ public class BuildArmyAction implements Actions {
      */
     public void execute(Board board, Player player, Position pos) {
         Army army = new Army();
-        if (canBeExecuted(player, board) && canBeExecutedAt(board, pos, player)) {
-            // Remove the resources from the player
-            player.removeResource(new Wood(), Army.nbMinToBuildArmyWood);
-            player.removeResource(new Wheat(), Army.nbMinToBuildArmyWheat);
-            player.removeResource(new Sheep(), Army.nbMinToBuildArmySheep);
-            player.removeResource(new Warrior(), Army.nbMinToBuildArmyWarrior);
-            board.setTileOwner(pos, player); // Set the owner of the tile
-            board.setTileBuilding(pos, army);
-            player.addBuilding(army, 1);
-            System.out.println(player.getName() + " a construit une armée à la position " + pos);
-            //board.setOwnerForIsland(pos, player);
+        Scanner scanner = new Scanner(System.in);
+        
+        // Vérifie si le joueur a les ressources nécessaires pour construire une armée
+        if (!canBeExecuted(player, board)) {
+            System.out.println("Vous n'avez pas les ressources nécessaires pour construire une armée.");
+            return;
         }
-        else{
-            System.out.println("Impossible de construire une armée à la position " + pos);
-        }
+
+        boolean validPosition = false;
+
+        // Boucle pour redemander une position valide
+        do {
+            if (canBeExecutedAt(board, pos, player)) {
+                validPosition = true; // La position est valide
+            } else {
+                System.out.println("La position " + pos + " n'est pas valide pour construire une armée.");
+                System.out.println("Veuillez entrer une nouvelle position (ligne, colonne) : ");
+                try {
+                    int x = scanner.nextInt();
+                    int y = scanner.nextInt();
+                    pos = new Position(x, y);
+                } catch (InputMismatchException e) {
+                    System.out.println("Entrée invalide. Veuillez entrer des coordonnées valides (entiers).");
+                    scanner.nextLine(); // Consomme l'entrée invalide
+                }
+            }
+        } while (!validPosition);
+
+        // Si la position est valide, construit l'armée
+        player.removeResource(new Wood(), Army.nbMinToBuildArmyWood);
+        player.removeResource(new Wheat(), Army.nbMinToBuildArmyWheat);
+        player.removeResource(new Sheep(), Army.nbMinToBuildArmySheep);
+        player.removeResource(new Warrior(), Army.nbMinToBuildArmyWarrior);
+        board.setTileOwner(pos, player); // Définit le propriétaire de la tuile
+        board.setTileBuilding(pos, army); // Place l'armée sur la tuile
+        player.addBuilding(army, 1);
+        System.out.println(player.getName() + " a construit une armée à la position " + pos);
     }
 
     /**
