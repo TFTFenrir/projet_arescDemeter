@@ -2,6 +2,7 @@ package game_util.actions;
 
 import game_util.*;
 import game_util.building.*;
+import game_util.resource.SecretWeapon;
 import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.List;
@@ -112,11 +113,11 @@ public class AttackANeighborAction implements Actions {
     * @param pos the position where the action will be done
     */
     public void execute(Board board, Player player, Position pos) {
-        if (canBeExecuted(player,board) && canBeExecutedAt(board, pos, player)) {
+        if (canBeExecuted(player, board) && canBeExecutedAt(board, pos, player)) {
             Army attackingArmy = (Army) board.getTile(pos).getBuilding();
             int attackingWarriors = attackingArmy.getNbWarrior();
             int range = (int) (board.getWidth() * 0.4) < 1 ? 1 : (int) (board.getWidth() * 0.4);
-
+    
             // Récupère les positions des voisins valides dans la portée
             List<Position> validTargets = new ArrayList<>();
             for (Position neighbor : board.getNeighborsWithinRange(pos, range)) {
@@ -124,18 +125,18 @@ public class AttackANeighborAction implements Actions {
                     validTargets.add(neighbor);
                 }
             }
-
+    
             if (validTargets.isEmpty()) {
                 System.out.println("Aucun voisin valide à attaquer.");
                 return;
             }
-
+    
             // Affiche les positions valides et demande au joueur de choisir
             System.out.println("Voici les positions des voisins valides à attaquer :");
             for (int i = 0; i < validTargets.size(); i++) {
                 System.out.println(i + " : " + validTargets.get(i));
             }
-
+    
             Scanner scanner = new Scanner(System.in);
             Position targetPosition = null;
             while (true) {
@@ -153,30 +154,42 @@ public class AttackANeighborAction implements Actions {
                     scanner.nextLine(); // Consomme l'entrée invalide
                 }
             }
-
+    
             // Récupère l'armée défensive
             Army defendingArmy = (Army) board.getTile(targetPosition).getBuilding();
             int defendingWarriors = defendingArmy.getNbWarrior();
-
+    
             // Détermine le nombre de dés pour l'attaque et la défense
             int attackingDice = attackingWarriors <= 3 ? 1 : (attackingWarriors <= 7 ? 2 : 3);
             int defendingDice = defendingWarriors <= 3 ? 1 : (defendingWarriors <= 7 ? 2 : 3);
-
+    
+            // Vérifie si le joueur veut utiliser une arme secrète
+            if (player.hasResource(new SecretWeapon(), 1)) {
+                System.out.println("Vous avez une arme secrète. Voulez-vous l'utiliser pour lancer un dé supplémentaire ? (oui/non)");
+                scanner.nextLine(); // Consomme la ligne précédente
+                String response = scanner.nextLine().trim().toLowerCase();
+                if (response.equals("oui")) {
+                    attackingDice++; // Ajoute un dé supplémentaire
+                    player.removeResource(new SecretWeapon(), 1); // Retire l'arme secrète du stock
+                    System.out.println("Vous avez utilisé une arme secrète. Vous lancez un dé supplémentaire !");
+                }
+            }
+    
             // Lance les dés pour l'attaque et la défense
             int attackingSum = 0;
             int defendingSum = 0;
-
+    
             for (int i = 0; i < attackingDice; i++) {
                 attackingSum += (int) (Math.random() * 6) + 1;
             }
-
+    
             for (int i = 0; i < defendingDice; i++) {
                 defendingSum += (int) (Math.random() * 6) + 1;
             }
-
+    
             System.out.println("Attaque : " + attackingSum + " (avec " + attackingDice + " dés)");
             System.out.println("Défense : " + defendingSum + " (avec " + defendingDice + " dés)");
-
+    
             // Résultat de l'attaque
             if (attackingSum > defendingSum) {
                 System.out.println("L'attaque réussit !");
