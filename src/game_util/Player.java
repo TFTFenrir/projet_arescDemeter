@@ -447,5 +447,18 @@ public class Player{
         this.removeResource(new Wood(), 1);
         this.addResource(new SecretWeapon(), 1);
     }
+
+    /**
+     * clear the resources of the player
+     */
+    public void clearAllResources(){
+        this.allResources.clear();
+    }
+    /**
+     * clear the buildings of the player
+     */
+    public void clearBuildings(){
+        this.allBuildings.clear();
+    }
 }
 
