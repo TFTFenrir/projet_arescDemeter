@@ -24,6 +24,7 @@ public class Ares extends Game {
     protected Actions attackANeighborActions = new AttackANeighborAction();
     protected Actions buySecretWeaponActions = new BuySecretWeaponAction();
     protected Actions tradeWithoutPortActions = new TradeWithoutPortAction();
+    protected Actions tradeWithPortActions = new TradeWithPortAction();
     protected Actions NothingAction = new NothingAction();
     // ------------------------------------------------------------------
     protected Actions[] actions = {
@@ -35,6 +36,7 @@ public class Ares extends Game {
         attackANeighborActions,
         buySecretWeaponActions,
         tradeWithoutPortActions,
+        tradeWithPortActions,
         NothingAction
     };
 

@@ -104,10 +104,16 @@ public class Board{
             System.out.println("┓");
             for (int j = 0; j < this.height; j++) {
                 System.out.print("┃ ");
+                if (this.board[i][j] instanceof Sea) {
+                    System.out.print("🟦🟦🟦");
+                    System.out.print(" ");
+                } 
+                else{ 
                 this.board[i][j].displayTile();
                 this.board[i][j].displayBuilding();
                 this.board[i][j].displayOwner();
                 System.out.print(" ");
+                } 
             }
             System.out.println("┃");
             for (int j = 0; j < this.height; j++) {

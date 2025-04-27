@@ -83,6 +83,7 @@ public abstract class Game {
             } while (playerName.length() < 2);
     
             Player player = new Player(playerName);
+            player.initialisePlayer();
             this.players.add(player);
         }
     
