@@ -68,7 +68,7 @@ public class Camp extends Building{
      * @param player the player that want to upgrade his army
      */
     public boolean canUpgrade(Board board, Position pos, Player player) {
-        return canBuild(player) && canBuildAt(board, pos) && board.getTile(pos).getOwner().getName() == player.getName();
+        return canBuild(player) && canBuildAt(board, pos) && board.getTile(pos).getOwner().getName().equals(player.getName());
     }
 
     /**

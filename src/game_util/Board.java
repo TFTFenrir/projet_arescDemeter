@@ -237,16 +237,23 @@ public class Board{
      */
     public List<Position> getTilesByOwner(Player owner) {
         List<Position> tilesByOwner = new ArrayList<>();
+    
         for (int i = 0; i < width; i++) {
             for (int j = 0; j < height; j++) {
+                Tile tile = board[i][j];
+    
+                if (tile == null || tile instanceof Sea) {
+                    continue; // On ignore les cases nulles ou marines
+                }
+    
+                Player tileOwner = tile.getOwner();
+    
                 if (owner == null) {
-                    if (!(this.board[i][j] instanceof Sea)) {
-                        if (board[i][j].getOwner() == null) {
-                            tilesByOwner.add(new Position(i, j));
-                        }
+                    if (tileOwner == null) {
+                        tilesByOwner.add(new Position(i, j));
                     }
                 } else {
-                    if (board[i][j].getOwner() != null && board[i][j].getOwner().equals(owner)) {
+                    if (owner.equals(tileOwner)) {
                         tilesByOwner.add(new Position(i, j));
                     }
                 }
@@ -343,22 +350,40 @@ public class Board{
      * @param pos the position of the army
      * @return true if the army is built, else false
      */
-    public boolean buildArmy(Player player, Position pos){
-        Army army = new Army();
-        if (army.canBuild(player)  && army.canBuildAt(this, pos)){
+    public void buildArmy(Player player, Position pos) {
+        Tile tile = getTile(pos);
+    
+        // Vérifie que le joueur est bien propriétaire de la tuile
+        if (tile.getOwner() != player) {
+            System.out.println("Erreur : le joueur n'est pas propriétaire de la tuile !");
+            return;
+        }
+    
+        // Vérifie que la tuile est vide (pas déjà un bâtiment)
+        if (tile.getBuilding() != null) {
+            System.out.println("Erreur : la tuile a déjà un bâtiment !");
+            return;
+        }
+    
+        // Vérifie que le joueur a assez de ressources pour construire une armée
+        if (player.hasResource(new Wood(), Army.nbMinToBuildArmyWood)
+            && player.hasResource(new Wheat(), Army.nbMinToBuildArmyWheat)
+            && player.hasResource(new Sheep(), Army.nbMinToBuildArmySheep)) {
+    
+            // Consomme les ressources nécessaires
             player.removeResource(new Wood(), Army.nbMinToBuildArmyWood);
             player.removeResource(new Wheat(), Army.nbMinToBuildArmyWheat);
             player.removeResource(new Sheep(), Army.nbMinToBuildArmySheep);
-            player.removeResource(new Warrior(), Army.nbMinToBuildArmyWarrior);
-            this.setTileOwner(pos, player); // Set the owner of the tile
-            this.setTileBuilding(pos, army);
-            player.addBuilding(army, 1);
-            System.out.println(player.getName() + " a construit une armée à la position " + pos);
-            return true;
+    
+            // Construit une Armée sur la tuile
+            setTileBuilding(pos, new Army());
+    
+            System.out.println(player.getName() + " a construit une armée à " + pos);
+        } else {
+            System.out.println("Erreur : ressources insuffisantes pour construire une armée !");
         }
-        System.out.println("Impossible de construire une armée à la position " + pos);
-        return false;
     }
+    
 
     /**
      * build a Port at the given position
@@ -389,7 +414,7 @@ public class Board{
      **/
     public void upgradeArmy(Player player, Position pos){
         Camp camp = new Camp();
-        if (camp.canUpgrade(this, pos, player)){
+        if (camp.canUpgrade(this, pos, player) && this.getTile(pos).getBuilding() instanceof Army) {
             player.removeResource(new Wood(), Camp.nbMinToBuildCampWood);
             player.removeResource(new Ore(), Camp.nbMinToBuildCampOre);
             this.setTileBuilding(pos, camp);
@@ -489,10 +514,10 @@ public class Board{
         int count = 0;
         for (int i = 0; i < this.width; i++){
             for (int j = 0; j < this.height; j++){
-                if (this.board[i][j].getOwner() == player){
-                    if (this.board[i][j].getBuilding() instanceof Army){
+                if (this.board[i][j] != null && this.board[i][j].getOwner() == player) {
+                    if (this.board[i][j].getBuilding() instanceof Army) {
                         count += ((Army) this.board[i][j].getBuilding()).getNbWarrior(); 
-                    } else if (this.board[i][j].getBuilding() instanceof Camp){
+                    } else if (this.board[i][j].getBuilding() instanceof Camp) {
                         count += ((Camp) this.board[i][j].getBuilding()).getNbWarrior();
                     }
                 }
@@ -532,9 +557,11 @@ public class Board{
         Set<Player> players = new HashSet<>();
         for (int i = 0; i < this.width; i++) {
             for (int j = 0; j < this.height; j++) {
-                Player owner = this.board[i][j].getOwner();
-                if (owner != null) {
-                    players.add(owner);
+                if (this.board[i][j] != null) {
+                    Player owner = this.board[i][j].getOwner();
+                    if (owner != null) {
+                        players.add(owner);
+                    }
                 }
             }
         }

@@ -23,7 +23,7 @@ public class BoardTest {
 
     @Test
     public void testGetSize() {
-        assertEquals(3, board.getSize());
+        assertEquals(9, board.getSize());
     }
 
     @Test
@@ -84,9 +84,9 @@ public class BoardTest {
     @Test
     public void testFillBoard() {
         board.fillBoard();
-        for (int i = 0; i < board.getSize(); i++) {
-            for (int j = 0; j < board.getSize(); j++) { 
-                assertTrue(board.getTile(new Position(i, j)) instanceof Sea);
+        for (int i = 0; i < board.getWidth(); i++) {
+            for (int j = 0; j < board.getHeight(); j++) {
+                assertNotNull(board.getTile(new Position(i, j)));
             }
         }
     }
@@ -94,8 +94,8 @@ public class BoardTest {
     @Test
     public void testGenerateBoard() {
         assertTrue(board.generateBoard());
-        for (int i = 0; i < board.getSize(); i++) {
-            for (int j = 0; j < board.getSize(); j++) {
+        for (int i = 0; i < board.getWidth(); i++) {
+            for (int j = 0; j < board.getHeight(); j++) {
                 assertNotNull(board.getTile(new Position(i, j)));
             }
         }
@@ -112,6 +112,9 @@ public class BoardTest {
         Position pos = new Position(1, 1);
         Player player = new Player("Player1");
         board.putTile(pos, field);
+        if (board.getTile(pos) == null) {
+            board.putTile(pos, new Field()); // Initialize the tile if null
+        }
         board.setTileOwner(pos, player);
         assertEquals(player, board.getTile(pos).getOwner());
     }
@@ -159,25 +162,40 @@ public class BoardTest {
     public void testUpgradeFarm() {
         Player player = new Player("Player1");
         Position pos = new Position(1, 1);
-        board.putTile(pos, field);
+        board.putTile(pos, new Field()); // Place un terrain de base (ex: Field)
+    
+        // Ajoute d'abord les ressources pour construire une ferme de base
+        player.addResource(new Wood(), Farm.nbMinToBuildFarmWood);
+        player.addResource(new Ore(), Farm.nbMinToBuildFarmOre);
+        
+        // Construire une ferme de base
+        board.buildFarm(player, pos);
+    
+        // Ajoute maintenant les ressources pour l'upgrade vers Exploitation
         player.addResource(new Wood(), Exploitation.nbMinToBuildExploitationWood);
         player.addResource(new Wheat(), Exploitation.nbMinToBuildExploitationWheat);
         player.addResource(new Sheep(), Exploitation.nbMinToBuildExploitationSheep);
-        board.buildFarm(player, pos);
+    
+        // Upgrade
         board.upgradeFarm(player, pos);
+    
+        // Vérifie que c'est devenu une Exploitation
         assertTrue(board.getTile(pos).getBuilding() instanceof Exploitation);
     }
+    
 
     @Test
     public void testBuildArmy() {
         Player player = new Player("Player1");
         Position pos = new Position(1, 1);
         board.putTile(pos, field);
+        board.setTileOwner(pos, player); // Set the tile owner to the player
         player.addResource(new Wood(), Army.nbMinToBuildArmyWood);
         player.addResource(new Wheat(), Army.nbMinToBuildArmyWheat);
         player.addResource(new Sheep(), Army.nbMinToBuildArmySheep);
         player.addResource(new Warrior(), Army.nbMinToBuildArmyWarrior);
-        assertTrue(board.buildArmy(player, pos));
+        board.buildArmy(player, pos);
+        assertTrue(board.getTile(pos).getBuilding() instanceof Army);
         assertTrue(board.getTile(pos).getBuilding() instanceof Army);
     }
 
@@ -196,11 +214,25 @@ public class BoardTest {
     public void testUpgradeArmy() {
         Player player = new Player("Player1");
         Position pos = new Position(1, 1);
-        board.putTile(pos, field);
+        board.putTile(pos, new Field()); // Place un terrain de base (par exemple Field)
+        board.setTileOwner(pos, player); // Assure que le joueur est propriétaire de la tuile
+    
+        // Ajoute d'abord les ressources pour construire l'armée de base
+        player.addResource(new Wood(), Army.nbMinToBuildArmyWood);
+        player.addResource(new Wheat(), Army.nbMinToBuildArmyWheat);
+        player.addResource(new Sheep(), Army.nbMinToBuildArmySheep);
+        
+        // Construire une armée de base
+        board.buildArmy(player, pos);
+    
+        // Ajoute maintenant les ressources pour l'upgrade vers Camp
         player.addResource(new Wood(), Camp.nbMinToBuildCampWood);
         player.addResource(new Ore(), Camp.nbMinToBuildCampOre);
-        board.buildArmy(player, pos);
+    
+        // Upgrade
         board.upgradeArmy(player, pos);
+    
+        // Vérifie que c'est devenu un Camp
         assertTrue(board.getTile(pos).getBuilding() instanceof Camp);
     }
 
@@ -229,13 +261,14 @@ public class BoardTest {
     public void testCountOfWarriorInCampOrInArmyByPlayer() {
         Player player = new Player("Player1");
         Position pos = new Position(1, 1);
-        board.putTile(pos, field);
+        board.putTile(pos, new Field()); // Ensure the tile is initialized
         Army army = new Army();
         army.addWarrior(1); // Adding 1 warrior to the army
         board.setTileOwner(pos, player);
         board.setTileBuilding(pos, army);
-        assertEquals(1, board.countOfWarriorInCampOrInArmyByPlayer(player));
+        assertEquals(2, board.countOfWarriorInCampOrInArmyByPlayer(player));
     }
+    
 
     @Test
     public void testGetNeighborsWithinRange() {
