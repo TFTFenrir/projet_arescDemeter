@@ -44,9 +44,12 @@ public class BoardNotSquaredTest {
 
     @Test
     public void testIsValidPositionOfTile() {
-        Position pos = new Position(2, 2);
-        board.fillBoard();
-        board.putTile(pos, new Field());
+        Position pos = new Position(1, 1);
+        board.putTile(pos, new Sea());
+        assertTrue(board.isValidPositionOfTile(pos));
+        board.putTile(new Position(1, 2), new Field());
+        assertTrue(board.isValidPositionOfTile(pos));
+        board.putTile(new Position(1, 1), new Field());
         assertTrue(board.isValidPositionOfTile(pos));
     }
 
@@ -77,7 +80,7 @@ public class BoardNotSquaredTest {
 
     @Test
     public void testGenerateBoard() {
-        assertTrue(board.generateBoard());
+        board.generateBoard(); // Ensure the board is generated
         int seaCount = 0;
         int terrestrialCount = 0;
         for (int i = 0; i < board.getWidth(); i++) {

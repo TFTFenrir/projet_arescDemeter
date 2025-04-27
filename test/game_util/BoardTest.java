@@ -100,6 +100,7 @@ public class BoardTest {
             }
         }
     }
+    
     @Test
     public void testDisplayBoard() {
         board.fillBoard();

@@ -191,41 +191,44 @@ public class Board{
         Tile[] tiles = this.generateListOfTilesTerrestrial();
         int index = 0;
         this.fillBoard(); // Fill the board with sea tiles
+    
         while (index < tiles.length) {
-            int x = (int) (Math.random() * this.width); 
+            int x = (int) (Math.random() * this.width);
             int y = (int) (Math.random() * this.height);
             Position pos = new Position(x, y);
-            // Check if the position is valid
-            if (this.board[x][y] instanceof Sea) { // Only place terrestrial tiles on sea tiles
-                this.board[x][y] = tiles[index++];
-                if (!(this.isValidPositionOfTile(pos))){ // If the position is not valid, we remove the tile and put a sea tile
-                    // Choose a random direction to place the tile
-                    int attempts = 0;
+    
+            if (this.board[x][y] instanceof Sea) {
+                this.board[x][y] = tiles[index];
+    
+                if (!this.isValidPositionOfTile(pos)) {
+                    // essayer de replacer la même tuile ailleurs
                     boolean placed = false;
-                    while ((!placed && attempts < 8)) {
-                        int choiceDir = (int) (Math.random() * 8);
-                        int newX = x + DIRECTION[choiceDir][0];
-                        int newY = y + DIRECTION[choiceDir][1];
-                            if (newX >= 0 && newX < this.width && newY >= 0 && newY < this.height) {
-                                if (this.board[newX][newY] instanceof Sea) { // Check if the new position is a sea tile
-                                Tile tile = this.choiceTerrestrialTile();
-                                this.board[newX][newY] = tile;
-                                index++;   
+                    int attempts = 0;
+    
+                    while (!placed && attempts < 8) {
+                        int dir = (int) (Math.random() * 8);
+                        int newX = x + DIRECTION[dir][0];
+                        int newY = y + DIRECTION[dir][1];
+    
+                        if (newX >= 0 && newX < this.width && newY >= 0 && newY < this.height) {
+                            if (this.board[newX][newY] instanceof Sea) {
+                                this.board[newX][newY] = tiles[index];
+                                this.board[x][y] = new Sea(); // on remet l'ancienne en mer
                                 placed = true;
+                            }
                         }
+                        attempts++;
                     }
-                    attempts++;
+    
+                    // Si on n'a pas réussi à replacer, on laisse la tuile initiale
                 }
-                if (!placed) {
-                    this.board[x][y] = new Sea(); // Revert to sea tile if no valid position found
-                    continue; // Skip to the next iteration
-                }
+    
+                index++; // On n'incrémente qu'une seule fois
             }
-            index++;
         }
+        return true;
     }
-    return true;
-    }
+    
 
     /**
      * get the tiles of the board that belong to a specific player
