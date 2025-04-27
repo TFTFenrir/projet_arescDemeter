@@ -35,7 +35,7 @@ public class Add5WarriorToTheStockActionTest {
         player.addResource(ore, 2);
         player.addResource(wheat, 1);
         player.addResource(sheep, 2);
-        assertTrue(action.canBeExecuted(player));
+        assertTrue(action.canBeExecuted(player, board));
     }
 
     @Test
@@ -43,7 +43,7 @@ public class Add5WarriorToTheStockActionTest {
         player.addResource(ore, 1);
         player.addResource(wheat, 1);
         player.addResource(sheep, 2);
-        assertFalse(action.canBeExecuted(player));
+        assertFalse(action.canBeExecuted(player, board));
     }
 
     @Test
@@ -51,7 +51,7 @@ public class Add5WarriorToTheStockActionTest {
         player.addResource(ore, 2);
         player.addResource(wheat, 0);
         player.addResource(sheep, 2);
-        assertFalse(action.canBeExecuted(player));
+        assertFalse(action.canBeExecuted(player, board));
     }
 
     @Test
@@ -59,7 +59,7 @@ public class Add5WarriorToTheStockActionTest {
         player.addResource(ore, 2);
         player.addResource(wheat, 1);
         player.addResource(sheep, 1);
-        assertFalse(action.canBeExecuted(player));
+        assertFalse(action.canBeExecuted(player, board));
     }
 
     @Test

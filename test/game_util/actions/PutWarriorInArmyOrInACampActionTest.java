@@ -34,13 +34,13 @@ public class PutWarriorInArmyOrInACampActionTest {
 
     @Test
     public void testCanBeExecutedWithEnoughWarriors() {
-        assertTrue(action.canBeExecuted(player));
+        assertTrue(action.canBeExecuted(player, board));
     }
 
     @Test
     public void testCanBeExecutedWithoutEnoughWarriors() {
         player.removeResource(new Warrior(), 2); // Remove all warriors
-        assertFalse(action.canBeExecuted(player));
+        assertFalse(action.canBeExecuted(player, board));
     }
 
     @Test
