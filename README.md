@@ -132,10 +132,11 @@ Concernant les méthodes, seul l'accesseur getName() est défini.
 # Compilation 
 
 ```javac -sourcepath src src/game_util/*.java -d classes```
+```javac -sourcepath src src/game/*.java -d classes```
 
 # Compilation des tests
 
-```javac -classpath junit-console.jar:classes test/game_util/*.java test/game_util/tile/*.java test/game_util/tile/aquatique/*.java test/game_util/tile/terrestre/*.java test/game_util/resource/*.java -d classes```
+```javac -classpath junit-console.jar:classes test/game/*.java test/game_util/*.java test/game_util/tile/*.java test/game_util/tile/aquatique/*.java test/game_util/tile/terrestre/*.java test/game_util/resource/*.java test/game_util/actions/*.java -d classes```
 
 ## Exécution des tests
 
