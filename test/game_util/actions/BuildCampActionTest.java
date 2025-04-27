@@ -35,6 +35,7 @@ public class BuildCampActionTest {
         board.putTile(pos, new Field());
         board.setTileBuilding(pos, army);
         board.setTileOwner(pos, player); 
+        player.addBuilding(army, 1); // Ajout d'une armée au joueur
     }
 
     @Test
@@ -107,7 +108,7 @@ public class BuildCampActionTest {
     
         action.execute(board, player, pos);
     
-        assertEquals(1, player.getAllBuildings().getOrDefault(camp, 0));
+        assertEquals(1, player.getQuantityOfBuilding(new Camp()));
         assertTrue(board.getTile(pos).getBuilding() instanceof Camp);
     }
 
