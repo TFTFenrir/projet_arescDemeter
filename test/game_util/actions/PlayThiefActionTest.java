@@ -35,7 +35,7 @@ public class PlayThiefActionTest {
 
     @Test
     public void testCanBeExecuted() {
-        assertTrue(action.canBeExecuted(player));
+        assertTrue(action.canBeExecuted(player, board));
     }
 
     @Test

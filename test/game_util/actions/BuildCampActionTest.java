@@ -40,19 +40,19 @@ public class BuildCampActionTest {
     @Test
     public void testCanBeExecutedNoResources() {
         // Les ressources ne sont pas ajoutées, donc le joueur n'a ni bois ni minerai
-        assertFalse(action.canBeExecuted(player));
+        assertFalse(action.canBeExecuted(player, board));
     }
     
     @Test
     public void testCanBeExecutedOnlyWood() {
         player.addResource(wood, 2); // Ajout de bois uniquement
-        assertFalse(action.canBeExecuted(player));
+        assertFalse(action.canBeExecuted(player, board));
     }
     
     @Test
     public void testCanBeExecutedOnlyOre() {
         player.addResource(ore, 3); // Ajout de minerai uniquement
-        assertFalse(action.canBeExecuted(player));
+        assertFalse(action.canBeExecuted(player, board));
     }
     
     @Test
