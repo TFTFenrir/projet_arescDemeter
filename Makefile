@@ -35,14 +35,13 @@ ares.jar : classes
 	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/*.java -d classes
 	java -classpath classes play.AresMain
 	jar cvfe ares.jar play.AresMain -C classes .
-	java -jar ares.jar
+	java -jar ares.jar 
 
 demeter.jar : classes
 	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/*.java -d classes
 	java -classpath classes play.DemeterMain
 	jar cvfe demeter.jar play.DemeterMain -C classes .
 	java -jar demeter.jar
-
 
 ares_random.jar : classes
 	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/*.java -d classes
@@ -56,3 +55,16 @@ demeter_random.jar : classes
 	jar cvfe Demeter_Random.jar play.DemeterRandomMain -C classes .
 	java -jar Demeter_Random.jar
 
+#Version attendue pour les jar :
+
+ares.jar :
+	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/*.java -d classes
+	java -classpath classes play.AresConsoleMain
+	jar cvfe ares.jar play.AresConsoleMain -C classes .
+	java -jar ares.jar
+
+demeter.jar :
+	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/*.java -d classes
+	java -classpath classes play.DemeterConsoleMain
+	jar cvfe demeter.jar play.DemeterConsoleMain -C classes .
+	java -jar demeter.jar
