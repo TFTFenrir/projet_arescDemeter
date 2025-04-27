@@ -1,4 +1,4 @@
-all : ares_random ares_interactive demeter_random demeter_interactive
+all : ares.jar demeter.jar ares_random.jar demeter_random.jar 
 
 clean : 
 	rm -Rf classes
@@ -8,7 +8,7 @@ clean :
 docs : 
 	javadoc -sourcepath src -subpackages game game_util play -d docs
 
-classes :
+cls :
 	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/*.java -d classes
 
 tests :
@@ -18,23 +18,41 @@ tests :
 ares_random :
 	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/*.java -d classes
 	java -classpath classes play.AresRandomMain
-	jar cvfe Ares_Random.jar play.AresRandomMain -C classes .
-	java -jar Ares_Random.jar
 
-ares_interactive :
+ares :
 	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/*.java -d classes
 	java -classpath classes play.AresMain
 
 demeter_random :
 	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/*.java -d classes
 	java -classpath classes play.DemeterRandomMain
-	jar cvfe Demeter_Random.jar play.DemeterRandomMain -C classes .
-	java -jar Demeter_Random.jar
 
-demeter_interactive :
+demeter :
 	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/*.java -d classes
 	java -classpath classes play.DemeterMain
-	
+
+ares.jar : classes
+	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/*.java -d classes
+	java -classpath classes play.AresMain
+	jar cvfe ares.jar play.AresMain -C classes .
+	java -jar ares.jar
+
+demeter.jar : classes
+	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/*.java -d classes
+	java -classpath classes play.DemeterMain
+	jar cvfe demeter.jar play.DemeterMain -C classes .
+	java -jar demeter.jar
 
 
+ares_random.jar : classes
+	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/*.java -d classes
+	java -classpath classes play.AresRandomMain
+	jar cvfe Ares_Random.jar play.AresRandomMain -C classes .
+	java -jar Ares_Random.jar
+
+demeter_random.jar : classes
+	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/*.java -d classes
+	java -classpath classes play.DemeterRandomMain
+	jar cvfe Demeter_Random.jar play.DemeterRandomMain -C classes .
+	java -jar Demeter_Random.jar
 
