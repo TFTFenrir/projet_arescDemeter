@@ -216,4 +216,29 @@ public class BoardNotSquared {
     }
     return true;
     }
+
+    /**
+     * get the tiles of the board that belong to a specific player
+     * @param owner the player whose tiles we want to get
+     * @return the tiles of the board that belong to a specific player
+     */
+    public List<Position> getTilesByOwner(Player owner) {
+        List<Position> tilesByOwner = new ArrayList<>();
+        for (int i = 0; i < width; i++) {
+            for (int j = 0; j < height; j++) {
+                if (owner == null) {
+                    if (!(this.board[i][j] instanceof Sea)) {
+                        if (board[i][j].getOwner() == null) {
+                            tilesByOwner.add(new Position(i, j));
+                        }
+                    }
+                } else {
+                    if (board[i][j].getOwner() != null && board[i][j].getOwner().equals(owner)) {
+                        tilesByOwner.add(new Position(i, j));
+                    }
+                }
+            }
+        }
+        return tilesByOwner;
+    }
 }

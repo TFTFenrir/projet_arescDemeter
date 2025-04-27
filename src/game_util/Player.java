@@ -254,7 +254,7 @@ public class Player{
             Tile tile = board.getTile(pos);
             this.addResource(tile.getResource(), tile.getBuilding().getMultiplicatorResource());
         }
-    } 
+    }
 
     /**
      * Show all the resources that the player possesses
