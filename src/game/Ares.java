@@ -154,12 +154,7 @@ public class Ares extends Game {
         System.out.println("Actions possibles :");
         int numAction = 0;
         for (Actions action : actions) {
-            if (action instanceof AttackANeighborAction){
-                if (action.canBeExecuted(player, this.board)){
-                    System.out.println(numAction + " : " + action.toString());
-                }
-            } 
-            if (action.canBeExecuted(player,this.board)) {
+            if (action.canBeExecuted(player, this.board)){
                 System.out.println(numAction + " : " + action.toString());
             }
             numAction++;
@@ -217,8 +212,15 @@ public class Ares extends Game {
             this.objective = this.chooseObjective(); // Ensure objective is initialized
         }
         int boardSize = this.board.getWidth() * this.board.getHeight(); // Assuming the board is square, otherwise use board.getWidth() * board.getHeight()
+<<<<<<< HEAD
         int conquestGoal = boardSize / 9; // Corrected division
         
+=======
+        int conquestGoal = boardSize * (1 / 9);
+        if (nbPlayers == 1){
+            return this.players.get(0);
+        } 
+>>>>>>> 858a141ed077302a8e94df9bcc095d470eb27d40
         for (int i = 0; i < this.nbPlayers; i++){
             if (this.objective.equals("Conquérir " + conquestGoal + " cases")){
                 if (this.board.getTilesByOwner(this.players.get(i)).size() >= conquestGoal){
