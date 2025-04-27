@@ -22,7 +22,7 @@ public class PlayThiefAction implements Actions{
      * @return true in all case, because we already have the thief so we can
      * play the thief
      */
-    public boolean canBeExecuted(Player player) {
+    public boolean canBeExecuted(Player player, Board board) {
         for (Map.Entry<Resource, Integer> entry : player.getAllResources().entrySet()){
             if (entry.getKey() instanceof Thief){
                 return true; // Return True if one of the resources is a thief

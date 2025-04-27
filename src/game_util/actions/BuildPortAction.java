@@ -18,7 +18,7 @@ public class BuildPortAction implements Actions {
      * @param player the player who wants to do the action
      * @return true if the action is possible, false otherwise
      */
-    public boolean canBeExecuted(Player player) {
+    public boolean canBeExecuted(Player player,Board board) {
         return player.hasResource(new Wood(), nbMinWoodToBuildPort) &&
                player.hasResource(new Sheep(), nbMinSheepToBuildPort);
     }
@@ -45,7 +45,7 @@ public class BuildPortAction implements Actions {
      */
     public void execute(Board board, Player player, Position pos) {
         Port port = new Port();
-        if (canBeExecuted(player) && canBeExecutedAt(board, pos, player)) {
+        if (canBeExecuted(player,board) && canBeExecutedAt(board, pos, player)) {
             player.removeResource(new Sheep(), 2);
             player.removeResource(new Wood(), 1);
             board.setTileOwner(pos, player);

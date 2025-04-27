@@ -24,7 +24,7 @@ public class TradeWithPortAction implements Actions {
      * @param player the player who wants to do the action
      * @return true if the action is possible, false otherwise
      */
-    public boolean canBeExecuted(Player player) {
+    public boolean canBeExecuted(Player player, Board board) {
         boolean hasPort = false;
         for(Map.Entry<Building, Integer> entry : player.getAllBuildings().entrySet()){
             if (entry.getKey() instanceof Port){
@@ -61,7 +61,7 @@ public class TradeWithPortAction implements Actions {
      * @return true if the army is built, else false
      */   
     public void execute(Board board, Player player, Position pos) {
-        if (canBeExecuted(player) && canBeExecutedAt(board, pos, player)) {  
+        if (canBeExecuted(player,board) && canBeExecutedAt(board, pos, player)) {  
             try (Scanner scanner = new Scanner(System.in)) {
                 System.out.println("Entrez le nom de la ressource que vous voulez échanger (quantité >= 3) : ");
                 String resourceToTrade = scanner.nextLine().trim();

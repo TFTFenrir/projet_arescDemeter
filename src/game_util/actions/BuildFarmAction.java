@@ -20,7 +20,7 @@ public class BuildFarmAction implements Actions {
      * @param player the player who wants to build the farm
      * @return boolean if the farm can be built
      */
-    public boolean canBeExecuted(Player player) {
+    public boolean canBeExecuted(Player player, Board board) {
         return player.hasResource(new Ore(), nbMinOreToBuildFarm) && 
                player.hasResource(new Wood(), nbMinWoodToBuildFarm);
     }
@@ -43,7 +43,7 @@ public class BuildFarmAction implements Actions {
      */
     public void execute(Board board, Player player, Position pos) {
         Farm farm = new Farm();
-        if (canBeExecuted(player) && canBeExecutedAt(board, pos, player)) {
+        if (canBeExecuted(player,board) && canBeExecutedAt(board, pos, player)) {
             player.removeResource(new Wood() , 1);
             player.removeResource(new Ore(), 1);
             board.setTileOwner(pos, player);

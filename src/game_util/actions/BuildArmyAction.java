@@ -15,7 +15,7 @@ public class BuildArmyAction implements Actions {
      * @param player the player who wants to do the action
      * @return true if the action is possible, false otherwise
      */
-    public boolean canBeExecuted(Player player) {
+    public boolean canBeExecuted(Player player , Board board) {
         return player.hasResource(new Warrior(), Army.nbMinToBuildArmyWarrior) &&
                player.hasResource(new Wheat(), Army.nbMinToBuildArmyWheat) &&
                player.hasResource(new Wood(), Army.nbMinToBuildArmyWood) &&
@@ -42,7 +42,7 @@ public class BuildArmyAction implements Actions {
      */
     public void execute(Board board, Player player, Position pos) {
         Army army = new Army();
-        if (canBeExecuted(player) && canBeExecutedAt(board, pos, player)) {
+        if (canBeExecuted(player, board) && canBeExecutedAt(board, pos, player)) {
             // Remove the resources from the player
             player.removeResource(new Wood(), Army.nbMinToBuildArmyWood);
             player.removeResource(new Wheat(), Army.nbMinToBuildArmyWheat);

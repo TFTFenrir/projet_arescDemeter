@@ -103,7 +103,7 @@ public class Ares extends Game {
                 actionNumber = sc.nextInt();
                 if (actionNumber >= 0 && actionNumber < actions.length) {
                     action = this.actions[actionNumber];
-                    if (!action.canBeExecuted(player)) {
+                    if (!action.canBeExecuted(player,this.board)) {
                         System.out.println("Cette action ne peut pas être exécutée. Veuillez en choisir une autre.");
                     }
                 } else {
@@ -113,7 +113,7 @@ public class Ares extends Game {
                 System.out.println("Entrée invalide. Veuillez entrer un numéro d'action.");
                 sc.next(); // Consomme l'entrée invalide
             }
-        } while (action == null || !action.canBeExecuted(player));
+        } while (action == null || !action.canBeExecuted(player,this.board));
     
         // Si l'action nécessite une position
         if (actionNumber <= 5) {
@@ -154,7 +154,12 @@ public class Ares extends Game {
         System.out.println("Actions possibles :");
         int numAction = 0;
         for (Actions action : actions) {
-            if (action.canBeExecuted(player)) {
+            if (action instanceof AttackANeighborAction){
+                if (action.canBeExecuted(player, this.board)){
+                    System.out.println(numAction + " : " + action.toString());
+                }
+            } 
+            if (action.canBeExecuted(player,this.board)) {
                 System.out.println(numAction + " : " + action.toString());
             }
             numAction++;

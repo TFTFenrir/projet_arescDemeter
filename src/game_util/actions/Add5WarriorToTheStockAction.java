@@ -19,7 +19,7 @@ public class Add5WarriorToTheStockAction implements Actions {
      * @param player the player who wants to do the action
      * @return true if the action is possible, false otherwise
      */
-    public boolean canBeExecuted(Player player) {
+    public boolean canBeExecuted(Player player , Board board) {
         return player.hasResource(new Ore(), nbMinToAdd5WarriorOre) &&
                player.hasResource(new Wheat(), nbMinToAdd5WarriorWheat) &&
                player.hasResource(new Sheep(), nbMinToAdd5WarriorSheep);
@@ -43,7 +43,7 @@ public class Add5WarriorToTheStockAction implements Actions {
      * @param pos the position where the action will be done
      */
     public void execute(Board board, Player player, Position pos) {
-        if (canBeExecuted(player) && canBeExecutedAt(board, pos, player)) {
+        if (canBeExecuted(player, board) && canBeExecutedAt(board, pos, player)) {
             player.removeResource(new Ore(), nbMinToAdd5WarriorOre);
             player.removeResource(new Wheat(), nbMinToAdd5WarriorWheat);
             player.removeResource(new Sheep(), nbMinToAdd5WarriorSheep);

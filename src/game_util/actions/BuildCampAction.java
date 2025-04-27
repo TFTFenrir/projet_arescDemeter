@@ -15,7 +15,7 @@ public class BuildCampAction implements Actions {
      * @param player the player who wants to build the camp
      * @return boolean if the camp can be built with the resources of the player
      */
-    public boolean canBeExecuted(Player player) {
+    public boolean canBeExecuted(Player player, Board board) {
         Map<Building, Integer> batiments = player.getAllBuildings();
         boolean hasArmy = batiments.entrySet().stream()
                                    .anyMatch(entry -> entry.getKey() instanceof Army);
@@ -46,7 +46,7 @@ public class BuildCampAction implements Actions {
     public void execute(Board board, Player player, Position pos) {
         Camp camp = new Camp();
         Army army = new Army();
-        if (canBeExecuted(player) && canBeExecutedAt(board, pos, player)) {
+        if (canBeExecuted(player,board) && canBeExecutedAt(board, pos, player)) {
             player.removeResource(new Wood(), Camp.nbMinToBuildCampWood);
             player.removeResource(new Ore(), Camp.nbMinToBuildCampOre);
             player.addBuilding(camp, 1);

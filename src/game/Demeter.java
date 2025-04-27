@@ -60,7 +60,6 @@ public class Demeter extends Game {
         this.nbThiefs = nbThiefs;
         this.sc = new Scanner(System.in);
     }
-
     /**
      * give us the number of thief
      * @return the number of thief  
@@ -180,7 +179,7 @@ public class Demeter extends Game {
 
                    if (actionNumber >= 0 && actionNumber < actions.length) {
                        action = this.actions[actionNumber];
-                       if (!action.canBeExecuted(player)) {
+                       if (!action.canBeExecuted(player,this.board)) {
                            System.out.println("Cette action ne peut pas être exécutée. Veuillez en choisir une autre.");
                            action = null; // Réinitialiser l'action
                        }
@@ -351,7 +350,7 @@ public void startGame() {
         System.out.println("Actions possibles :");
         int numAction = 0;
         for (Actions action : actions) {
-            if (action.canBeExecuted(player)) {
+            if (action.canBeExecuted(player,this.board)) {
                 System.out.println(numAction + " : " + action.toString());
             }
             numAction++;

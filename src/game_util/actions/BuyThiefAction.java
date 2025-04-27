@@ -27,7 +27,7 @@ public class BuyThiefAction implements Actions{
      * @param player the player who wants to do the action
      * @return true if the action is possible, false otherwise
      */
-    public boolean canBeExecuted(Player player) {
+    public boolean canBeExecuted(Player player, Board board) {
         if (this.nbThiefs > 0) {
             return player.hasResource(new Ore(), nbMinOreToBuyThief) &&
                    player.hasResource(new Wood(), nbMinWoodToBuyThief) &&
@@ -54,7 +54,7 @@ public class BuyThiefAction implements Actions{
      * @param pos the position where the action will be done
      */
     public void execute(Board board, Player player, Position pos) {
-        if (canBeExecuted(player) && canBeExecutedAt(board, pos, player)) {
+        if (canBeExecuted(player,board) && canBeExecutedAt(board, pos, player)) {
             player.removeResource(new Ore(), nbMinOreToBuyThief);
             player.removeResource(new Wood(), nbMinWoodToBuyThief);
             player.removeResource(new Wheat(), nbMinWheatToBuyThief);

@@ -23,7 +23,7 @@ public class TradeWithoutPortAction implements Actions {
      * @param player the player who wants to do the action
      * @return true if the action is possible, false otherwise
      */
-    public boolean canBeExecuted(Player player) {
+    public boolean canBeExecuted(Player player, Board board) {
         for (Map.Entry<Resource, Integer> entry : player.getAllResources().entrySet()){
             if (entry.getValue() >= nbMinRessourcesToTradeWithoutAPort && !(entry.getKey() instanceof Warrior)){
                 return true; // Return True if one of the resources can be trade
@@ -50,7 +50,7 @@ public class TradeWithoutPortAction implements Actions {
      * @param pos the position where the action will be done
      */
     public void execute(Board board, Player player, Position pos) {
-        if (canBeExecuted(player) && canBeExecutedAt(board, pos, player)) {
+        if (canBeExecuted(player,board) && canBeExecutedAt(board, pos, player)) {
             Scanner scanner = new Scanner(System.in);
             boolean validTrade = false;
     

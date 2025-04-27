@@ -17,9 +17,38 @@ public class AttackANeighborAction implements Actions {
      * @param player the player who wants to do the action
      * @return true if the action is possible, false otherwise
      */
-    public boolean canBeExecuted(Player player) {
-        return true;
-    } 
+    public boolean canBeExecuted(Player player, Board board) {
+        boolean hasCamp = player.hasBuilding(new Army());
+        boolean hasArmy = player.hasBuilding(new Camp());
+        if (!hasCamp || !hasArmy) {
+            return false;
+        }
+        List<Position> position = board.getTilesByOwner(player);
+        for (Position pos : position) {
+            int range = 0;
+            if (board.getTile(pos).getBuilding() instanceof Army) {
+                range = board.getHeight() > board.getWidth() ? (int) (board.getHeight() * 0.1) : (int) (board.getWidth() * 0.1);
+            } else if (board.getTile(pos).getBuilding() instanceof Camp) {
+                range = board.getHeight() > board.getWidth() ? (int) (board.getHeight() * 0.2) : (int) (board.getWidth() * 0.2);
+            }
+            if (range == 0) {
+                range = 1;
+            }
+            for (Position neighbor : board.getNeighborsWithinRange(pos, range)) {
+                if (neighbor.getX() < 0 || neighbor.getX() >= board.getWidth() ||
+                    neighbor.getY() < 0 || neighbor.getY() >= board.getHeight()) {
+                    continue; // Ignore les positions hors limites
+                }
+                if (board.getTile(neighbor) != null &&
+                    board.getTile(neighbor).getOwner() != player &&
+                    (board.getTile(neighbor).getBuilding() instanceof Army ||
+                     board.getTile(neighbor).getBuilding() instanceof Camp)) {
+                    return true;
+                }
+        }
+        }
+        return false;
+    }
 
     /**
     * Check if the player can do the action at a position given
@@ -59,6 +88,7 @@ public class AttackANeighborAction implements Actions {
                 continue; // Ignore les positions hors limites
             }
             if (board.getTile(neighbor) != null &&
+                board.getTile(neighbor).getOwner() != player &&
                 (board.getTile(neighbor).getBuilding() instanceof Army ||
                  board.getTile(neighbor).getBuilding() instanceof Camp)) {
                 hasValidNeighbor = true;
@@ -81,7 +111,7 @@ public class AttackANeighborAction implements Actions {
     * @param pos the position where the action will be done
     */
     public void execute(Board board, Player player, Position pos) {
-        if (canBeExecuted(player) && canBeExecutedAt(board, pos, player)) {
+        if (canBeExecuted(player,board) && canBeExecutedAt(board, pos, player)) {
             Army attackingArmy = (Army) board.getTile(pos).getBuilding();
             int attackingWarriors = attackingArmy.getNbWarrior();
             int range = (int) (board.getWidth() * 0.4) < 1 ? 1 : (int) (board.getWidth() * 0.4);
