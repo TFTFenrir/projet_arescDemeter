@@ -11,9 +11,9 @@ public class BuySecretWeaponAction implements Actions {
     /**
      * attributes of the class
      */
-    private static final int nbMinOreToBuySecretWeapon = 5;
-    private static final int nbMinWoodToBuySecretWeapon = 3;
-    private static final int nbMinWheatToBuySecretWeapon = 2;
+    private static final int nbMinOreToBuySecretWeapon = 1;//5;
+    private static final int nbMinWoodToBuySecretWeapon = 1;//3;
+    //private static final int nbMinWheatToBuySecretWeapon = 2;
 
     /**
      * check if the action is possible
@@ -22,8 +22,8 @@ public class BuySecretWeaponAction implements Actions {
      */
     public boolean canBeExecuted(Player player, Board board) {
         return player.hasResource(new Ore(), nbMinOreToBuySecretWeapon) &&
-               player.hasResource(new Wood(), nbMinWoodToBuySecretWeapon) &&
-               player.hasResource(new Wheat(), nbMinWheatToBuySecretWeapon);
+               player.hasResource(new Wood(), nbMinWoodToBuySecretWeapon); //&&
+               //player.hasResource(new Wheat(), nbMinWheatToBuySecretWeapon);
     }
 
     /**
@@ -47,7 +47,7 @@ public class BuySecretWeaponAction implements Actions {
         if (canBeExecuted(player,board) && canBeExecutedAt(board, pos, player)) {
             player.removeResource(new Ore(), nbMinOreToBuySecretWeapon);
             player.removeResource(new Wood(), nbMinWoodToBuySecretWeapon);
-            player.removeResource(new Wheat(), nbMinWheatToBuySecretWeapon);
+            //player.removeResource(new Wheat(), nbMinWheatToBuySecretWeapon);
             player.addResource(new SecretWeapon(), 1);
             System.out.println(player.getName() + " a acheté une arme secrète !");
         } else {
@@ -59,6 +59,6 @@ public class BuySecretWeaponAction implements Actions {
      * display the action
      */
     public String toString() {
-        return ("Acheter une arme secrète (5 minerais, 3 bois, 2 blé)");
+        return ("Acheter une arme secrète (1 minerai, 1 bois)");
     }
 }
