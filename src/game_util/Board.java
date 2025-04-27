@@ -15,8 +15,8 @@ public class Board{
     /**
      * attributes of the class
      */
-    private int size;
-    private Tile[][] board;
+    protected int size;
+    public Tile[][] board;
     public static final int[][] DIRECTION = { {-1, -1}, {-1, 0}, {-1, 1}, {0, 1}, {1, 1}, {1, 0}, {1, -1}, {0, -1} };
 
     /**
