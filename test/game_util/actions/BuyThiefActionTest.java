@@ -21,7 +21,7 @@ public class BuyThiefActionTest {
     public void setup() {
         action = new BuyThiefAction();
         player = new Player("TestPlayer");
-        board = new Board(5);
+        board = new Board(5,5);
         ore = new Ore();
         wood = new Wood();
         wheat = new Wheat();

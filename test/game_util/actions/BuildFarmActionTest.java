@@ -19,7 +19,7 @@ public class BuildFarmActionTest {
     public void setup() {
         action = new BuildFarmAction();
         player = new Player("TestPlayer");
-        board = new Board(5);
+        board = new Board(5,5);
         position = new Position(2, 2);
         board.putTile(position, new Field());
     }

@@ -21,7 +21,7 @@ public class PlayThiefActionTest {
         action = new PlayThiefAction();
         player = new Player("ThiefPlayer");
         victim = new Player("VictimPlayer");
-        board = new Board(5);
+        board = new Board(5,5);
 
         // Ajout de ressources au joueur victime
         victim.addResource(new Ore(), 3);

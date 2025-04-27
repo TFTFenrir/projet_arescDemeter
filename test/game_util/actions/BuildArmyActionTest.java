@@ -24,7 +24,7 @@ public class BuildArmyActionTest {
     @BeforeEach
     public void before() {
         action = new BuildArmyAction();
-        board = new Board(2);
+        board = new Board(2,2);
         player = new Player("player1");
         wood = new Wood();
         wheat = new Wheat();
