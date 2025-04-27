@@ -1,63 +1,33 @@
 package play;
 
 import game.Ares;
-import game_util.Board;
-import game_util.Player;
-import java.util.*;
+import game_util.*;
 
 public class AresMain {
     
     public static void main(String[] args) {
 
-        // Initialisation du jeu
-        try (Scanner sc = new Scanner(System.in)) {
+        try {
+            // Vérifie si les arguments sont passés en ligne de commande
+            if (args.length != 3) {
+                throw new IllegalArgumentException("Usage : java -jar jar/ares.jar <largeur> <longueur> <nombre de joueurs>");
+            }
 
-            System.out.println("\t\t┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓");
-            System.out.println("\t\t┃       Bienvenue dans le jeu Arès !         ┃");
-            System.out.println("\t\t┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛");
+            int width, height, nbPlayers;
 
-            System.out.print("Entrez le nombre de joueurs : ");
-            int nbPlayers = 0;
-            do { 
-                if (sc.hasNextInt()) {
-                    nbPlayers = sc.nextInt();
-                    if (nbPlayers <= 1) {
-                        System.out.println("Nombre invalide. Veuillez entrer un entier strictement supérieur à 1.");
-                    }
-                } else {
-                    System.out.println("Entrée invalide. Veuillez entrer un entier strictement supérieur à 1.");
-                    sc.next(); // Consomme l'entrée invalide
+            try {
+                width = Integer.parseInt(args[0]);
+                height = Integer.parseInt(args[1]);
+                nbPlayers = Integer.parseInt(args[2]);
+
+                if (width <= 1 || height <= 1 || nbPlayers <= 1) {
+                    throw new IllegalArgumentException("Les arguments doivent être des entiers strictement supérieurs à 1.");
                 }
-            } while (nbPlayers <= 1);
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException("Les arguments doivent être des entiers valides.");
+            }
 
-            System.out.print("Entrez la largeur du plateau : ");
-            int width = 0;
-            do { 
-                if (sc.hasNextInt()) {
-                    width = sc.nextInt();
-                    if (width <= 1) {
-                        System.out.println("Taille invalide. Veuillez entrer un entier strictement supérieur à 1.");
-                    }
-                } else {
-                    System.out.println("Entrée invalide. Veuillez entrer un entier strictement supérieur à 1.");
-                    sc.next(); // Consomme l'entrée invalide
-                }
-            } while (width <= 1);
-
-            System.out.print("Entrez la longueur du plateau : ");
-            int height = 0;
-            do { 
-                if (sc.hasNextInt()) {
-                    height = sc.nextInt();
-                    if (height <= 1) {
-                        System.out.println("Taille invalide. Veuillez entrer un entier strictement supérieur à 1.");
-                    }
-                } else {
-                    System.out.println("Entrée invalide. Veuillez entrer un entier strictement supérieur à 1.");
-                    sc.next(); // Consomme l'entrée invalide
-                }
-            } while (height <= 1);
-            
+            // Initialisation du jeu
             Ares ares = new Ares(width, height, nbPlayers);
 
             ares.namePlayers(nbPlayers);
@@ -88,7 +58,6 @@ public class AresMain {
                     ares.checkWinner();
                 }
             }
-            sc.close();
 
         } catch (Exception e) {
             System.out.println("Une erreur est survenue : " + e.getMessage());
