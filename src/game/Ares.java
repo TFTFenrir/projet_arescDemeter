@@ -41,8 +41,8 @@ public class Ares extends Game {
     /** 
      * The constructor of the Ares game
      */
-    public Ares(int size, int nbPlayers){
-        super(size, nbPlayers);
+    public Ares(int width, int height, int nbPlayers){
+        super(width, height, nbPlayers);
         this.objective = null;
     }
 
@@ -127,8 +127,9 @@ public class Ares extends Game {
                 int y = sc.nextInt();
                 pos = new Position(x, y);
 
-                if (x < 0 || x >= this.board.getSize() || y < 0 || y >= this.board.getSize()) {
-                    System.out.println("Position invalide. Les coordonnées doivent être comprises entre 0 et " + (this.board.getSize() - 1) + ".");
+                if (x < 0 || x >= this.board.getWidth() || y < 0 || y >= this.board.getHeight()) {
+                    System.out.println("Position invalide. Les coordonnées pour la largeur doivent être comprises entre 0 et " + (this.board.getWidth() - 1) + ".");
+                    System.out.println("Position invalide. Les coordonnées pour la hauteur doivent être comprises entre 0 et " + (this.board.getHeight() - 1) + ".");
                 } else if (!action.canBeExecutedAt(this.board, pos, player)) {
                     System.out.println("Cette action ne peut pas être exécutée à cette position. Veuillez entrer une position valide.");
                 } else {
