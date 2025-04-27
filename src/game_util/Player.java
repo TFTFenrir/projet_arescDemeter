@@ -383,7 +383,8 @@ public class Player{
                 resourceToTradeObj = r;
                 break;
             }
-        if (resourceToTradeObj == null || this.allResources.get(resourceToTradeObj) < 3 || "Warrior".equals(resourceToTrade)) {
+        }
+        if (resourceToTradeObj == null || this.allResources.get(resourceToTradeObj) < 2 || "Warrior".equals(resourceToTrade)) {
             System.out.println("Échange impossible : Ressource invalide ou quantité insuffisante.");
             return;
         }
@@ -395,8 +396,7 @@ public class Player{
         this.removeResource(resourceToTradeObj, 2);
         this.addResource(resourceToReceiveObj, 1);
         System.out.println("Échange effectué : 2 " + resourceToTradeObj.getName() + " contre 1 " + resourceToReceiveObj.getName());
-        }
-    } 
+        } 
 
     /**
      * Add a Warrior to the player

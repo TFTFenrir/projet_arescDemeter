@@ -87,8 +87,12 @@ public abstract class Tile {
     /**
      * display the tile
      */
-    public void displayTile(){
-        System.out.print(this.getName().substring(0, 2));
+    public void displayTile() {
+        if (name.length() >= 2) {
+            System.out.print(name.substring(0, 2));
+        } else {
+            System.out.print(name);
+        }
     }
 
     /**

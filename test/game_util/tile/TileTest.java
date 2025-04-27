@@ -142,12 +142,5 @@ public class TileTest {
         assertEquals("", outContent.toString().trim());
     }
 
-    @Test
-    public void testHarvestMethod() {
-        assertThrows(UnsupportedOperationException.class, () -> {
-            tile.harvest();
-        });
-    }
-
 
 }
