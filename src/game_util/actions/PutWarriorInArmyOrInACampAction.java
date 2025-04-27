@@ -5,6 +5,7 @@ import game_util.Position;
 import game_util.building.*;
 import game_util.resource.Warrior;
 import game_util.tile.Tile;
+import java.util.Scanner;
 
 /**
  * class to represent the action of putting a warrior in an army or in a camp
@@ -33,9 +34,17 @@ public class PutWarriorInArmyOrInACampAction implements Actions {
      * @return true in all case, because the action don't need a position to be done
      */
     public boolean canBeExecutedAt(Board board, Position pos, Player player) {
-        // return ((Army)board.getTile(pos).getBuilding()).notMaxWarrior();
         Tile tile = board.getTile(pos);
-        return (tile.getBuilding() instanceof Army);
+    
+        // Vérifie si la tuile est valide et contient une armée
+        if (tile == null || tile.getBuilding() == null || !(tile.getBuilding() instanceof Army)) {
+            System.out.println("La position spécifiée est invalide ou ne contient pas une armée.");
+            return false; // La position est invalide ou ne contient pas une armée
+        }
+    
+        // Vérifie si l'armée n'a pas atteint son maximum de guerriers
+        Army army = (Army) tile.getBuilding();
+        return army.notMaxWarrior(); // Suppose que `notMaxWarrior()` vérifie si l'armée peut accueillir plus de guerriers
     }
 
     /**
@@ -46,14 +55,77 @@ public class PutWarriorInArmyOrInACampAction implements Actions {
      * @return true if the army is built, else false
      */   
     public void execute(Board board, Player player, Position pos) {
-        if (canBeExecuted(player) && canBeExecutedAt(board, pos, player)) {
-            // Remove the resources from the player
-            player.removeResource(new Warrior(), 1);
-            ((Army)board.getTile(pos).getBuilding()).addWarrior(1);    
-            System.out.println( "Le soldat a bien été ajouté");
-        } else {
-            System.out.println("Impossible de mettre un guerrier dans une armée ou dans un camp à la position " + pos);
-        }
+        Tile tile;
+        Scanner sc = new Scanner(System.in); // Scanner pour demander une nouvelle position
+        
+        // Demande au joueur de fournir une position valide
+        do {
+            tile = board.getTile(pos);
+        
+            if (tile == null || tile.getBuilding() == null) {
+                System.out.println("La position est invalide ou ne contient pas un bâtiment. Veuillez entrer une position valide.");
+                System.out.print("Entrez une nouvelle position (ligne, colonne) : ");
+                int x = sc.nextInt();
+                int y = sc.nextInt();
+                pos = new Position(x, y); // Met à jour la position
+                continue;
+            }
+        
+            // Vérifie si le joueur est le propriétaire du bâtiment
+            if (tile.getOwner() != player) {
+                System.out.println("Le joueur n'est pas le propriétaire du bâtiment. Veuillez entrer une position valide.");
+                System.out.print("Entrez une nouvelle position (ligne, colonne) : ");
+                int x = sc.nextInt();
+                int y = sc.nextInt();
+                pos = new Position(x, y); // Met à jour la position
+                continue;
+            }
+        
+            // Vérifie si le bâtiment est une armée
+            if (tile.getBuilding() instanceof Army) {
+                Army army = (Army) tile.getBuilding();
+            
+                System.out.println("L'armée est à la position " + pos);
+            
+                // Vérifie si le joueur a suffisamment de guerriers
+                if (player.hasResource(new Warrior(), 1)) {
+                    player.removeResource(new Warrior(), 1); // Retire un guerrier des ressources du joueur
+                    army.addWarrior(1); // Ajoute un guerrier à l'armée
+                    System.out.println("Un guerrier a été ajouté à l'armée à la position " + pos);
+                    System.out.println("Il y a maintenant " + army.getNbWarrior() + " guerriers dans l'armée.");
+                    break; // Quitte la boucle après une exécution réussie
+                } else {
+                    System.out.println("Le joueur n'a pas assez de guerriers pour effectuer cette action.");
+                    return; // Quitte la méthode si le joueur n'a pas assez de guerriers
+                }
+            }
+            // Vérifie si le bâtiment est un camp
+            else if (tile.getBuilding() instanceof Camp) {
+                Camp camp = (Camp) tile.getBuilding();
+            
+                System.out.println("Le camp est à la position " + pos);
+            
+                // Vérifie si le joueur a suffisamment de guerriers
+                if (player.hasResource(new Warrior(), 1)) {
+                    player.removeResource(new Warrior(), 1); // Retire un guerrier des ressources du joueur
+                    camp.addWarrior(1); // Ajoute un guerrier au camp
+                    System.out.println("Un guerrier a été ajouté au camp à la position " + pos);
+                    System.out.println("Il y a maintenant " + camp.getNbWarrior() + " guerriers dans le camp.");
+                    break; // Quitte la boucle après une exécution réussie
+                } else {
+                    System.out.println("Le joueur n'a pas assez de guerriers pour effectuer cette action.");
+                    return; // Quitte la méthode si le joueur n'a pas assez de guerriers
+                }
+            }
+            // Si le bâtiment n'est ni une armée ni un camp
+            else {
+                System.out.println("La position ne contient ni une armée ni un camp. Veuillez entrer une position valide.");
+                System.out.print("Entrez une nouvelle position (ligne, colonne) : ");
+                int x = sc.nextInt();
+                int y = sc.nextInt();
+                pos = new Position(x, y); // Met à jour la position
+            }
+        } while (true); // Continue tant qu'une position valide n'est pas fournie
     }
 
     /**
