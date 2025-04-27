@@ -184,7 +184,7 @@ public class PlayerTest {
     @Test
     public void testExchangeRessources() {
         player1.addResource(silver, 3);
-        player1.exchangeRessources("Silver", "Wood");
+        player1.exchangeRessources(new Ore(), new Wood());
 
         assertEquals(0, player1.getQuantityOfResource(silver));
         assertEquals(1, player1.getQuantityOfResource(new Wood()));

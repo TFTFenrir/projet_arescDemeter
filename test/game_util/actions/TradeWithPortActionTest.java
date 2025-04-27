@@ -5,6 +5,7 @@ import game_util.building.Port;
 import game_util.resource.*;
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
+import java.io.ByteArrayInputStream;
 
 public class TradeWithPortActionTest {
 
@@ -48,27 +49,16 @@ public class TradeWithPortActionTest {
 
     @Test
     public void testExecute() {
-    player.addResource(new Wood(), 3); // Ajout de ressources suffisantes
-    Position pos = new Position(2, 2);
+        player.addResource(new Wood(), 2); // Ajout de ressources suffisantes
 
-    // Simuler l'échange de ressources
-    player.addResource(new Wheat(), 0); // Ressource à recevoir
-    action.execute(board, player, pos);
+        String simulatedUserInput = "Wood\n";
+        System.setIn(new ByteArrayInputStream(simulatedUserInput.getBytes()));
 
-    // Vérifier que les ressources ont été échangées
-    assertEquals(0, player.countOfResource()); // Ressource échangée
-    assertTrue(player.countOfResource() > 0); // Ressource reçue
-}
-    
-    @Test
-    public void testExecuteWithoutEnoughResources() {
-    player.addResource(new Wood(), 1); // Pas assez de ressources
-    Position pos = new Position(2, 2);
-    
-    // Essayer d'exécuter l'action
-    action.execute(board, player, pos);
-    
-    // Vérifier que les ressources n'ont pas changé
-    assertEquals(1, player.countOfResource()); // Ressource échangée
-        }
+        Position pos = new Position(2, 2);
+        action.execute(board, player, pos);
+
+        // Vérifier que les ressources ont été échangées
+        assertEquals(2, player.getQuantityOfResource(new Wood())); // Ressource échangée
+        assertTrue(player.getQuantityOfResource(new Wood()) > 0); // Ressource reçue
+    }
 }

@@ -364,31 +364,22 @@ public class Player{
      * @param resourceToTrade The name of the resource to trade (must have at least 3 units).
      * @param resourceToReceive The name of the resource to receive.
     */
-    public void exchangeRessources(String resourceToTrade, String resourceToReceive) {
-        Resource resourceToTradeObj = null;
-        for (Resource r : this.allResources.keySet()) {
-            if (r.getName().equalsIgnoreCase(resourceToTrade)) {
-                resourceToTradeObj = r;
-                break;
-            }
-        }
-        
-        if (resourceToTradeObj == null || this.allResources.get(resourceToTradeObj) < 3 || "Warrior".equals(resourceToTrade)) {
+    public void exchangeRessources(Resource resourceToTrade, Resource resourceToReceive) {
+        if (resourceToTrade == null || this.allResources.getOrDefault(resourceToTrade, 0) < 3 || "Warrior".equalsIgnoreCase(resourceToTrade.getName())) {
             System.out.println("Échange impossible : Ressource invalide ou quantité insuffisante.");
             return;
         }
-    
-        Resource resourceToReceiveObj = createResource(resourceToReceive);
-        if (resourceToReceiveObj == null) {
+
+        if (resourceToReceive == null) {
             System.out.println("Échange impossible : Ressource à recevoir invalide.");
             return;
         }
-    
-        this.removeResource(resourceToTradeObj, 3);
-        this.addResource(resourceToReceiveObj, 1);
-    
-        System.out.println("Échange effectué : 3 " + resourceToTradeObj.getName() + " contre 1 " + resourceToReceiveObj.getName());
-        System.out.println("Ressources restantes : " + this.allResources.get(resourceToTradeObj) + " " + resourceToTradeObj.getName() + " et " + this.getQuantityOfResource(resourceToReceiveObj) + " " + resourceToReceiveObj.getName());
+
+        this.removeResource(resourceToTrade, 3);
+        this.addResource(resourceToReceive, 1);
+
+        System.out.println("Échange effectué : 3 " + resourceToTrade.getName() + " contre 1 " + resourceToReceive.getName());
+        System.out.println("Ressources restantes : " + this.allResources.get(resourceToTrade) + " " + resourceToTrade.getName() + " et " + this.getQuantityOfResource(resourceToReceive) + " " + resourceToReceive.getName());
     }
 
     /**
