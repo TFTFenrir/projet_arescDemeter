@@ -1,4 +1,4 @@
-all : ares demeter ares_sans_console demeter_sans_console
+all : ares demeter ares_sans_console demeter_sans_console ares_executable_example demeter_executable_example
 
 clean : 
 	rm -Rf classes
@@ -34,7 +34,7 @@ demeterSansConsole :
 	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/DemeterMain.java -d classes
 	java -classpath classes play.DemeterMain
 
-#Version bonus du rendu de jar :
+# Version bonus du rendu de jar :
 
 ares_sans_console : classes
 	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/AresMain.java -d classes
@@ -52,7 +52,7 @@ demeter_random : classes
 	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/DemeterRandomMain.java -d classes
 	jar cvfe Demeter_Random.jar play.DemeterRandomMain -C classes .
 
-#Version attendue pour les rendus de jar :
+# Version attendue pour les rendus de jar :
 
 ares :
 	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/AresConsoleMain.java -d classes
@@ -61,3 +61,16 @@ ares :
 demeter :
 	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/DemeterConsoleMain.java -d classes
 	jar cvfe demeter.jar play.DemeterConsoleMain -C classes .
+
+# Version d'exemple prêt à l'exécution :
+
+ares_executable_example :
+	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/AresConsoleMain.java -d classes
+	jar cvfe ares_executable_example.jar play.AresConsoleMain -C classes .
+	java -jar ares_executable_example.jar 10 14 4
+
+demeter_executable_example :
+	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/DemeterConsoleMain.java -d classes
+	jar cvfe demeter_executable_example.jar play.DemeterConsoleMain -C classes .
+	java -jar demeter_executable_example.jar 20 18 4 2
+

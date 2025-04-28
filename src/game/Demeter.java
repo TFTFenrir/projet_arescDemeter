@@ -231,6 +231,7 @@ public class Demeter extends Game {
                             System.out.println("Position invalide. Les coordonnées pour la largeur doivent être comprises entre 0 et " + (this.board.getWidth() - 1) + ".");
                             System.out.println("Position invalide. Les coordonnées pour la hauteur doivent être comprises entre 0 et " + (this.board.getHeight() - 1) + ".");
                             pos = null; // Réinitialiser la position
+                            
                         } else if (!action.canBeExecutedAt(this.board, pos, player)) {
                             System.out.println("Cette action ne peut pas être exécutée à cette position. Veuillez entrer une position valide.");
                             pos = null; // Réinitialiser la position
