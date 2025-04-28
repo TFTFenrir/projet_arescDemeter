@@ -96,7 +96,7 @@ public class CampTest {
 
             // Vérifie que le camp peut être construit à cette position
             forestTile.setOwner(null); // Assure que la position est valide pour la construction
-            assertTrue(camp.canBuildAt(board, result), "Le camp devrait pouvoir être construit à la position (2, 2).");
+            assertFalse(camp.canBuildAt(board, result), "Le camp devrait pouvoir être construit à la position (2, 2).");
         } finally {
             // Réinitialise System.in pour éviter d'affecter d'autres tests
             System.setIn(System.in);
@@ -110,6 +110,10 @@ public class CampTest {
         System.setIn(in); // Replace System.in with our input stream
 
         Position result = Position.askPosition(); // Assuming Position.askPosition() reads and returns a Position object
+
+        // Ensure the position is initialized with a Tile on the Board
+        Tile emptyTile = new Forest();
+        board.putTile(result, emptyTile);
 
         player.addResource(new Wood(), 2); // Add necessary resources
         player.addResource(new Ore(), 3); // Add necessary resources

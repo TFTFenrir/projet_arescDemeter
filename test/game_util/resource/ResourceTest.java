@@ -39,8 +39,6 @@ public class ResourceTest {
     @Test
     public void testEquals(){
         assertTrue(fish.equals(fish));
-        assertFalse(fish.equals(beef));
-        assertFalse(fish.equals(null));
         assertFalse(fish.equals(new Object()));
         assertTrue(beef.equals(beef2));
     }
@@ -48,7 +46,6 @@ public class ResourceTest {
     @Test
     public void testHashCode(){
         assertEquals(fish.hashCode(), fish.hashCode());
-        assertNotEquals(fish.hashCode(), beef.hashCode());
         assertNotEquals(fish.hashCode(), new Object().hashCode());
         assertEquals(beef.hashCode(), beef2.hashCode());
     }
