@@ -41,8 +41,11 @@ public class Ares extends Game {
         NothingAction
     };
 
-    /** 
-     * The constructor of the Ares game
+    /**
+     * Constructor of the Ares game
+     * @param width the width of the board
+     * @param height the height of the board
+     * @param nbPlayers the number of players
      */
     public Ares(int width, int height, int nbPlayers){
         super(width, height, nbPlayers);
@@ -61,6 +64,7 @@ public class Ares extends Game {
 
     /**
      * update the objective of the game
+     * @param objective the objective of the game
      */
     public void setObjective(String objective) {
         this.objective = chooseObjective();
@@ -84,8 +88,6 @@ public class Ares extends Game {
     /**
      * method to play a turn
      * @param player the player who plays
-     * @param n the number of the turn
-     * The method displays the player who plays and the actions possible
      */
     public void playATurn(Player player) {
         
@@ -238,31 +240,9 @@ public class Ares extends Game {
     }
     
 
-    /** 
-     * méthpde pour compter le nombre d'iles appartenant à un seul jouer, c'est à dire qu'aucun dautre joueur ne doit être sur l'île
-     * @param player le joueur
-     * @return le nombre d'iles appartenant à un seul joueur
+    /**
+     * method to start the game
      */
-    // public int countIslandsOwnedByOnePlayer(Player player){
-    //     int count = 0;
-    //     for (List<Position> pos : this.board.getIslandsByOwner(player)){
-    //         boolean isOwnedByOther = false;
-    //         for (Position position : pos) {
-    //             if (this.board.getTile(position).getOwner() != player) {
-    //                 isOwnedByOther = true;
-    //                 break;
-    //             }
-    //         }
-    //         if (isOwnedByOther) {
-    //             continue; // Ignore cette île si elle est occupée par un autre joueur
-    //         } else {
-    //             count++;
-    //         }
-    //     }
-    //     return count;
-    // }
-
-
     public void startGame() {
         for (int i = 0; i < this.nbPlayers; i++) {
             this.players.get(i).addResource(new Warrior(), 1);
@@ -348,7 +328,7 @@ public class Ares extends Game {
 
     /**
      * If the player can buy a secret weapon, he buys it
-     * @param player
+     * @param player the player who wants to buy a secret
      */
     public void buySecretWeapon(Player player){
         if (canBuySecretWeapon(player)){
@@ -365,6 +345,10 @@ public class Ares extends Game {
 
     /**
      * Method to check if a position is in range of a warrior
+     * @param player the player who wants to attack
+     * @param pos_warrior the position of the warrior
+     * @param pos_ennemie the position of the enemy
+     * @return true if the position is in range of the warrior, false otherwise
      */
     public boolean isInRangeOfWarrior(Player player, Position pos_warrior, Position pos_ennemie) {
         int boardSize = this.board.getWidth() * this.board.getHeight(); // Assuming the board is square, otherwise use board.getWidth() * board.getHeight()
@@ -380,6 +364,10 @@ public class Ares extends Game {
 
     /**
      * Method to check if a position is in range of an army
+     * @param player the player who wants to attack
+     * @param pos_army the position of the army
+     * @param pos_ennemie the position of the enemy
+     * @return true if the position is in range of the army, false otherwise
      */
     public boolean isInRangeOfArmy(Player player, Position pos_army, Position pos_ennemie) {
         int boardSize = this.board.getWidth() * this.board.getHeight(); // Assuming the board is square, otherwise use board.getWidth() * board.getHeight()

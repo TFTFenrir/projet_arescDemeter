@@ -1,5 +1,5 @@
-package play;
+// package play;
 
-public class DemeterRandomMain {
-    // TODO
-}
+// public class DemeterRandomMain {
+//     // TODO
+// }

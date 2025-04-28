@@ -23,41 +23,41 @@ aresRandom :
 	java -classpath classes play.AresRandomMain
 
 demeterRandom :
-	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/*.java -d classes
+	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/DemeterRandomMain.java -d classes
 	java -classpath classes play.DemeterRandomMain
 
 aresSansConsole :
-	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/AresSansConsoleMain.java -d classes
-	java -classpath classes play.AresSansConsoleMain
+	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/AresMain.java -d classes
+	java -classpath classes play.AresMain
 
 demeterSansConsole :
-	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/DemeterSansConsoleMain.java -d classes
-	java -classpath classes play.DemeterSansConsoleMain
+	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/DemeterMain.java -d classes
+	java -classpath classes play.DemeterMain
 
 #Version bonus du rendu de jar :
 
 ares_sans_console : classes
-	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/AresSansConsoleMain.java -d classes
-	jar cvfe ares_sans_console.jar play.AresSansConsoleMain -C classes .
+	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/AresMain.java -d classes
+	jar cvfe ares_sans_console.jar play.AresMain -C classes .
 
 demeter_sans_console : classes
-	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/DemeterSansConsoleMain.java -d classes
-	jar cvfe demeter_sans_console.jar play.DemeterSansConsoleMain -C classes .
+	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/DemeterMain.java -d classes
+	jar cvfe demeter_sans_console.jar play.DemeterMain -C classes .
 
 ares_random : classes
-	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/*.java -d classes
+	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/AresRandomMain.java -d classes
 	jar cvfe Ares_Random.jar play.AresRandomMain -C classes .
 	
 demeter_random : classes
-	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/*.java -d classes
+	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/DemeterRandomMain.java -d classes
 	jar cvfe Demeter_Random.jar play.DemeterRandomMain -C classes .
 
 #Version attendue pour les rendus de jar :
 
 ares :
-	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/AresMain.java -d classes
-	jar cvfe ares.jar play.AresMain -C classes .
+	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/AresConsoleMain.java -d classes
+	jar cvfe ares.jar play.AresConsoleMain -C classes .
 
 demeter :
-	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/DemeterMain.java -d classes
-	jar cvfe demeter.jar play.DemeterMain -C classes .
+	javac -sourcepath src src/game/*.java src/game_util/*.java src/play/DemeterConsoleMain.java -d classes
+	jar cvfe demeter.jar play.DemeterConsoleMain -C classes .
