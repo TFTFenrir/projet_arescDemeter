@@ -1,0 +1,47 @@
+Actions 
+
+Ares
+
+- construire une armée
+- construire un port 
+- remplacer une armée par un camp 
+- positionner des guerriers dans une armée ou un camp
+- ajouter 5 guerriers à son stock
+- attaquer un voisin
+- acheter une arme secrète
+- échanger 3 ressources identiques contre une autre
+- Vainqueur 
+
+- Vainqueur :
+	- Atteindre un objectif/joueur tiré au hasard au début parmi : 
+		Exemples : Conquérir un nombre de tuiles, envahir une île, un certain nbr de guerriers dans ses rangs (installés dans des armées ou des camps)
+
+- Attack :
+	- 1 camp entre 2 joueurs s'attaquent, en fonction du nbr de guerriers plus ou moins de dés sont lancées ( 1-3 guerriers -> 1 dé, 4-7 guerriers -> 2, 7 et + -> 3 dés), on compare la somme des dés de chacun, le joueur ayant la somme la plus haute gagne. Le perdant perd 1 guerrier. Si 0 guerriers, le camp est détruit et la tuile devient libre (owner = null). Si un joueur a une arme secrète alors 1 dé en plus.
+
+Démarrage du jeu :
+	- chaque joueur débute avec 2 armées (avec 1 guerrier) qu'il peut construire où il veut dans l'ordre j1, j2 … , jn , jn-1 , … , j2 , j1
+
+Demeter
+
+- construire une ferme
+- construire un port 
+- remplacer une ferme par une exploitation 
+- échanger des ressources via un port
+- échanger 3 ressources identiques contre une autre
+- (acheter un voleur) 
+- (jouer le voleur)
+- Vainqueur 
+
+- Vainqueur :
+	- Atteindre 12 points ( bâtiments -> (1pt/ferme, 2pts/exploitation), implantation sur des îles -> (1 joueur sur 2 îles diff -> 1 pt bonus, 1 joueur sur 2 ou + -> 2 pts bonus))
+
+- Voleur : 
+	- nbr de voleur défini au début de la partie :
+	- doit être acheté par un joueur dans la limite des stocks disponibles
+	- la joueur qui décide de jouer la voleur choisit une ressource et récupère le stock de cette ressource a tous les joueurs
+
+- Démarrage du jeu :
+	- chaque joueur débute avec 2 fermes qu'il peut construire où il veut dans l'ordre j1, j2 … , jn , jn-1 , … , j2 , j1
+
+  
