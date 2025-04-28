@@ -7,6 +7,9 @@ import game_util.resource.*;
  */
 public class Field extends Terrestrial {
     
+    /**
+     * constructor of the class
+     */
     public Field(){
         super(new Wheat(),"Field");
     }

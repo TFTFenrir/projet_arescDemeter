@@ -18,15 +18,27 @@ public class Resource{
         this.name = name;
     }
 
+    /**
+     * give us the name of the resource
+     * @return the name of the resource
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * give us the name of the resource
+     * @return the name of the resource
+     */
     @Override
     public boolean equals(Object obj) {
         return this.getClass() == obj.getClass();
     }
     
+    /**
+     * give us the name of the resource
+     * @return the name of the resource
+     */
     @Override
     public int hashCode() {
         return this.getClass().hashCode();

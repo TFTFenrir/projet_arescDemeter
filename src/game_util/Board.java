@@ -22,8 +22,8 @@ public class Board{
 
     /**
      * constructor of the class
-     * @param size the size of the board
-     * the board is a square
+     * @param width the width of the board
+     * @param height the height of the board
      */
     public Board(int width, int height) {
         this.width = width;
@@ -349,7 +349,6 @@ public class Board{
     }
 
     
-    
     /**
      * build a camp
      * @param player the player who want to build the army
@@ -390,7 +389,6 @@ public class Board{
         }
     }
     
-
     /**
      * build a Port at the given position
      * @param player the player who want to build the port
@@ -432,8 +430,6 @@ public class Board{
             System.out.println(player.getAllBuildings().toString());
         }
     }
-
-
     
     /**
      * Defines the set of islands that make up the board
@@ -574,27 +570,10 @@ public class Board{
         return new ArrayList<>(players);
     }
 
-    // /**
-    // * Attribue le propriétaire d'une tuile à toutes les tuiles de la même île.
-    // * @param pos La position de la tuile de référence.
-    // * @param player Le joueur à attribuer comme propriétaire.
-    // */
-    // public void setOwnerForIsland(Position pos, Player player) {
-    //    // Obtenir toutes les îles
-    //    List<List<Position>> islands = this.getIslands();
-
-    //    // Trouver l'île contenant la position donnée
-    //    for (List<Position> island : islands) {
-    //        if (island.contains(pos)) {
-    //            // Attribuer le propriétaire à toutes les tuiles de l'île
-    //            for (Position tilePos : island) {
-    //                this.setTileOwner(tilePos, player);
-    //            }
-    //            break;
-    //        }
-    //    }
-    // }   
-
+    /**
+     * Update the buildings on the board
+     * If an army has 6 warriors, it is upgraded to a camp with 1 warrior in the camp
+     */
     public void updateBuildings(){
         for (int i = 0; i < this.width; i++) {
             for (int j = 0; j < this.height; j++) {

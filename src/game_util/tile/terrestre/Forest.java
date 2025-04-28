@@ -7,6 +7,9 @@ import game_util.resource.*;
  */
 public class Forest extends Terrestrial{
 
+    /**
+     * constructor of the class
+     */
     public Forest(){
         super(new Wood(),"Forest");
     }

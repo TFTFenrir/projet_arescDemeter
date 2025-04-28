@@ -2,9 +2,9 @@ package game_util.building;
 
 import game_util.*;
 import game_util.resource.*;
+import game_util.tile.*;
 import game_util.tile.terrestre.*;
 import java.util.*;
-import game_util.tile.*;
 
 /**
  * class to represent an army in the game
@@ -132,7 +132,8 @@ public class Army extends Building{
 
     /*
      * Display the army
-     **/
+     * @return the string of the army
+     */
     public String toString(){
         return this.name + '(' + this.nbWarrior + "Warriors" + ')'  ;
     }
