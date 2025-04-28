@@ -71,7 +71,8 @@ public class BuildArmyActionTest {
 
         List<Position> island = new ArrayList<>();
         island.add(pos);
-        board.addIsland(island);
+        List<List<Position>> islands = new ArrayList<>();
+        islands.add(island);
 
         // Simuler que canBuildArmyOnIsland renvoie true
         // Ajouter une armée ou une possession sur l'île
@@ -114,7 +115,8 @@ public class BuildArmyActionTest {
     
         List<Position> island = new ArrayList<>();
         island.add(pos);
-        board.addIsland(island);
+        List<List<Position>> islands = new ArrayList<>();
+        islands.add(island);
     
         // Le joueur possède aussi une case pour valider canBuildArmyOnIsland
         Position ownedPos = new Position(0, 1);

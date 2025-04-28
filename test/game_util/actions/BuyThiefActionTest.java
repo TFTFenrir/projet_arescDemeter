@@ -37,7 +37,6 @@ public class BuyThiefActionTest {
         demeter = new Demeter(width, height, nbPlayers, nbThiefs);
         this.board = new Board(width, height);
         this.board.generateBoard();
-        action.setNbThiefs(nbThiefs);
     }
 
     @Test
@@ -78,6 +77,6 @@ public class BuyThiefActionTest {
 
     @Test
     public void testToString() {
-        assertEquals("Acheter un voleur (1 ore, 1 bois, 1  wheat)", action.toString());
+        assertEquals("Acheter un voleur (1 ore, 1 wood, 1  wheat)", action.toString());
     }
 }

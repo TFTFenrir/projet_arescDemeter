@@ -15,6 +15,7 @@ public class AttackANeighborActionTest {
     private Player player2;
     private Position attackerPos;
     private Position defenderPos;
+    private static int forcedChoice = 0; // For testing purposes
 
     @BeforeEach
     public void before() {
@@ -59,13 +60,11 @@ public class AttackANeighborActionTest {
 
     @Test
     public void testExecuteSuccessfulAttack() {
-        AttackANeighborAction.forcedChoice = 0; // Choisir automatiquement le premier voisin
+        forcedChoice = 0; // Choisir automatiquement le premier voisin
     
         Army attackerArmy = (Army) board.getTile(attackerPos).getBuilding();
         attackerArmy.setNbWarrior(10);
         action.execute(board, player1, attackerPos);
-    
-        AttackANeighborAction.forcedChoice = null; // Reset pour ne pas impacter d'autres tests
     
         assertTrue(((Army) board.getTile(attackerPos).getBuilding()).getNbWarrior() >= 1 && ((Army) board.getTile(attackerPos).getBuilding()).getNbWarrior() <= 10);
         assertEquals(2, ((Army) board.getTile(defenderPos).getBuilding()).getNbWarrior());
@@ -74,7 +73,7 @@ public class AttackANeighborActionTest {
 
     @Test
     public void testExecuteFailedAttack() {
-        AttackANeighborAction.forcedChoice = 0; // Choisir automatiquement le premier voisin
+        forcedChoice = 0; // Choisir automatiquement le premier voisin
     
         Army attackerArmy = (Army) board.getTile(attackerPos).getBuilding();
         attackerArmy.setNbWarrior(3); // Set a lower number of warriors for the attacker to ensure they lose
@@ -82,8 +81,6 @@ public class AttackANeighborActionTest {
         defenderArmy.setNbWarrior(10); // Set a higher number of warriors for the defender
     
         action.execute(board, player1, attackerPos);
-    
-        AttackANeighborAction.forcedChoice = null; // Reset pour ne pas impacter d'autres tests
     
         assertEquals(2, ((Army) board.getTile(attackerPos).getBuilding()).getNbWarrior());
         assertTrue(((Army) board.getTile(defenderPos).getBuilding()).getNbWarrior() >= 1 && ((Army) board.getTile(defenderPos).getBuilding()).getNbWarrior() <= 10);
