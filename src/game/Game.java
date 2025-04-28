@@ -67,7 +67,6 @@ public abstract class Game {
     /**
      * name all the players of the list players
      * @param nbPlayers the number of players
-     * @return the array of players
      */
     public void namePlayers(int nbPlayers) {
         Scanner sc = new Scanner(System.in);

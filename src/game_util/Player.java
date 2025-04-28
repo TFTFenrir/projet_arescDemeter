@@ -383,11 +383,10 @@ public class Player{
     }
 
     /**
-    * Exchange resources with a port if the player has access to one.
-    *  @param board The game board.
-    * @param resourceToTrade The name of the resource to trade (must have at least 2 units).
-    * @param resourceToReceive The name of the resource to receive.
-    */
+     * Exchange resources with a port.
+     * @param resourceToTrade The name of the resource to trade (must have at least 2 units).
+     * @param resourceToReceive The name of the resource to receive.
+     */
     public void exchangeRessourcesWithPort(String resourceToTrade, String resourceToReceive) {
         Resource resourceToTradeObj = null;
         boolean PortFound = false;

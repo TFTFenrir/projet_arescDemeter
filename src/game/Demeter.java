@@ -52,9 +52,10 @@ public class Demeter extends Game {
 
     /**
      * Constructor of the class Demeter
-     * @param size the size of the board
-     * @param nbPlayers the number of players
-     * @param nbThiefs the number of thiefs
+     * @param width the width of the board
+     * @param height the height of the board
+     * @param nbPlayers the number of players in the game
+     * @param nbThiefs the number of thieves in the game
      */
     public Demeter(int width, int height, int nbPlayers, int nbThiefs){
         super(width, height, nbPlayers);

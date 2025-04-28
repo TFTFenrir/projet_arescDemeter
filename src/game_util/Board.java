@@ -269,10 +269,9 @@ public class Board{
     }
 
     /**
-     * Display the tiles of the board that belong to a specific player
+     * display the tiles of the board that belong to a specific player
      * @param owner the player whose tiles we want to display
-     * @return void
-    */
+     */
     public void displayTilesByOwner(Player owner) {
         List<Position> tilesByOwner = getTilesByOwner(owner);
         if (owner == null) {
@@ -330,7 +329,6 @@ public class Board{
      * upgrade the farm of a player into an exploitation at a specific position
      * @param player the player who wants to upgrade his farm
      * @param pos the position of the farm
-     * @return void
      **/
     public void upgradeFarm(Player player, Position pos){
         Exploitation exploitation = new Exploitation();
@@ -350,10 +348,9 @@ public class Board{
 
     
     /**
-     * build a camp
-     * @param player the player who want to build the army
-     * @param pos the position of the army
-     * @return true if the army is built, else false
+     * build a camp at the given position
+     * @param player the player who want to build the camp
+     * @param pos the position of the camp
      */
     public void buildArmy(Player player, Position pos) {
         Tile tile = getTile(pos);
@@ -411,10 +408,9 @@ public class Board{
     }
 
     /**
-     * upgrade the army of a player at a specific position
+     * upgrade the army of a player into a camp at a specific position
      * @param player the player who wants to upgrade his army
      * @param pos the position of the army
-     * @return void
      **/
     public void upgradeArmy(Player player, Position pos){
         Camp camp = new Camp();
