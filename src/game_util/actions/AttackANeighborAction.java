@@ -107,7 +107,7 @@ public class AttackANeighborAction implements Actions {
     } 
 
     /**
-     * do the action, what is build something on the board
+    * do the action, what is build something on the board
     * @param board the board of the game
     * @param player the player who wants to do the action
     * @param pos the position where the action will be done
@@ -251,7 +251,10 @@ public class AttackANeighborAction implements Actions {
         }
     }
     
-
+    /**
+     * display the action
+     * @return the action
+     */
     public String toString() {
         return "Attaquer un voisin";
     }

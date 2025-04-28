@@ -85,6 +85,7 @@ public class BuildFarmAction implements Actions {
 
     /**
      * display the action
+     * @return the action
      */
     public String toString() {
         return ("Construire une ferme (1 Wood, 1 Ore)");

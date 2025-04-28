@@ -109,6 +109,7 @@ public class TradeWithoutPortAction implements Actions {
 
     /**
      * display the action
+     * @return the action
      */
     public String toString() {
         return ("Échanger sans port");

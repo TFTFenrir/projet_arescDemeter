@@ -1,7 +1,6 @@
 package game_util.actions;
 
 import game_util.*;
-import game_util.Player;
 import game_util.resource.*;
 /**
  * class to represent the action of adding 5 warriors to the stock
@@ -57,6 +56,7 @@ public class Add5WarriorToTheStockAction implements Actions {
 
     /**
      * display the action
+     * @return the action
      */
     public String toString() {
         return ("Ajouter 5 Warrior au stock (2 Ore, 1 Wheat, 2 Sheep)");

@@ -86,6 +86,7 @@ public class BuildArmyAction implements Actions {
 
     /**
      * Display the action
+     * @return the action
      */
     public String toString() {
         return ("Construire une armée (1 Warrior, 1 Wood, 1 Sheep, 1 Wheat)");

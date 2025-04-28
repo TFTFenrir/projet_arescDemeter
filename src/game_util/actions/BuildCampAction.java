@@ -103,6 +103,7 @@ public class BuildCampAction implements Actions {
 
     /**
      * display the action
+     * @return the action
      */
     public String toString() {
         return ("Construire un camp (2 Wood, 3 Ore)");

@@ -128,6 +128,7 @@ public class TradeWithPortAction implements Actions {
 
     /**
      * display the action
+     * @return the action
      */
     public String toString() {
         return ("Échanger avec un port");

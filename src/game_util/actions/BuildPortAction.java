@@ -67,6 +67,7 @@ public class BuildPortAction implements Actions {
 
     /**
      * display the action
+     * @return the action
      */
     public String toString() {
         return ("Construire un port (1 wood, 2 Sheep)");

@@ -61,6 +61,7 @@ public class BuyThiefAction implements Actions{
 
     /**
      * display the action
+     * @return the action
      */
     public String toString() {
         return ("Acheter un voleur (1 ore, 1 wood, 1  wheat)");

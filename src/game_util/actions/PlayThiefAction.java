@@ -108,6 +108,7 @@ public class PlayThiefAction implements Actions{
 
     /**
      * display the action
+     * @return the action
      */
     public String toString() {
         return ("Jouer un voleur");
