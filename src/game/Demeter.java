@@ -287,7 +287,7 @@ public class Demeter extends Game {
         player.addScore(score - player.getScore());
     }
 
-    /**
+/**
  * Start the game
  */
 public void startGame() {
@@ -353,15 +353,14 @@ public void startGame() {
                 sc.next(); // Consommer l'entrée invalide
             }
         } while (pos == null);
-
-        actions[0].execute(this.board, this.players.get(i), pos);
-        this.players.get(i).removeBuilding(new Port(), 1);
-        this.board.displayBoard();
+            actions[0].execute(this.board, this.players.get(i), pos);
+            this.players.get(i).removeBuilding(new Port(), 1);
+            this.board.displayBoard();
+        }
     }
-}
     
 
-   /**
+    /**
      * method to display the actions possible for a player
      * @param player the player who plays
      */

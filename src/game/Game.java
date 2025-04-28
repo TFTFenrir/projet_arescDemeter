@@ -146,14 +146,14 @@ public abstract class Game {
     }
 
     /**
-     * play a turn
-     * @param player the player who will play the turn
-     * @param n the number of the turn
+     * play a turn for a player
+     * @param player the player who wants to play
      */
     public abstract void playATurn(Player player);
 
     /**
      * calculate the score of the player
+     * @param player the player who wants to calculate his score
      */
     public abstract void calculateScore(Player player);
 

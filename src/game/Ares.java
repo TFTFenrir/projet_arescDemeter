@@ -177,7 +177,7 @@ public class Ares extends Game {
 
         int boardWidth = this.board.getWidth();
         int boardHeight = this.board.getHeight();
-        int conquestGoal = (int) ((Math.pow((boardHeight * boardWidth), 2)) * (1 / 9.0));
+        int conquestGoal = (int) ((boardHeight * boardWidth)* (1 / 9.0));
 
         objectives.add("Conquérir " + conquestGoal + " cases");
         objectives.add("Construire 3 bâtiments");
